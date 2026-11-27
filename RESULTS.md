@@ -256,6 +256,12 @@ but lists and accepts cl_qcom_priority_hint (context property 0x40C9, low = 0x40
 `patches/opencl-gpu-priority.patch`, enabled with GGML_OPENCL_CONTEXT_PRIORITY=low. Cost on the clips each block
 reaches: median read 4.1 -> 5.2 s, median time to a correct date 11.1 -> 11.8 s (stock: 22.4 s); no wrong or false dates.
 
+Tails per block (paper Table 6): worst one-second sample 73 stale refreshes (a whole second) with the optimised or
+stock reader, 14-27 at low priority; compositor tears per minute 0.6-1.0 alone, 8.7-9.7 stock, 33-55 optimised,
+33-46 optimised at low priority. Tears fall almost only in seconds overlapping a VLM read: 3.4-3.6 per second at
+default priority, 1.9-2.5 at low, 0.3 with the stock reader, ~0.1 otherwise. Low priority protects the app's frames
+but not all of the compositor's deadlines; next test: shorter GPU kernels (smaller ubatch).
+
 ## Faster localisation variants (2026-11-27, negative)
 
 `live/exp3/`: detector input capped at 960 / 1280 px and skipping lines with width/height > 12, on all 2,292 frames
