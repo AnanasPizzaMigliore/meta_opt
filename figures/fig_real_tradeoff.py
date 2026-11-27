@@ -29,20 +29,21 @@ ax.scatter([c for _, c, _ in XV6], [p for _, _, p in XV6], s=24, marker="D", fac
 ax.scatter([XCHK[1]], [XCHK[2]], s=40, marker="D", color=VIOLET, zorder=4, edgecolors="white", linewidths=0.8,
            label="Cross-check, PP-OCRv5")
 
-kw = dict(fontsize=6.5, color=INK2)
-ax.annotate("VLM repeat, 26.2 s", (79.3, 60.6), xytext=(-4, -9), textcoords="offset points", ha="right", **kw)
-ax.annotate("gated VLM repeat, 22.2 s", (78.4, 64.3), xytext=(2, 5), textcoords="offset points", ha="right", **kw)
-ax.annotate("OCR repeat (2 / 3 / 4 frames):\n18.9 / 19.4 / 20.4 s", (43.2, 97.9), xytext=(-40, -30),
-            textcoords="offset points", ha="left", **kw)
-ax.annotate("cross-check, 19.2 s", (47.7, 100.0), xytext=(6, 2), textcoords="offset points", ha="left",
-            fontsize=6.5, color=INK, fontweight="bold")
-ax.annotate("v6 tiers", (56.8, 93.8), xytext=(5, -3), textcoords="offset points", ha="left", **kw)
+kw = dict(fontsize=6.5, color=INK2, textcoords="offset points")
+# direct labels instead of a legend
+ax.annotate("VLM repeat (26 s)", (79.3, 60.6), xytext=(-6, -2), ha="right", va="center", **{**kw, "color": BLUE})
+ax.annotate("gated VLM repeat (22 s)", (78.4, 64.3), xytext=(-6, 2), ha="right", va="center", **{**kw, "color": BLUE})
+ax.annotate("OCR repeat, 2 / 3 / 4 agreeing frames (19\u201320 s)", (39.6, 100.0), xytext=(-2, -26), ha="left",
+            va="center", color=ORANGE, fontsize=6.5, textcoords="offset points")
+ax.annotate("cross-check, PP-OCRv5 (19 s)", (47.7, 100.0), xytext=(7, 0), ha="left", va="center",
+            fontsize=6.5, color=VIOLET, fontweight="bold", textcoords="offset points")
+ax.annotate("cross-check, PP-OCRv6 tiers", (56.8, 93.8), xytext=(7, 0), ha="left", va="center", fontsize=6.5,
+            color=VIOLET, textcoords="offset points")
 
 ax.set_xlim(30, 90)
-ax.set_ylim(55, 103)
+ax.set_ylim(55, 104)
 ax.set_xlabel("Coverage of dated clips (%)")
 ax.set_ylabel("Precision of emitted dates (%)")
-ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.6), handletextpad=0.3, borderaxespad=0.2, labelspacing=0.35, fontsize=6.5)
 fig.savefig(OUT / "real_tradeoff.pdf")
 fig.savefig(OUT / "real_tradeoff.png", dpi=300)
 print("saved", OUT / "real_tradeoff.pdf")
