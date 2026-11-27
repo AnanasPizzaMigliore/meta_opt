@@ -302,7 +302,14 @@ struct Pipeline {
     std::string din, dout, rin, rout;
     Ort::MemoryInfo mem = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
     std::vector<std::string> dict;   // index 0 = blank, then the dictionary, then " "
+    // Speed knobs (environment, default off): ONLOC_DET_SIDE caps the detector input's longer side (boxes are mapped
+    // back to full resolution, so line crops and the VLM crop keep full detail); ONLOC_MAX_RATIO skips lines longer
+    // than that width/height ratio (paragraphs of small text, which pad every recogniser batch); ONLOC_REC_BATCH.
+    int det_side = 0, rec_batch = 6; double max_ratio = 0;
     Pipeline(const char *d, const char *r, const char *dict_path, int threads) {
+        if (const char *e = getenv("ONLOC_DET_SIDE")) det_side = atoi(e);
+        if (const char *e = getenv("ONLOC_MAX_RATIO")) max_ratio = atof(e);
+        if (const char *e = getenv("ONLOC_REC_BATCH")) rec_batch = std::max(1, atoi(e));
         Ort::SessionOptions so; so.SetIntraOpNumThreads(threads); so.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
         det = new Ort::Session(env, d, so); rec = new Ort::Session(env, r, so);
         din = det->GetInputNameAllocated(0, alloc).get(); dout = det->GetOutputNameAllocated(0, alloc).get();
@@ -318,7 +325,8 @@ struct Pipeline {
     Result run(const unsigned char *img, int iw, int ih, bool want_crop = true) {
         Result R; auto t0 = clk::now();
         // detector input: size rounded to a multiple of 32 (limit_side_len 64, type min: no other resize at 1728 px)
-        int W = std::max(32, (int) std::round(iw / 32.0) * 32), H = std::max(32, (int) std::round(ih / 32.0) * 32);
+        double dsc = (det_side > 0 && std::max(iw, ih) > det_side) ? (double) det_side / std::max(iw, ih) : 1.0;
+        int W = std::max(32, (int) std::round(iw * dsc / 32.0) * 32), H = std::max(32, (int) std::round(ih * dsc / 32.0) * 32);
         const float dm[3] = {0.485f, 0.456f, 0.406f}, ds[3] = {0.229f, 0.224f, 0.225f};
         std::vector<float> x((size_t) 3 * H * W);
         if (W == iw && H == ih) {
@@ -384,6 +392,7 @@ struct Pipeline {
             for (auto &pt : u) { pt.x = std::clamp((double) std::lround(pt.x * wsc), 0.0, (double) iw); pt.y = std::clamp((double) std::lround(pt.y * hsc), 0.0, (double) ih); }
             quads.push_back(u);
         }
+        auto tp1 = clk::now();
         // sort top-to-bottom, left-to-right (SortQuadBoxes)
         std::sort(quads.begin(), quads.end(), [](const auto &a, const auto &b) { return a[0].y < b[0].y || (a[0].y == b[0].y && a[0].x < b[0].x); });
         for (int i = 0; i + 1 < (int) quads.size(); i++)
@@ -391,6 +400,14 @@ struct Pipeline {
         // rectified line crops: size, rotation, ratio
         struct Sub { int w, h; bool rot; double ratio; };
         std::vector<Sub> subs;
+        if (max_ratio > 0) {
+            std::vector<std::array<P, 4>> keep;
+            for (auto &q : quads) {
+                double a = std::max(std::hypot(q[0].x - q[1].x, q[0].y - q[1].y), 1.0), b = std::max(std::hypot(q[0].x - q[3].x, q[0].y - q[3].y), 1.0);
+                if (std::max(a, b) / std::min(a, b) <= max_ratio) keep.push_back(q);
+            }
+            quads.swap(keep);
+        }
         for (auto &q : quads) {
             int cw = (int) std::max(std::hypot(q[0].x - q[1].x, q[0].y - q[1].y), std::hypot(q[2].x - q[3].x, q[2].y - q[3].y));
             int chh = (int) std::max(std::hypot(q[0].x - q[3].x, q[0].y - q[3].y), std::hypot(q[1].x - q[2].x, q[1].y - q[2].y));
@@ -398,12 +415,13 @@ struct Pipeline {
             bool rot = (double) chh / cw >= 1.5;
             subs.push_back({cw, chh, rot, rot ? (double) chh / cw : (double) cw / chh});
         }
+        double t_infer = 0;
         std::vector<int> order(quads.size()); for (size_t i = 0; i < order.size(); i++) order[i] = i;
         std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return subs[a].ratio < subs[b].ratio; });
         std::vector<std::string> texts(quads.size()); std::vector<float> scores(quads.size());
         const float rm = 0.5f, rs = 0.5f;
-        for (size_t i0 = 0; i0 < order.size(); i0 += 6) {
-            size_t n = std::min<size_t>(6, order.size() - i0); double mr = 320.0 / 48;
+        for (size_t i0 = 0; i0 < order.size(); i0 += rec_batch) {
+            size_t n = std::min<size_t>(rec_batch, order.size() - i0); double mr = 320.0 / 48;
             for (size_t j = 0; j < n; j++) mr = std::max(mr, subs[order[i0 + j]].ratio);
             int RW = std::min(3200, (int) (48 * mr));
             std::vector<float> r((size_t) n * 3 * 48 * RW, 0.f);
@@ -419,7 +437,9 @@ struct Pipeline {
             std::array<int64_t, 4> rsh{(int64_t) n, 3, 48, RW};
             Ort::Value rt = Ort::Value::CreateTensor<float>(mem, r.data(), r.size(), rsh.data(), 4);
             const char *ri[] = {rin.c_str()}, *ro[] = {rout.c_str()};
+            auto tr0 = clk::now();
             auto rr = rec->Run(Ort::RunOptions{nullptr}, ri, &rt, 1, ro, 1);
+            t_infer += ms(tr0, clk::now());
             auto shp = rr[0].GetTensorTypeAndShapeInfo().GetShape(); const float *o = rr[0].GetTensorData<float>();
             for (size_t j = 0; j < n; j++) {
                 std::string txt; double sum = 0; int cnt = 0, prev = -1;
@@ -433,6 +453,7 @@ struct Pipeline {
             }
         }
         auto t2 = clk::now(); R.t_rec = ms(t1, t2);
+        if (getenv("ONLOC_PROF")) fprintf(stderr, "prof dbpost %.0f crops+rec %.0f of which infer %.0f lines %zu\n", ms(t1, tp1), ms(tp1, t2), t_infer, quads.size());
         for (size_t i = 0; i < quads.size(); i++) {
             Line L; L.text = texts[i]; L.score = scores[i]; L.quad = quads[i];
             double x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;

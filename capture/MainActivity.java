@@ -39,10 +39,18 @@ import java.util.Locale;
  * Remote control (no controllers needed):
  *   am start -n org.example.questcap/.MainActivity --ei product 3 --es clip a --ez record true
  * selects the product and clip and starts recording after a 2 s warning beep.
+ *
+ * Live trials (no shell launches needed; Horizon OS may refuse them): the app polls files/control.txt every
+ * 100 ms. A new line "SEQ PRODUCT CLIP SECONDS [DELAY]" shows the product and clip with a beep and starts a recording of
+ * SECONDS after DELAY seconds (default 2) with a second beep. Frames are
+ * written as fNNN.jpg.tmp and renamed, so a reader never sees a partial JPEG, and frames.tsv is written at the end.
+ * A reader may write files/answer.txt "SEQ TEXT": the app logs when it received it (files/shown.tsv) and displays
+ * it only after the recording has ended, so the wearer gets no feedback during a trial.
  */
 public class MainActivity extends Activity {
     private static final String CAMERA_ID = "50";
-    private static final int W = 1728, H = 1728, SECONDS = 12, KEEP_EVERY = 3;   // 30 fps sensor -> 10 fps saved
+    private static final int W = 1728, H = 1728, KEEP_EVERY = 3;
+    private volatile int SECONDS = 12;   // 30 fps sensor -> 10 fps saved
 
     private TextView status, number;
     private int product = 1;
@@ -57,6 +65,7 @@ public class MainActivity extends Activity {
     private volatile int seen = 0, saved = 0;
     private File dir;
     private StringBuilder tsv;
+    private String lastControl = "", lastAnswer = "", pendingAnswer = null;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -96,6 +105,47 @@ public class MainActivity extends Activity {
             openCamera();
         }
         remote(getIntent());
+        bg.postDelayed(this::poll, 100);
+    }
+
+    /** Control and answer files of live trials (see the class comment). */
+    private void poll() {
+        try {
+            File base = getExternalFilesDir(null);
+            String c = read(new File(base, "control.txt"));
+            if (c != null && !c.equals(lastControl) && !recording) {
+                lastControl = c;
+                String[] t = c.trim().split("\\s+");
+                if (t.length >= 4) {
+                    final int p = Integer.parseInt(t[1]); final String cl = t[2]; final int sec = Integer.parseInt(t[3]);
+                    final int delay = t.length >= 5 ? Integer.parseInt(t[4]) : 2;
+                    runOnUiThread(() -> {
+                        product = p; clip = cl; SECONDS = sec; pendingAnswer = null; show();
+                        beep(ToneGenerator.TONE_PROP_BEEP);
+                        status.setText("trial " + t[0] + ": pick up product " + p + ", " + hint(cl) + " - recording in " + delay + " s");
+                        status.postDelayed(this::startRecording, delay * 1000L);
+                    });
+                }
+            }
+            String a = read(new File(base, "answer.txt"));
+            if (a != null && !a.equals(lastAnswer)) {
+                lastAnswer = a;
+                long now = System.currentTimeMillis();
+                try (FileOutputStream out = new FileOutputStream(new File(base, "shown.tsv"), true)) {
+                    out.write((a.trim().split("\\s+", 2)[0] + "\t" + now + "\t" + (recording ? "during" : "after") + "\n").getBytes());
+                }
+                String text = a.trim().contains(" ") ? a.trim().split("\\s+", 2)[1] : "";
+                if (recording) pendingAnswer = text; else ui("answer: " + text);
+            }
+        } catch (Exception e) { /* keep polling */ }
+        bg.postDelayed(this::poll, 100);
+    }
+
+    private static String read(File f) {
+        if (!f.exists()) return null;
+        try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+            byte[] b = new byte[(int) Math.min(f.length(), 4096)]; int n = in.read(b); return n > 0 ? new String(b, 0, n) : null;
+        } catch (Exception e) { return null; }
     }
 
     @Override
@@ -200,7 +250,7 @@ public class MainActivity extends Activity {
         dir.mkdirs();
         File[] old = dir.listFiles();
         if (old != null) for (File f : old) f.delete();
-        tsv = new StringBuilder("file\tsensor_timestamp_ns\twall_ms\n");
+        tsv = new StringBuilder("file\tsensor_timestamp_ns\twall_ms\tboottime_ns\n");
         seen = 0;
         saved = 0;
         startMs = System.currentTimeMillis();
@@ -217,10 +267,13 @@ public class MainActivity extends Activity {
             if (seen++ % KEEP_EVERY != 0) return;
             String name = String.format(Locale.US, "f%03d.jpg", saved);
             byte[] nv21 = toNv21(img);
-            try (FileOutputStream out = new FileOutputStream(new File(dir, name))) {
+            File tmp = new File(dir, name + ".tmp");
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
                 new YuvImage(nv21, ImageFormat.NV21, W, H, null).compressToJpeg(new Rect(0, 0, W, H), 95, out);
             }
-            tsv.append(name).append('\t').append(img.getTimestamp()).append('\t').append(System.currentTimeMillis()).append('\n');
+            tmp.renameTo(new File(dir, name));
+            tsv.append(name).append('\t').append(img.getTimestamp()).append('\t').append(System.currentTimeMillis())
+               .append('\t').append(android.os.SystemClock.elapsedRealtimeNanos()).append('\n');
             saved++;
             if (System.currentTimeMillis() - startMs >= SECONDS * 1000L) {
                 recording = false;
@@ -228,7 +281,9 @@ public class MainActivity extends Activity {
                     out.write(tsv.toString().getBytes());
                 }
                 beep(ToneGenerator.TONE_PROP_BEEP2);
-                ui("saved " + saved + " frames for product " + product + " clip " + clip);
+                ui("saved " + saved + " frames for product " + product + " clip " + clip
+                   + (pendingAnswer != null ? "\nanswer: " + pendingAnswer : ""));
+                pendingAnswer = null;
             }
         } catch (Exception e) {
             recording = false;

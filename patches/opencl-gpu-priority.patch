@@ -1,0 +1,63 @@
+--- a/ggml/src/ggml-opencl/ggml-opencl.cpp	2026-11-27 10:38:48.732245674 +0000
++++ b/ggml/src/ggml-opencl/ggml-opencl.cpp	2026-11-27 12:50:50.761910182 +0000
+@@ -32,6 +32,7 @@
+ );
+ 
+ #include <CL/cl.h>
++#include <CL/cl_ext.h>
+ 
+ #include <inttypes.h>
+ #include <string.h>
+@@ -6452,8 +6453,26 @@
+     cl_context            shared_context;
+     cl_context_properties properties[] = { (intptr_t) CL_CONTEXT_PLATFORM, (intptr_t) default_device->platform->id, 0 };
+ 
+-    CL_CHECK(
+-        (shared_context = clCreateContext(properties, device_ids.size(), device_ids.data(), NULL, NULL, &err), err));
++    // GGML_OPENCL_CONTEXT_PRIORITY=low|normal|high: Qualcomm's cl_qcom_priority_hint (a context property), which
++    // Adreno drivers use to schedule this context's GPU work relative to other contexts, e.g. an XR app's rendering.
++    shared_context = nullptr;
++    if (const char * cp = getenv("GGML_OPENCL_CONTEXT_PRIORITY")) {
++        const cl_context_properties CTX_PRIORITY_HINT_QCOM = 0x40C9, HINT_HIGH = 0x40CA, HINT_NORMAL = 0x40CB, HINT_LOW = 0x40CC;
++        char ext[16384] = {0};
++        clGetDeviceInfo(device_ids[0], CL_DEVICE_EXTENSIONS, sizeof(ext) - 1, ext, NULL);
++        GGML_LOG_WARN("ggml_opencl: cl_qcom_priority_hint %s; cl_khr_priority_hints %s\n",
++                      strstr(ext, "cl_qcom_priority_hint") ? "listed" : "not listed", strstr(ext, "cl_khr_priority_hints") ? "listed" : "not listed");
++        cl_context_properties hint = !strcmp(cp, "low") ? HINT_LOW : !strcmp(cp, "high") ? HINT_HIGH : HINT_NORMAL;
++        cl_context_properties pp[] = { (intptr_t) CL_CONTEXT_PLATFORM, (intptr_t) default_device->platform->id,
++                                       CTX_PRIORITY_HINT_QCOM, hint, 0 };
++        shared_context = clCreateContext(pp, device_ids.size(), device_ids.data(), NULL, NULL, &err);
++        GGML_LOG_WARN("ggml_opencl: context priority %s: %s (err %d)\n", cp, err == CL_SUCCESS ? "set" : "refused", err);
++        if (err != CL_SUCCESS) shared_context = nullptr;
++    }
++    if (!shared_context) {
++        CL_CHECK(
++            (shared_context = clCreateContext(properties, device_ids.size(), device_ids.data(), NULL, NULL, &err), err));
++    }
+ 
+     for (auto dev = candidate_devices, dev_end = candidate_devices + n_candidate_devices; dev != dev_end; dev++) {
+         GGML_LOG_INFO("\nggml_opencl: device: '%s (%s)'\n", dev->name, dev->version);
+@@ -6841,7 +6860,22 @@
+ #ifdef GGML_OPENCL_PROFILING
+     command_queue_props |= CL_QUEUE_PROFILING_ENABLE;
+ #endif
+-    CL_CHECK((backend_ctx->queue = clCreateCommandQueue(context, device, command_queue_props, &err), err));
++    // GGML_OPENCL_QUEUE_PRIORITY=low|med|high: create the queue with cl_khr_priority_hints, so that other GPU work
++    // (e.g. an XR app's rendering) can be scheduled ahead of inference. Falls back to a default queue if refused.
++    const char * prio_env = getenv("GGML_OPENCL_QUEUE_PRIORITY");
++    backend_ctx->queue = nullptr;
++    if (prio_env) {
++        cl_queue_priority_khr prio = !strcmp(prio_env, "low") ? CL_QUEUE_PRIORITY_LOW_KHR :
++                                     !strcmp(prio_env, "high") ? CL_QUEUE_PRIORITY_HIGH_KHR : CL_QUEUE_PRIORITY_MED_KHR;
++        cl_queue_properties qp[] = {CL_QUEUE_PROPERTIES, (cl_queue_properties) command_queue_props,
++                                    CL_QUEUE_PRIORITY_KHR, (cl_queue_properties) prio, 0};
++        backend_ctx->queue = clCreateCommandQueueWithProperties(context, device, qp, &err);
++        GGML_LOG_WARN("ggml_opencl: queue priority %s: %s (err %d)\n", prio_env, err == CL_SUCCESS ? "set" : "refused", err);
++        if (err != CL_SUCCESS) backend_ctx->queue = nullptr;
++    }
++    if (!backend_ctx->queue) {
++        CL_CHECK((backend_ctx->queue = clCreateCommandQueue(context, device, command_queue_props, &err), err));
++    }
+ 
+     // delay kernel loading until the first buffer is created
+     // load_cl_kernels(backend_ctx.get());

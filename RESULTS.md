@@ -236,3 +236,28 @@ Cross-check, optimised runtime, with Meta's Discover sample app rendering in the
 17.8 (25.0) s, to correct 12.8 (31.4) s, VLM calls 0.52. Per frame, localisation 3.46 -> 4.81 s (median) and a
 read 2.68 -> 3.37 s versus the run without rendering. Paired: +1 wrong [0, 3], +1 correct [-5, 6]; same answer on
 140/148 clips. The added error (p026_d) is a 29 read as 28 by both OCR and VLM on a later frame.
+
+## Reading beside rendering (2026-11-27)
+
+Foreground app: Meta's Discover sample, 72 Hz, one scene, headset at rest; reader = live loop (cross-check, replayed
+clips) in 10-minute blocks, alternating order; per-second compositor line (VrApi) logged on the headset.
+Scripts: `live/run_compositor.sh`, `live/compositor_eval.py`; logs: `data/compositor/`; figure: `figures/fig_render.py`.
+
+| Condition (2 blocks each) | App fps | Missed refreshes (stale) | s below 72 fps | Longest run | App GPU p95 |
+|---|---|---|---|---|---|
+| App alone | 72.7 | 0.06 % | 0-1 | - | 2.8 ms |
+| + optimised reader (default priority; original / priority-capable server) | 62.7 / 61.4 | 18.2 % / 20.1 % | 251 / 297 | 31 / 37 s | 81 / 86 ms |
+| + stock reader (vision encoder on CPU) | 69.6 | 6.5 % | 92 | 6 s | 9.2 ms |
+| + optimised reader, low GPU context priority | 72.3 | 3.3 % | 38 | 2 s | 11.7 ms |
+
+80-85 % of the misses fall in seconds with a VLM read in progress (app ~26 fps then); OCR on the CPU alone leaves 72 fps.
+Priority: the Adreno driver refuses cl_khr_priority_hints (clCreateCommandQueueWithProperties -> CL_INVALID_VALUE)
+but lists and accepts cl_qcom_priority_hint (context property 0x40C9, low = 0x40CC); patch
+`patches/opencl-gpu-priority.patch`, enabled with GGML_OPENCL_CONTEXT_PRIORITY=low. Cost on the clips each block
+reaches: median read 4.1 -> 5.2 s, median time to a correct date 11.1 -> 11.8 s (stock: 22.4 s); no wrong or false dates.
+
+## Faster localisation variants (2026-11-27, negative)
+
+`live/exp3/`: detector input capped at 960 / 1280 px and skipping lines with width/height > 12, on all 2,292 frames
+(x86, relative times). 960 px: 2.3x faster per frame but the cross-check (with desktop VLM reads) falls from 51 to
+39 correct dates; the line filter removes only ~0.6 lines per frame and saves nothing. Outputs: data/real/live2/exp3_*.tsv.gz.
