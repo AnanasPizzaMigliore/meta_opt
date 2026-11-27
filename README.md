@@ -1,6 +1,6 @@
 # meta_opt
 
-Code and data for "Reading the Fine Print on a Standalone XR Headset: On-Device VLM Latency and Reliability".
+Code and data for "Reading the Fine Print on a Standalone XR Headset: Latency, Reliability, and Sharing the GPU".
 
 A fine-tuned 0.8B vision-language model (Qwen3.5-0.8B) reads expiration dates on a Meta Quest 3S with
 llama.cpp (OpenCL backend). This repository holds the runtime changes, the benchmark and replay harnesses,
