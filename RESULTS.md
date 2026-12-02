@@ -344,3 +344,6 @@ cross-check 46/1/0, 42.3 %, 97.9 %, 10.4 (14.2) s, 7.0 (14.4) s, 0.45 VLM calls 
 Against the PP-OCRv5 cross-check: 46 vs 48 correct (-2 [-9, 5]), +12 [5, 20] by 7.5 s.
 The timed estimate (`policies/timed_ocr_model.py`) had predicted 37/4/0 and 45/1/1.
 
+Tuned OCR only with PP-OCRv6 tiny (same run and frames as OCR repeat; k=3, confidence >= 0.80, fixed on simulated
+photos): 34/2/0, precision 94.4 %, correct 6.7 (10.6) s; conf2_99: 13/0/0. Cross-check minus tuned OCR only:
+5 s +4 [-3, 11]; 10 s +3 [-5, 11]; 15 s +8 [1, 16]; all +12 [6, 19], wrong or false -1 [-4, 2].
