@@ -2,15 +2,18 @@
 
   llm-env python read_crops.py <image dir> <out json> [--cap 1024] [--port 8795]
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import argparse
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/user/qwen")
+sys.path.insert(0, str(REPO / "policies"))
 import eval_gguf as E
 
-G = "/home/user/qwen/gguf/"
+G = (str(WORK / "qwen/gguf") + "/")
 ap = argparse.ArgumentParser()
 ap.add_argument("folder")
 ap.add_argument("out")

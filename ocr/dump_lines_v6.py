@@ -6,13 +6,16 @@ line crops (ocrreplay.cpp).
   ocr-env python dump_lines.py <replay_images.txt> <out list> <out json>
 List format:  F <frame jpg on headset> <W> <H>  then one  L x0 y0 x1 y1  per recognised line.
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json
 import sys
 from pathlib import Path
 
 from paddleocr import PaddleOCR
 
-LOC = Path("/home/user/qwen/phone_bench/questcap_captures/pilot2/loc")
+LOC = Path(WORK / "qwen/phone_bench/questcap_captures/pilot2/loc")
 imgs, out_list, out_json, TIER = sys.argv[1:5]
 ocr = PaddleOCR(text_detection_model_name=f"PP-OCRv6_{TIER}_det", text_recognition_model_name=f"PP-OCRv6_{TIER}_rec",
                 use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False)

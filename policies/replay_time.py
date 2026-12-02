@@ -7,6 +7,9 @@ GPU, deployed config). A clip's time under a rule is the sum of those costs alon
 in Table 3 (to time exactly the outcomes reported there) and from the headset's own reads (deployed outcomes).
 
   python replay_time.py [replay_vlm.jsonl] [replay_loc.tsv]
+
+Table 2: the rows "VLM repeat" ... "OCR cross-check" (decisions from server reads); "Strict" = C/W when a day added
+to a month-year date counts as wrong. Tuned OCR only: ocr_conf_eval.py.
 """
 import collections
 import json
@@ -104,15 +107,24 @@ def ocr_confirmed_skip(fr):
     return "abstain", len(fr), read
 
 
+# Names as in the paper's Table 2. The cross-check row of Table 2 is "OCR cross-check" (reads only frames with an
+# OCR date); "OCR cross-check, every frame" is the variant its footnote times (same decisions, more VLM reads).
 RULES = {
-    "Until 2 agree": lambda fr: until2(fr),
-    "Fixed policy (gated, calendar)": lambda fr: until2(fr, gated=True, check_valid=True),
-    "Until OCR confirms or 2 agree": lambda fr: until2(fr, confirm=True),
-    "VLM confirmed by OCR": ocr_confirmed,
-    "  ..., read only frames with OCR date": ocr_confirmed_skip,
-    "OCR only: first parsed date": ocr_first,
-    "OCR only: until 2 OCR dates agree": ocr_until2,
+    "VLM repeat": lambda fr: until2(fr),
+    "Gated VLM repeat": lambda fr: until2(fr, gated=True, check_valid=True),
+    "Repeat or cross-check": lambda fr: until2(fr, confirm=True),
+    "OCR first date": ocr_first,
+    "OCR repeat": ocr_until2,
+    "OCR cross-check": ocr_confirmed_skip,
+    "OCR cross-check, every frame": ocr_confirmed,
 }
+
+
+def strict(o, a, truth):
+    """Strict scoring: a day added to a month-year ground truth counts as wrong."""
+    if o == "correct" and truth is not None and truth[2] is None and a[2] is not None:
+        return "wrong"
+    return o
 
 
 def q(a, p):
@@ -145,17 +157,19 @@ def main():
         if src == "hvlm" and have_read < len(allf):
             print("\n(headset decisions need every frame read on the headset; skipped)")
             continue
-        print(f"\n=== decisions from {'server reads (Table 3)' if src == 'vlm' else 'headset reads (deployed)'} ===")
+        print(f"\n=== decisions from {'server reads (Table 2)' if src == 'vlm' else 'headset reads (deployed)'} ===")
         print(f"{'rule':36s} {'corr':>4s} {'wrong':>5s} {'nodate':>6s} {'abst':>4s} {'false':>5s} {'prec':>6s} "
-              f"{'loc':>4s} {'reads':>5s} | {'time to answer or abstain (s)':>30s}")
+              f"{'strict':>6s} {'loc':>4s} {'reads':>5s} | {'time to answer or abstain (s)':>30s}")
         for name, f in RULES.items():
-            cnt = collections.Counter(); T = []; Td = []; nl = []; nr = []; complete = True
+            cnt = collections.Counter(); cs = collections.Counter(); T = []; Td = []; nl = []; nr = []; complete = True
             for (p, c), fr in clips.items():
                 for x in fr:
                     x["v"] = x[src]
                 a, n, rd = f(fr)
-                o = re_.outcome(a, None if c == "c" else tuple(re_.TRUTH[p]))
+                truth = None if c == "c" else tuple(re_.TRUTH[p])
+                o = re_.outcome(a, truth)
                 cnt[o] += 1
+                cs[strict(o, a, truth)] += 1
                 nl.append(n); nr.append(len(rd))
                 if any(fr[i]["loc"] is None for i in range(n)) or any(fr[i]["read"] is None for i in rd):
                     complete = False
@@ -168,7 +182,7 @@ def main():
             tt = (f"median {st.median(T):5.1f}  p90 {q(T, 90):5.1f}  mean {st.mean(T):5.1f}" if complete and T
                   else f"incomplete ({len(T)} clips timed)")
             print(f"{name:36s} {cnt['correct']:4d} {cnt['wrong']:5d} {cnt['missed']:6d} {cnt['abstain']:4d} "
-                  f"{cnt['false']:5d} {100 * cnt['correct'] / max(1, em):6.1f} {st.mean(nl):4.1f} {st.mean(nr):5.1f} | {tt}")
+                  f"{cnt['false']:5d} {100 * cnt['correct'] / max(1, em):6.1f} {str(cs['correct']) + '/' + str(cs['wrong']):>6s} {st.mean(nl):4.1f} {st.mean(nr):5.1f} | {tt}")
 
 
 def paired(src="vlm", n=5000, seed=1):
@@ -189,7 +203,7 @@ def paired(src="vlm", n=5000, seed=1):
             net[p] += (a == "correct") - (b == "correct")
     rng = random.Random(seed)
     v = sorted(sum(net[rng.choice(products)] for _ in products) for _ in range(n))
-    print(f"\npaired, dated clips (confirmed, OCR-only): {dict(trans)}")
+    print(f"\npaired, dated clips (OCR cross-check, OCR repeat): {dict(trans)}")
     print(f"net extra correct clips {sum(net.values())}, 95% product bootstrap {v[int(0.025 * n)]} to {v[int(0.975 * n)]}")
 
 

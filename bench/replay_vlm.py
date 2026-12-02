@@ -6,6 +6,9 @@ the deployed VLM on the Quest (config +stop_if, default clocks, as the 544-crop 
 read_s = server prompt + decode time (server timings; excludes the adb transport). Per-clip policy times are composed
 later from these per-frame reads plus on-headset localisation (replay_time.py).
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json
 import sys
 import time
@@ -15,7 +18,7 @@ import e2e_bench as eb
 import server_bench as sb
 
 HERE = Path(__file__).parent
-LOC = Path("/home/user/qwen/phone_bench/questcap_captures/pilot2/loc")
+LOC = Path(WORK / "qwen/phone_bench/questcap_captures/pilot2/loc")
 NAME = "+stop_if"
 
 

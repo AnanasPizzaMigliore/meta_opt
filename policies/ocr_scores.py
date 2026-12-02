@@ -2,14 +2,17 @@
 7 frames per clip), with the same models and settings as loc_clip.py, and check that the recognised text equals the
 stored meta.json all_lines.   ocr-env python ocr_scores.py <out json>
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json
 import sys
 from pathlib import Path
 
 from paddleocr import PaddleOCR
 
-LOC = Path("/home/user/qwen/phone_bench/questcap_captures/pilot2/loc")
-names = Path("/home/user/qwen/phone_bench/dvfs/revision/replay_images.txt").read_text().split()
+LOC = Path(WORK / "qwen/phone_bench/questcap_captures/pilot2/loc")
+names = Path(REPO / "data" / "measurements" / "replay_images.txt").read_text().split()
 pilot = []
 for p in ("p001", "p002", "p003"):
     for c in "abdc":

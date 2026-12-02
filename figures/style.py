@@ -16,7 +16,7 @@ INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 COL_W, TEXT_W = 3.33, 7.0                                   # ACM sigconf column / text width (in)
 
 mpl.rcParams.update({
-    "font.family": "Linux Biolinum O", "font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5,
+    "font.family": ["Linux Biolinum O", "DejaVu Sans"], "font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5,
     "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
     "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
@@ -28,5 +28,16 @@ mpl.rcParams.update({
 })
 
 
-def panel_label(ax, s):
+BLUE_LIGHT = "#a9c9ef"                                      # second part of a blue stacked bar (labelled directly)
+# Paper-wide colour roles: BLUE = the recommended configuration, ORANGE = the baseline / costly one,
+# AQUA = a third rule (labelled); stage pairs inside one bar use BLUE / BLUE_LIGHT.
+LW_MAIN, LW_AUX = 1.3, 0.9
+
+
+def panel_title(ax, letter, text):
+    """'(a) Title' at the top left of a panel, the same in every figure."""
+    ax.set_title(f"({letter}) {text}", loc="left", fontsize=7.5, color=INK, pad=3)
+
+
+def panel_label(ax, s):                                     # kept for old scripts
     ax.text(-0.02, 1.02, s, transform=ax.transAxes, ha="right", va="bottom", fontweight="bold", fontsize=8)

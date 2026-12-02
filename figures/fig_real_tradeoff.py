@@ -37,8 +37,11 @@ ax.annotate("OCR repeat, 2 / 3 / 4 agreeing frames (19\u201320 s)", (39.6, 100.0
             va="center", color=ORANGE, fontsize=6.5, textcoords="offset points")
 ax.annotate("cross-check, PP-OCRv5 (19 s)", (47.7, 100.0), xytext=(7, 0), ha="left", va="center",
             fontsize=6.5, color=VIOLET, fontweight="bold", textcoords="offset points")
-ax.annotate("cross-check, PP-OCRv6 tiers", (56.8, 93.8), xytext=(7, 0), ha="left", va="center", fontsize=6.5,
+ax.annotate("cross-check, PP-OCRv6:", (56.8, 93.8), xytext=(7, 7), ha="left", va="center", fontsize=6.5,
             color=VIOLET, textcoords="offset points")
+for name, x, y in XV6:
+    ax.annotate(name.split()[1], (x, y), xytext=(0, -7), ha="center", va="center", fontsize=6,
+                color=VIOLET, textcoords="offset points")
 
 ax.set_xlim(30, 90)
 ax.set_ylim(55, 104)

@@ -22,6 +22,9 @@ Outcome per product:
   python reading_policy.py sim        simulated frames of the 545-image test set (on-device detector, cap 1024)
   python reading_policy.py real [set] real Quest clips processed by process_clip.sh (needs <set>/truth.json; default pilot)
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import calendar
 import collections
 import json
@@ -93,10 +96,10 @@ def table(name, outs, cost):
 
 def sim():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("ev", "/home/user/qwen/eval_gguf.py")
+    spec = importlib.util.spec_from_file_location("ev", str(REPO / "policies" / "eval_gguf.py"))
     ev = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ev)
-    V = Path("/home/user/qwen/quest_sim/voting")
+    V = Path(WORK / "qwen/quest_sim/voting")
     files = [e["filename"] for e in json.load(open(ev.TEST_JSON))]
     gt = {e["filename"]: e for e in json.load(open(ev.GT_FILE))}
     metas = [json.load(open(V / f"frames_m/f{k}_meta.json")) for k in range(7)]
@@ -130,7 +133,7 @@ def sim():
 
 def real(set_="pilot"):
     """truth.json: {"p001": [2027, 7, null], "p002": "unknown", ...}; clips without a date side are clip c."""
-    L = Path("/home/user/qwen/phone_bench/questcap_captures") / set_ / "loc"
+    L = Path(WORK / "qwen/phone_bench/questcap_captures") / set_ / "loc"
     truth = json.load(open(L.parent / "truth.json"))
     for gated, cv in ((False, False), (True, False), (True, True)):
         outs, rows = [], []

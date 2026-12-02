@@ -1,16 +1,19 @@
 """Read the PP-OCRv6 crops of every replayed clip with the VLM (host GPU, same server, prompt and decoding as
 read_crops.py), one server for all clips.   llm-env python read_v6.py <tier> [--cap 1024]
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import argparse
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/user/qwen")
+sys.path.insert(0, str(REPO / "policies"))
 import eval_gguf as E
 
-G = "/home/user/qwen/gguf/"
-ROOT = Path("/home/user/qwen/phone_bench/questcap_captures/pilot2/loc_v6")
+G = (str(WORK / "qwen/gguf") + "/")
+ROOT = Path(WORK / "qwen/phone_bench/questcap_captures/pilot2/loc_v6")
 ap = argparse.ArgumentParser()
 ap.add_argument("tier")
 ap.add_argument("--cap", type=int, default=1024)

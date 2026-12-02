@@ -6,6 +6,7 @@ seconds below the refresh target, longest run of such seconds, app GPU time (med
 and temperature. For loop blocks, stale frames in seconds with an OCR pass or a VLM read in progress against the rest.
 """
 import collections
+import gzip
 import glob
 import os
 import re
@@ -15,7 +16,8 @@ import sys
 D = sys.argv[1]
 LINE = re.compile(r"^\s*(\d+\.\d+).*VrApi\s*:\s*FPS=(\d+)/(\d+),.*?Stale=(\d+),.*?CPU4/GPU=(\d+)/(\d+),.*?Temp=([\d.]+)C.*?App=([\d.]+)ms")
 samples = []
-for l in open(os.path.join(D, "vrapi.log"), errors="ignore"):
+_log = os.path.join(D, "vrapi.log")
+for l in (open(_log, errors="ignore") if os.path.exists(_log) else gzip.open(_log + ".gz", "rt", errors="ignore")):
     m = LINE.match(l)
     if m:
         t, fps, tgt, stale, cl, gl, temp, app = m.groups()

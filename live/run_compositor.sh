@@ -12,9 +12,9 @@ set -u
 NAME=${1:-comp_$(date +%m%d_%H%M)}
 SERIAL=${SERIAL:?set SERIAL to the headset serial}; export ANDROID_SERIAL=$SERIAL
 APP=${APP:-com.meta.samples.discover}; ORDER=${ORDER:-A B C C B A}; BLOCK_S=${BLOCK_S:-600}; GAP_S=${GAP_S:-60}
-A="$HOME/qwen/phone_bench/adbq -s $SERIAL"; export E2E_ADB=$HOME/qwen/phone_bench/adbq
+A="${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq -s $SERIAL"; export E2E_ADB=${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq
 H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr
-OUT=$HOME/qwen/phone_bench/dvfs/revision/compositor/$NAME; mkdir -p "$OUT"
+OUT=${META_OPT_WORK:-$HOME}/qwen/phone_bench/dvfs/revision/compositor/$NAME; mkdir -p "$OUT"
 fg_ok() { $A shell "dumpsys activity activities | grep -m1 topResumedActivity" 2>/dev/null | grep -q "$APP"; }
 dev_ms() { $A shell 'n=$(date +%s%N); echo ${n%??????}' | tr -d '\r'; }   # mksh arithmetic is 32-bit: trim digits
 stop_loop() { $A shell 'pkill -f "[l]iveloop2" ; pkill -f "[l]lama-server-opencl"' > /dev/null 2>&1; }
@@ -38,15 +38,18 @@ for cond in $ORDER; do
       C) CONF="orig"; CFG=stock ;;
       D) CONF="+stop_if"; CFG=opt; export LLAMA_SERVER_BIN=llama-server-opencl-prio ;;
       L) CONF="+stop_if"; CFG=opt; export LLAMA_SERVER_BIN=llama-server-opencl-prio LLAMA_SERVER_ENV="GGML_OPENCL_CONTEXT_PRIORITY=low" ;;
+      # N, T: as L, with the CPU text finder at nice 19 (N) or on 2 of the 4 fast cores with 2 threads (T)
+      N|T) CONF="+stop_if"; CFG=opt; export LLAMA_SERVER_BIN=llama-server-opencl-prio LLAMA_SERVER_ENV="GGML_OPENCL_CONTEXT_PRIORITY=low" ;;
     esac
-    (cd $HOME/qwen/phone_bench/dvfs && python3 -c "
+    case $cond in N) PRE="nice -n 19 taskset 3c"; THR=4 ;; T) PRE="taskset 30"; THR=2 ;; *) PRE="taskset 3c"; THR=4 ;; esac
+    (cd "$(dirname "$(readlink -f "$0")")/../bench" && python3 -c "
 import e2e_bench as eb
 m, env, extra, tf, stop, lv = eb.CONFIGS['$CONF']
 eb.start(m, env, extra); eb.read('0003.jpg', tf, stop)") > /dev/null 2>&1 || { echo "server start failed"; status=4; break; }
   fi
   t0=$(dev_ms)
   if [ "$cond" != A ]; then
-    $A shell "cd $R && (LD_LIBRARY_PATH=$R nohup timeout $BLOCK_S taskset 3c ./liveloop2 PP-OCRv5_mobile_det.onnx latin_PP-OCRv5_mobile_rec.onnx latin_dict.txt live_plan_run.txt frames xcheck live_prefix_$CFG.json live_suffix_$CFG.json 8898 4 > ${NAME}_b${i}_$cond.tsv 2> ${NAME}_b${i}_$cond.err &)"
+    $A shell "cd $R && (LD_LIBRARY_PATH=$R nohup timeout $BLOCK_S $PRE ./liveloop2 PP-OCRv5_mobile_det.onnx latin_PP-OCRv5_mobile_rec.onnx latin_dict.txt live_plan_run.txt frames xcheck live_prefix_$CFG.json live_suffix_$CFG.json 8898 $THR > ${NAME}_b${i}_$cond.tsv 2> ${NAME}_b${i}_$cond.err &)"
   fi
   echo "$(date +%T) block $i ($cond) started"
   miss=0; valid=1; el=0

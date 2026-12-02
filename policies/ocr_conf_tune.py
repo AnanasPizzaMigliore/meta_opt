@@ -13,13 +13,16 @@ choose the one with the most correct dates; ties -> fewer frames read, then high
 
   llm-env python ocr_conf_tune.py      -> writes ocr_conf_choice.json
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import collections
 import datetime
 import importlib.util
 import json
 from pathlib import Path
 
-V = Path("/home/user/qwen/quest_sim/voting")
+V = Path(WORK / "qwen/quest_sim/voting")
 K, TAUS = (1, 2, 3), (0.0, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.99)
 F = ("year", "month", "day")
 
@@ -31,7 +34,7 @@ def load(name, path):
     return m
 
 
-ob = load("ob", "/home/user/qwen/ocr_baseline.py")
+ob = load("ob", str(REPO / "policies" / "ocr_baseline.py"))
 
 
 def select_conf(lines):
@@ -83,7 +86,7 @@ def stats(outs):
 
 
 def main():
-    ev = load("ev", "/home/user/qwen/eval_gguf.py")
+    ev = load("ev", str(REPO / "policies" / "eval_gguf.py"))
     files = [e["filename"] for e in json.load(open(ev.TEST_JSON))]
     gt = {e["filename"]: e for e in json.load(open(ev.GT_FILE))}
     truth = {f: (tuple(gt[f].get(x) for x in F) if any(gt[f].get(x) is not None for x in F) else None) for f in files}
@@ -122,7 +125,7 @@ def main():
     choice = max(ok, key=lambda g: (g["correct"], -g["frames"], g["tau"])) if ok else None
     out = dict(chosen_at=datetime.datetime.now().isoformat(timespec="seconds"), rule=__doc__.strip().splitlines()[0],
                dev_reference=ref, choice=choice, grid=grid)
-    json.dump(out, open(Path(__file__).parent / "ocr_conf_choice.json", "w"), indent=1)
+    json.dump(out, open(REPO / "data" / "measurements" / "ocr_conf_choice.json", "w"), indent=1)
     print("CHOICE:", choice)
 
 

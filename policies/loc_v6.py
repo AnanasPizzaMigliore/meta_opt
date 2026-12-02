@@ -5,6 +5,9 @@ loc_clip.py, so that the VLM reads and the stopping rules can be recomputed.
   ocr6-env python loc_v6.py <tier: tiny|small|medium> [out root]
 Writes <out root>/<tier>/<clip>_rot0/{meta.json,x1/,x2/}.
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json
 import sys
 import time
@@ -17,9 +20,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from loc_clip import locate, sharpness  # noqa: E402
 
 tier = sys.argv[1]
-ROOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/home/user/qwen/phone_bench/questcap_captures/pilot2/loc_v6")
-LOC = Path("/home/user/qwen/phone_bench/questcap_captures/pilot2/loc")
-names = Path("/home/user/qwen/phone_bench/dvfs/revision/replay_images.txt").read_text().split()
+ROOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(WORK / "qwen/phone_bench/questcap_captures/pilot2/loc_v6")
+LOC = Path(WORK / "qwen/phone_bench/questcap_captures/pilot2/loc")
+names = Path(REPO / "data" / "measurements" / "replay_images.txt").read_text().split()
 ocr = PaddleOCR(text_detection_model_name=f"PP-OCRv6_{tier}_det", text_recognition_model_name=f"PP-OCRv6_{tier}_rec",
                 use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False)
 metas = {}

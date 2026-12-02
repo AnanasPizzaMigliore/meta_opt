@@ -1,7 +1,7 @@
 #!/bin/bash
 # Headset replay, part 2: after the VLM replay finishes, push the frames and time localisation on the Quest.
 ADB="$HOME/android-sdk/platform-tools/adb -s HEADSET_SERIAL"
-H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr; OUT=$HOME/qwen/phone_bench/dvfs/revision/replay_loc.tsv
+H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr; OUT=${META_OPT_WORK:-$HOME}/qwen/phone_bench/dvfs/revision/replay_loc.tsv
 while pgrep -f "replay_vlm.py" > /dev/null; do sleep 20; done
 echo "VLM replay finished $(date)"
 $ADB shell "pkill -f '[l]lama-server-opencl'; mkdir -p $R/frames"

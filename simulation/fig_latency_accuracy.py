@@ -11,6 +11,9 @@ Visual tokens per crop follow llama.cpp's resize to the token cap; the text part
 
   python fig_latency_accuracy.py  ->  <paper>/figures/latency_accuracy.{pdf,png} and .csv (table view)
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import csv
 import importlib.util
 import json
@@ -27,10 +30,10 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).parent
-OUT = Path("/home/user/NOSSDAV 2027/paper/figures")
+OUT = Path(REPO)
 K = 7
 sys.argv = sys.argv[:1]
-spec = importlib.util.spec_from_file_location("ev", "/home/user/qwen/eval_gguf.py")
+spec = importlib.util.spec_from_file_location("ev", str(REPO / "policies" / "eval_gguf.py"))
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 files = [e["filename"] for e in json.load(open(ev.TEST_JSON))]
@@ -39,7 +42,7 @@ F = ("year", "month", "day")
 dated = [f for f in files if any(gt[f].get(k) is not None for k in F)]
 
 # ---- cost models (fitted on headset measurements) ----
-rows = [json.loads(l) for l in open("/home/user/qwen/phone_bench/dvfs/e2e_if40.jsonl")]
+rows = [json.loads(l) for l in open(str(WORK / "qwen/phone_bench/dvfs/e2e_if40.jsonl"))]
 xy = [(r["prompt_n"], r["read_s"]) for r in rows if r["config"] in ("+stop_if_max", "+cap384_if_max")]
 READ = np.polyfit([a for a, _ in xy], [b for _, b in xy], 2)
 TEXT_TOKENS = 185
@@ -127,7 +130,7 @@ for r in table:
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 SERIES = {1024: ("#2a78d6", "o", "1024 visual-token cap"), 384: ("#eb6834", "s", "384 visual-token cap")}
 import sys as _sys
-_sys.path.insert(0, "/home/user/NOSSDAV 2027/paper/figures/src")
+_sys.path.insert(0, str(REPO / "figures"))
 import style  # noqa: E402,F401  shared paper style (Linux Biolinum O, thin axes, recessive grid)
 fig, ax = plt.subplots(figsize=(3.33, 2.35))
 ORDER = ["1 frame", "until 2 agree", "vote 3", "vote 5", "vote 7"]

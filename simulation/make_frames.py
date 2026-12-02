@@ -12,6 +12,9 @@ date-text crop is zoomed 2x:  frames/f<k>/<file>  +  frames/f<k>_meta.json
 
 Optimistic like the rest of quest_sim: perturbations of one sharp photo are more alike than real frames.
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json
 import re
 import sys
@@ -28,8 +31,8 @@ DET = sys.argv[2] if len(sys.argv) > 2 else "PP-OCRv5_server_det"     # PP-OCRv5
 TAG = "" if DET == "PP-OCRv5_server_det" else "_m"
 N = int(sys.argv[3]) if len(sys.argv) > 3 else None
 HERE = Path(__file__).parent
-SRC = Path("/home/user/Dataset/test")
-FILES = [e["filename"] for e in json.load(open("/home/user/Dataset/test.json"))][:N]
+SRC = Path(WORK / "Dataset/test")
+FILES = [e["filename"] for e in json.load(open(str(WORK / "Dataset/test.json")))][:N]
 S = 960
 
 MONTH = r"(jan|ene|feb|fev|mar|abr|apr|avr|may|mai|jun|jui|jul|ago|aug|aou|sep|set|oct|out|okt|nov|dic|dec|dez)"

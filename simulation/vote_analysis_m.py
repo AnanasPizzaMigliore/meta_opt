@@ -10,6 +10,9 @@ Policies over the first n frames of each product (answer = the (year, month, day
 Metrics: exact = fully correct / images with a date (the paper's metric; an abstention counts as wrong);
 false dates = no-date images given a date; coverage = share answered; selective = correct / answered.
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import importlib.util
 import json
 import statistics as st
@@ -21,7 +24,7 @@ HERE = Path(__file__).parent
 CAP = sys.argv[1] if len(sys.argv) > 1 else "384"
 PFX = sys.argv[2] if len(sys.argv) > 2 else ""
 sys.argv = sys.argv[:1]
-spec = importlib.util.spec_from_file_location("ev", "/home/user/qwen/eval_gguf.py")
+spec = importlib.util.spec_from_file_location("ev", str(REPO / "policies" / "eval_gguf.py"))
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 files = [e["filename"] for e in json.load(open(ev.TEST_JSON))]

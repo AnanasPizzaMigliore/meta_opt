@@ -8,13 +8,16 @@ frames and dates on no-date frames, and decisions on the 148 clips over the firs
                     variant's OCR date
   OCR repeat        first OCR date seen on two frames
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[2]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import collections
 import json
 import statistics as st
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/user/qwen/quest_sim/real")
+sys.path.insert(0, str(REPO / "policies"))
 import real_eval as re_
 import reading_policy as rp
 

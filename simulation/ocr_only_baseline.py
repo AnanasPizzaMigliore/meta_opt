@@ -11,6 +11,9 @@ Also reported, because the OCR lines cost nothing extra once localisation has ru
 
   python ocr_only_baseline.py [cap]
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import importlib.util
 import json
 import statistics as st
@@ -30,8 +33,8 @@ def load(name, path):
     return m
 
 
-ev = load("ev", "/home/user/qwen/eval_gguf.py")
-ob = load("ob", "/home/user/qwen/ocr_baseline.py")
+ev = load("ev", str(REPO / "policies" / "eval_gguf.py"))
+ob = load("ob", str(REPO / "policies" / "ocr_baseline.py"))
 files = [e["filename"] for e in json.load(open(ev.TEST_JSON))]
 gt = {e["filename"]: e for e in json.load(open(ev.GT_FILE))}
 F = ("year", "month", "day")

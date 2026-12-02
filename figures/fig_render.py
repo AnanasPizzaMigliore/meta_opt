@@ -8,7 +8,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from style import BLUE, GRID, INK, INK2, ORANGE, COL_W
+from style import BLUE, GRID, INK, INK2, ORANGE, COL_W, LW_AUX, panel_title
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data/compositor/comp_prio1"
@@ -33,8 +33,9 @@ def reads(path):
     return iv
 
 
-fig, axes = plt.subplots(2, 1, figsize=(COL_W, 1.85), sharex=True, gridspec_kw={"hspace": 0.45})
-for ax, b, title, col in ((axes[0], 1, "Reader at default GPU priority", ORANGE), (axes[1], 2, "Reader at low GPU priority", BLUE)):
+fig, axes = plt.subplots(2, 1, figsize=(COL_W, 1.95), sharex=True, gridspec_kw={"hspace": 0.5})
+for ax, b, letter, title, col in ((axes[0], 1, "a", "Reader at default GPU priority", ORANGE),
+                                  (axes[1], 2, "b", "Reader at low GPU priority", BLUE)):
     cond, t0 = blocks[b]
     xs = [(t - t0) / 1000 - T0 for t, _ in samples if T0 <= (t - t0) / 1000 <= T0 + SPAN]
     ys = [f for t, f in samples if T0 <= (t - t0) / 1000 <= T0 + SPAN]
@@ -42,11 +43,11 @@ for ax, b, title, col in ((axes[0], 1, "Reader at default GPU priority", ORANGE)
         a, e = (a - t0) / 1000 - T0, (e - t0) / 1000 - T0
         if e > 0 and a < SPAN:
             ax.axvspan(max(a, 0), min(e, SPAN), color=GRID, lw=0, zorder=0)
-    ax.plot(xs, ys, color=col, lw=0.9)
+    ax.plot(xs, ys, color=col, lw=LW_AUX)
     ax.axhline(72, color=INK2, lw=0.5, ls=(0, (2, 2)))
     ax.set_ylim(0, 80); ax.set_yticks([0, 36, 72]); ax.set_xlim(0, SPAN)
-    ax.set_title(title, loc="left", fontsize=7.5, color=INK, pad=2)
-    ax.set_ylabel("app fps")
-axes[1].set_xlabel("time (s)")
+    panel_title(ax, letter, title)
+    ax.set_ylabel("App fps")
+axes[1].set_xlabel("Time within the 150 s excerpt (s)")
 fig.savefig(ROOT / "render.pdf")
 fig.savefig(ROOT / "render.png", dpi=220)

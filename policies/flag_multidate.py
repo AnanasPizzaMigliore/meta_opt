@@ -8,6 +8,9 @@ crop showing the true date, and build one contact sheet for the author to check.
 
   llm-env python flag_multidate.py [out dir]
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import collections
 import json
 import sys
@@ -18,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 import real_eval as re_
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("multidate_check")
-P2 = Path("/home/user/qwen/phone_bench/questcap_captures/pilot2")
+P2 = Path(WORK / "qwen/phone_bench/questcap_captures/pilot2")
 RUNS = [("v5", P2 / "loc")] + [(f"v6{t}", P2 / "loc_v6" / t) for t in ("tiny", "small", "medium")]
 FONT = ImageFont.truetype(str(next(Path.home().glob(".TinyTeX/texmf-dist/fonts/opentype/public/libertine/LinBiolinum_R.otf"))), 22)
 

@@ -7,17 +7,17 @@
 #      START_AT (first SEQ to run, to resume after an interruption).
 set -u
 TRIALS=${1:?trial list}; NAME=${2:-livecam_$(date +%m%d_%H%M)}
-SERIAL=${SERIAL:?set SERIAL}; export ANDROID_SERIAL=$SERIAL E2E_ADB=$HOME/qwen/phone_bench/adbq
+SERIAL=${SERIAL:?set SERIAL}; export ANDROID_SERIAL=$SERIAL E2E_ADB=${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq
 SECONDS_REC=${SECONDS_REC:-20}; DELAY_S=${DELAY_S:-8}; RULE=${RULE:-xcheck}; CFG=${CFG:-opt}; START_AT=${START_AT:-1}
 PKG=org.example.questcap; APPD=/sdcard/Android/data/$PKG/files
-A="$HOME/qwen/phone_bench/adbq -s $SERIAL"; H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr
-OUT=$HOME/qwen/phone_bench/dvfs/revision/livecam/$NAME; mkdir -p "$OUT"; cp "$TRIALS" "$OUT/trials.txt"
+A="${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq -s $SERIAL"; H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr
+OUT=${META_OPT_WORK:-$HOME}/qwen/phone_bench/dvfs/revision/livecam/$NAME; mkdir -p "$OUT"; cp "$TRIALS" "$OUT/trials.txt"
 fg_ok() { $A shell "dumpsys activity activities | grep -m1 topResumedActivity" 2>/dev/null | grep -q "$PKG"; }
 fg_ok || { echo "ABORT: open the capture app in the headset first"; exit 3; }
 $A push $H/liveloop2 $H/latin_dict.txt $R/ > /dev/null && $A push $H/live_plan.txt $R/live_plan_run.txt > /dev/null
 if [ "$RULE" != ocronly ]; then
   [ "$CFG" = opt ] && CONF="+stop_if" || CONF="orig"
-  (cd $HOME/qwen/phone_bench/dvfs && python3 -c "
+  (cd "$(dirname "$(readlink -f "$0")")/../bench" && python3 -c "
 import e2e_bench as eb
 m, env, extra, tf, stop, lv = eb.CONFIGS['$CONF']
 eb.start(m, env, extra); eb.read('0003.jpg', tf, stop); print('server up')") || { echo "server start failed"; exit 4; }

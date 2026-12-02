@@ -89,7 +89,7 @@ localisation on real frames (2.4 vs 3.3 s). Figure: `figures/simulation_latency_
 Repeated errors in simulation: 39 % of pairs of wrong reads of one image are identical (945 of 2425); "April
 2027, no day" is emitted on 161 frames of 62 images.
 
-## Full real-video table (paper Table 2 shows four rules)
+## Full real-video table (paper Table 2)
 
 PP-OCRv5 mobile, 37 held-out products, 111 dated clips, 37 no-date sides; decisions from desktop reads; time is
 the serial sum of per-frame headset costs, median (p90).
@@ -112,7 +112,7 @@ product-bootstrap CI -3 to +11). Posture (gated VLM repeat correct): bent arm 24
 the cross-check abstains on 13 / 19 / 26. Repeated errors: 35 % of pairs of wrong reads within a clip identical
 (895 of 2569) vs 4.8 % across products; 41 % of pairs of invented dates on no-date sides (493 of 1197).
 
-## PP-OCRv6 (paper: one paragraph)
+## PP-OCRv6 (paper Table 3)
 
 | OCR model | OCR date correct per dated frame | Gated VLM repeat precision | OCR repeat (2) | Cross-check correct / wrong / false (precision, 95 % CI) |
 |---|---|---|---|---|
@@ -170,7 +170,7 @@ Paired by product (5000 resamples): cross-check minus (a) +25 correct (95 % CI +
 dated frames. Confidence scores come from a rerun of the same OCR whose text is identical on all 1120 frames
 (`data/real/ocr_scores_v5.json`).
 
-## Live decision loop on the headset (paper Table 5)
+## Live decision loop on the headset (paper Table 4)
 
 `live/liveloop.cpp` runs on the Quest: sampled frames of each recorded clip arrive every 0.75 s, the loop
 localises the newest frame (PP-OCRv5 mobile, ONNX Runtime, 4 CPU threads) and drops older ones, sends the crop
@@ -237,7 +237,7 @@ Cross-check, optimised runtime, with Meta's Discover sample app rendering in the
 read 2.68 -> 3.37 s versus the run without rendering. Paired: +1 wrong [0, 3], +1 correct [-5, 6]; same answer on
 140/148 clips. The added error (p026_d) is a 29 read as 28 by both OCR and VLM on a later frame.
 
-## Reading beside rendering (2026-11-27)
+## Reading beside rendering (2026-11-27; paper Sec. 6, Figure 4, Table 5)
 
 Foreground app: Meta's Discover sample, 72 Hz, one scene, headset at rest; reader = live loop (cross-check, replayed
 clips) in 10-minute blocks, alternating order; per-second compositor line (VrApi) logged on the headset.
@@ -256,7 +256,7 @@ but lists and accepts cl_qcom_priority_hint (context property 0x40C9, low = 0x40
 `patches/opencl-gpu-priority.patch`, enabled with GGML_OPENCL_CONTEXT_PRIORITY=low. Cost on the clips each block
 reaches: median read 4.1 -> 5.2 s, median time to a correct date 11.1 -> 11.8 s (stock: 22.4 s); no wrong or false dates.
 
-Tails per block (paper Table 6): worst one-second sample 73 stale refreshes (a whole second) with the optimised or
+Tails per block (paper Table 5): worst one-second sample 73 stale refreshes (a whole second) with the optimised or
 stock reader, 14-27 at low priority; compositor tears per minute 0.6-1.0 alone, 8.7-9.7 stock, 33-55 optimised,
 33-46 optimised at low priority. Tears fall almost only in seconds overlapping a VLM read: 3.4-3.6 per second at
 default priority, 1.9-2.5 at low, 0.3 with the stock reader, ~0.1 otherwise. Low priority protects the app's frames
@@ -267,3 +267,41 @@ but not all of the compositor's deadlines; next test: shorter GPU kernels (small
 `live/exp3/`: detector input capped at 960 / 1280 px and skipping lines with width/height > 12, on all 2,292 frames
 (x86, relative times). 960 px: 2.3x faster per frame but the cross-check (with desktop VLM reads) falls from 51 to
 39 correct dates; the line filter removes only ~0.6 lines per frame and saves nothing. Outputs: data/real/live2/exp3_*.tsv.gz.
+
+## Strict day scoring (paper Table 2, "Strict" column)
+
+The main tables accept any day when the ground truth prints only month and year. Counting an added day as wrong
+(`policies/replay_time.py`, column `strict`), correct / wrong on the 111 dated clips: VLM repeat 60/28, gated VLM
+repeat 60/27, repeat or cross-check 62/27, OCR first date 52/16, OCR repeat 47/5, tuned OCR only 44/4, cross-check
+50/3. Over the four OCR models the cross-check keeps 89-94 % precision, OCR repeat 81-90 %. Live replay (Table 4
+runs): cross-check 45/4 (lenient 48/1), OCR repeat 40/5 (43/2).
+
+## Timed estimate with PP-OCRv6 tiny (paper Sec. 5.2)
+
+`policies/timed_ocr_model.py` (output: `data/measurements/timed_ocr_model_2026-12-01.txt`). Pipelined like the live
+loop, all seven frames available at once (optimistic: on PP-OCRv5 it gives 32 and 27 correct by 10 s for OCR repeat
+and the cross-check, where the live replay measured 27 and 24). PP-OCRv6 tiny localisation measured on 259 of the
+1,036 frames, the rest scaled by the median tiny/v5 ratio 0.38. Correct / wrong / false by deadline:
+
+| | 5 s | 10 s | 20 s | 30 s | all |
+|---|---|---|---|---|---|
+| v5 OCR repeat | 4/0/0 | 32/0/0 | 45/0/0 | 49/2/0 | 49/3/0 |
+| v5 cross-check | 4/0/0 | 27/0/0 | 47/0/0 | 52/0/0 | 53/0/0 |
+| v6 tiny OCR repeat | 31/1/0 | 37/1/0 | 37/4/0 | 37/4/0 | 37/4/0 |
+| v6 tiny cross-check | 13/0/0 | 33/1/1 | 42/1/1 | 43/1/1 | 45/1/1 |
+
+## Discover, 148 clips at both GPU priorities (2026-11-28)
+
+`data/real/live2/disc_prio148/`: the 148 clips in four blocks (D L L D, one half of the clips per block, Discover in
+front). Cross-check correct / wrong / false: default 51/2/0, low priority 49/2/0; same answer on 146 of 148 clips;
+30 and 52-53 VLM reads per block for each half of the clips at either priority.
+
+## Toybox, OCR only against the cross-check (2026-12-01; paper Table 5, last panel)
+
+`data/real/live2/toy_ocr_vs_vlm/`: Meta's Toybox sample (90 Hz) in front; blocks O D L L D O, each block one half
+of the 148 clips; the text finder on two cores (`taskset 30`, 2 threads) in every block. O = OCR only
+(`ocronly`: the ocr2 / conf3_80 / conf2_99 rules on the same frames), D / L = cross-check at default / low GPU
+priority. Outcomes: OCR repeat 45/3/0, cross-check 45/2/0 (default) and 47/1/0 (low). By 10 s the low-priority
+cross-check has 15 fewer correct dates than OCR repeat (95 % product CI -24 to -7); overall +2 (-3 to +7).
+Compositor (`live/compositor_split.py`): stale 5.4-5.9 / 16.7-23.1 / 4.9-5.0 %, tears 1.3 / 42-86 / 38-77 per
+minute, app GPU p95 5.9-6.1 / 79-98 / 9.0-9.7 ms for O / D / L.

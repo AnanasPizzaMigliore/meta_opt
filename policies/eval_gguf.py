@@ -5,11 +5,14 @@ Supports CPU and Vulkan backends.
 
 Usage:
     python eval_gguf.py \
-        --model /home/user/qwen/gguf/qwen35_finetuned_Q4_K_M.gguf \
-        --mmproj /home/user/qwen/gguf/Qwen3.5-0.8B-mmproj-f16.gguf \
+        --model $META_OPT_WORK/qwen/gguf/qwen35_finetuned_Q4_K_M.gguf \
+        --mmproj $META_OPT_WORK/qwen/gguf/Qwen3.5-0.8B-mmproj-f16.gguf \
         --backend cpu \
-        --output /home/user/qwen/gguf_results/finetuned_Q4_K_M_cpu.json
+        --output $META_OPT_WORK/qwen/gguf_results/finetuned_Q4_K_M_cpu.json
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import argparse
 import subprocess
 import time
@@ -21,10 +24,10 @@ import requests
 from pathlib import Path
 from collections import defaultdict
 
-TEST_JSON   = "/home/user/Dataset/test.json"
-TEST_FOLDER = "/home/user/Dataset/test/"
-GT_FILE     = "/home/user/Dataset/expiration_dates_details_true.json"
-LLAMA_SERVER = "/home/user/llama.cpp/build/bin/llama-server"
+TEST_JSON   = str(WORK / "Dataset/test.json")
+TEST_FOLDER = (str(WORK / "Dataset/test") + "/")
+GT_FILE     = str(WORK / "Dataset/expiration_dates_details_true.json")
+LLAMA_SERVER = str(WORK / "llama.cpp/build/bin/llama-server")
 
 GEN_MAX_TOKENS = 2000
 CTX_SIZE       = 16384  # enough for large images + prompt + response

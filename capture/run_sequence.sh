@@ -3,7 +3,7 @@
 #   run_sequence.sh FIRST LAST [GAP_CLIP_S] [GAP_PRODUCT_S]
 # For each product FIRST..LAST: clips a (bent arm), b (close), d (straight arm), c (side without a date). Each clip: warning beep, 2 s, 12 s recording, double beep.
 # GAP_CLIP_S (default 8) to reposition between clips, GAP_PRODUCT_S (default 20) to change product.
-A="$HOME/qwen/phone_bench/adbq -s ${QUEST:-HEADSET_IP:5555}"
+A="${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq -s ${QUEST:-HEADSET_IP:5555}"
 first=${1:?first product}; last=${2:?last product}; gc=${3:-8}; gp=${4:-20}
 for p in $(seq "$first" "$last"); do
   for c in ${CLIPS:-a b d c}; do

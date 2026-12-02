@@ -6,6 +6,9 @@ then measured. Optional per-read DVFS: levels are set before each request (stati
 
   python server_bench.py <out.jsonl> <config-name>...   (configs below)
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import base64
 import json
 import re
@@ -18,8 +21,8 @@ ADB = __import__("os").environ.get("E2E_ADB") or str(Path.home() / "android-sdk/
 R = "/data/local/tmp/edb"
 PORT = 8898
 HERE = Path(__file__).parent
-PROMPT = Path("/home/user/qwen/phone_bench/bundle/prompt.txt").read_text()
-CROPS = Path("/home/user/qwen/quest_sim/C_S960_x2")
+PROMPT = Path(REPO / "bench" / "prompt.txt").read_text()
+CROPS = Path(WORK / "qwen/quest_sim/C_S960_x2")
 IMAGES = ["0047.jpg", "0129.jpg", "0239.jpg", "0294.jpg", "0536.jpg", "0577.jpg", "0669.jpg", "1381.jpg",
           "1547.jpg", "1563.jpg"]
 MTP = "qwen35_groupA_a3mtp_Q4_0.gguf"

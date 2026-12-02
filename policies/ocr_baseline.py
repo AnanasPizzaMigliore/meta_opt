@@ -21,6 +21,9 @@ Review 10 variants (outputs in ocr_baseline/<tag>/):
     conda run -n ocr python ocr_baseline.py ocr --dataset products_real --tag products_real
     python ocr_baseline.py parse --tag test_2336
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import argparse
 import json
 import re
@@ -28,10 +31,10 @@ import time
 import unicodedata
 from pathlib import Path
 
-DS = Path("/home/user/Dataset")
-OUT = Path("/home/user/qwen/gguf_results/ocr_baseline")
+DS = Path(WORK / "Dataset")
+OUT = Path(WORK / "qwen/gguf_results/ocr_baseline")
 RAW = OUT / "ocr_raw.json"
-PR_DIR = Path("/home/user/qwen/Products-Real/evaluation")
+PR_DIR = Path(WORK / "qwen/Products-Real/evaluation")
 
 MONTHS = {}
 for i, names in enumerate([

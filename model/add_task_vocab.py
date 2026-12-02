@@ -10,17 +10,20 @@ stored as F16; all other tokens map to a zero pad row whose bias is -inf.
 
   python add_task_vocab.py in.gguf out.gguf
 """
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json
 import sys
 
 import numpy as np
 from tokenizers import Tokenizer
 
-sys.path.insert(0, "/home/user/llama.cpp/gguf-py")
+sys.path.insert(0, str(WORK / "llama.cpp/gguf-py"))
 import gguf  # noqa: E402
 from gguf.quants import dequantize  # noqa: E402
 
-TOK = Tokenizer.from_file("/home/user/qwen/groupA_a3_merged/tokenizer.json")
+TOK = Tokenizer.from_file(str(WORK / "qwen/groupA_a3_merged/tokenizer.json"))
 
 
 def answers():

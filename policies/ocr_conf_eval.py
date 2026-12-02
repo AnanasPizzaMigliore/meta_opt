@@ -18,9 +18,9 @@ import ocr_conf_tune as T
 import real_eval as re_
 import replay_time as rt
 
-HERE = Path(__file__).parent
-SC = json.load(open(HERE / "ocr_scores_v5.json"))
-CH = json.load(open(HERE / "ocr_conf_choice.json"))
+HERE = Path(__file__).resolve().parent
+SC = json.load(open(HERE.parent / "data" / "real" / "ocr_scores_v5.json"))
+CH = json.load(open(HERE.parent / "data" / "measurements" / "ocr_conf_choice.json"))
 
 
 def frames(p, c, hv, lt):

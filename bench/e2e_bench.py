@@ -40,7 +40,10 @@ CONFIGS = {
 
 def start(model, env, extra, threads_mask="3c", threads=4):
     sb.sh("pkill -f '[l]lama-server-opencl'; sleep 1")
-    sb.sh(f"cd {sb.R} && ({env} nohup taskset {threads_mask} ./llama-server-opencl -m {model} "
+    import os
+    binary = os.environ.get("LLAMA_SERVER_BIN", "llama-server-opencl")      # e.g. llama-server-opencl-prio
+    env = (os.environ.get("LLAMA_SERVER_ENV", "") + " " + env).strip()      # e.g. GGML_OPENCL_QUEUE_PRIORITY=low
+    sb.sh(f"cd {sb.R} && ({env} nohup taskset {threads_mask} ./{binary} -m {model} "
           f"--mmproj qwen35_groupA_a3_mmproj_Q8_0.gguf {SRV_BASE.replace('-t 4', f'-t {threads}')} --port {sb.PORT} "
           f"{extra} > server.log 2>&1 &)")
     for _ in range(120):

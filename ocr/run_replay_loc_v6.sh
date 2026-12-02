@@ -1,8 +1,8 @@
 #!/bin/bash
 # Localisation timing on the Quest for PP-OCRv5 mobile (same session reference) and PP-OCRv6 tiny / small, on a
 # fixed subset of the replay frames (every 4th frame of the replay list, 259 frames), same tool and threads.
-ADB="$HOME/qwen/phone_bench/adbq -s HEADSET_SERIAL"
-H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr; OUT=$HOME/qwen/phone_bench/dvfs/revision
+ADB="${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq -s HEADSET_SERIAL"
+H=$(dirname "$(readlink -f "$0")"); R=/data/local/tmp/edb/ocr; OUT=${META_OPT_WORK:-$HOME}/qwen/phone_bench/dvfs/revision
 sub() { awk '/^F/{n++; keep=((n-1)%4==0)} keep' "$1"; }
 sub $H/replay_lines.txt > $H/sub_v5.txt
 $ADB push $H/sub_v5.txt $H/PP-OCRv6_tiny_det.onnx $H/PP-OCRv6_tiny_rec.onnx \

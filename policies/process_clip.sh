@@ -3,8 +3,8 @@
 # Pull one clip from the headset (if not pulled yet), localise the date in every 6th frame, read the crops with the VLM
 # at the 1024- and 384-token caps (host GPU), write a contact sheet, and print a summary.
 p=$(printf 'p%03d' "$1"); c=$2; set_=${3:-pilot}
-A="$HOME/qwen/phone_bench/adbq -s ${QUEST:-HEADSET_IP:5555}"
-P=$HOME/qwen/phone_bench/questcap_captures/$set_; H=$(dirname "$(readlink -f "$0")")
+A="${META_OPT_WORK:-$HOME}/qwen/phone_bench/adbq -s ${QUEST:-HEADSET_IP:5555}"
+P=${META_OPT_WORK:-$HOME}/qwen/phone_bench/questcap_captures/$set_; H=$(dirname "$(readlink -f "$0")")
 mkdir -p "$P/$p" "$P/loc"
 if [ ! -f "$P/$p/$c/frames.tsv" ]; then
   (cd "$P/$p" && $A pull "/sdcard/Android/data/org.example.questcap/files/captures/$p/$c" . | tail -1) || exit 1

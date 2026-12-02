@@ -8,9 +8,9 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from style import BLUE, ORANGE, VIOLET, YELLOW, INK, INK2, TEXT_W, panel_label
+from style import BLUE, BLUE_LIGHT, ORANGE, INK, INK2, TEXT_W, panel_title
 
-R = Path.home() / "qwen/phone_bench/dvfs/revision"
+R = Path(__file__).resolve().parents[1] / "data" / "measurements"
 OUT = Path(__file__).resolve().parents[1]
 rows = [json.loads(l) for k in (1, 2, 3) for l in open(R / f"latency_r{k}.jsonl")]
 
@@ -33,11 +33,10 @@ for cfg, col, mk, lab in (("orig", ORANGE, "o", "Encoder on CPU (stock)"),
     x = np.array([v["tok"] for v in d.values()]); y = np.array([v["pf"] for v in d.values()])
     a.scatter(x, y, s=11, marker=mk, color=col, edgecolors="white", linewidths=0.5, zorder=3, label=lab)
 a.set_xlabel("Prompt tokens (visual + text)")
-a.set_ylabel("Prefill incl. vision encoder (s)")
-a.set_title("Prefill grows with prompt length (default clocks)", loc="left", fontsize=7.5, color=INK, pad=4)
+a.set_ylabel("Prefill time (s)")
+panel_title(a, "a", "Prefill vs. prompt length")
 a.set_xlim(200, 1220); a.set_ylim(0, None)
 a.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.2)
-panel_label(a, "a")
 
 # (b) mean time per read, prefill + decode; group headers as rows
 from matplotlib.patches import Patch
@@ -56,8 +55,8 @@ for cfg, lab in C:
         continue
     d = per_image(cfg)
     pf = st.mean(v["pf"] for v in d.values()); dc = st.mean(v["dc"] for v in d.values())
-    b.barh(y, pf, height=0.62, color=VIOLET, zorder=3)
-    b.barh(y, dc, left=pf + 0.06, height=0.62, color=YELLOW, zorder=3)        # 0.06 s gap separates segments
+    b.barh(y, pf, height=0.62, color=BLUE, zorder=3)
+    b.barh(y, dc, left=pf + 0.06, height=0.62, color=BLUE_LIGHT, zorder=3)        # 0.06 s gap separates segments
     if cfg == "orig":                                                          # direct stage labels on the first bar
         b.text(pf / 2, y, "prefill", ha="center", va="center", fontsize=6.5, color="white", zorder=4)
         b.text(pf + 0.06 + dc / 2, y, "decode", ha="center", va="center", fontsize=6.5, color=INK, zorder=4)
@@ -70,10 +69,7 @@ b.tick_params(axis="y", length=0)
 b.grid(axis="y", visible=False)
 b.set_xlabel("Mean time per read (s)")
 b.set_xlim(0, 12)
-b.set_title("Mean time per read as the changes are applied", loc="left", fontsize=7.5, color=INK, pad=4)
-b.legend(handles=[Patch(color=VIOLET, label="Prefill (vision encoder + prompt)"), Patch(color=YELLOW, label="Decode")],
-         loc="lower right", handlelength=1.0, handletextpad=0.3, borderaxespad=0.1)
-panel_label(b, "b")
+panel_title(b, "b", "Time per read as the changes are applied")
 
 fig.savefig(OUT / "breakdown.pdf")
 fig.savefig(OUT / "breakdown.png", dpi=220)

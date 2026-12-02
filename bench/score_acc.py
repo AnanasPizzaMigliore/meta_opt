@@ -1,7 +1,10 @@
 """Deployed-backend accuracy: headset (+stop_if, OpenCL, default clocks, cap 1024) on the 544 on-device-detector
 crops (0003.jpg is the warm-up image and is excluded), against the desktop Vulkan reads of the same crops."""
+import os as _os, pathlib as _pl
+REPO = _pl.Path(__file__).resolve().parents[1]
+WORK = _pl.Path(_os.environ.get("META_OPT_WORK", _pl.Path.home()))  # large inputs not in the repo (README)
 import json, importlib.util, re
-spec = importlib.util.spec_from_file_location("ev", "/home/user/qwen/eval_gguf.py")
+spec = importlib.util.spec_from_file_location("ev", str(REPO / "policies" / "eval_gguf.py"))
 ev = importlib.util.module_from_spec(spec); spec.loader.exec_module(ev)
 gt = {e["filename"]: e for e in json.load(open(ev.GT_FILE))}
 test = [e["filename"] for e in json.load(open(ev.TEST_JSON))]
@@ -17,10 +20,10 @@ def parse(out):
 
 
 H = {}
-for l in open("/home/user/qwen/phone_bench/dvfs/revision/accuracy_all.jsonl"):
+for l in open(REPO / "data" / "measurements" / "accuracy_all.jsonl"):
     r = json.loads(l)
     H[r["image"]] = parse(r["out"])
-D = json.load(open("/home/user/qwen/quest_sim/results/Cm_S960_x2_cap1024.json"))
+D = json.load(open(str(WORK / "qwen/quest_sim/results/Cm_S960_x2_cap1024.json")))
 files = [f for f in test if f in H]
 nod = [f for f in files if all(gt[f].get(k) is None for k in ("year", "month", "day"))]
 
