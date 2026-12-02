@@ -329,3 +329,18 @@ session's Wi-Fi adb link dropped after block 7 had finished its reads; its end t
 was started fresh by adb for its session and rendered a lighter scene (app GPU p95 0.9 ms against 7.1 ms in the
 earlier Toybox runs).
 
+## Live replay with PP-OCRv6 tiny (2026-12-02; paper Table 4, last rows)
+
+The on-device port (`live/onloc.hpp`) with PP-OCRv6 tiny's ONNX models and its own 6,904-character dictionary
+(`live/v6tiny/v6tiny_dict.txt`); the PaddleOCR pipeline uses the same detector settings for v6 tiny as for v5
+(thresh 0.3, box 0.6, unclip 1.5, limit side 64, min). Port vs. offline PaddleOCR on the 1,036 sampled frames (x86):
+same OCR date on 209 of the 213 frames where both parse one (19 only offline, 16 only the port); OCR date correct
+on 209 vs. 206 of 777 dated frames (`data/real/live2/onloc_port_v6tiny_2292_frames.tsv.gz`).
+Runs (`live/run_v6t_live.sh`, no foreground app, as the PP-OCRv5 runs of Table 4):
+OCR repeat 36/4/0, coverage 36.0 %, precision 90.0 %, decision 10.2 (13.3) s, correct 4.6 (7.4) s;
+cross-check 46/1/0, 42.3 %, 97.9 %, 10.4 (14.2) s, 7.0 (14.4) s, 0.45 VLM calls per clip. Strict scoring: 34/6 and
+43/4. Cross-check minus OCR repeat (correct, 95 % product CI): 5 s -11 [-18, -5]; 10 s -4 [-14, 6]; 15 s +6 [-2, 14];
+20 s +8 [1, 16]; all +10 [4, 17], wrong or false -3 [-7, 0]; all 10 discordant clips favour the cross-check.
+Against the PP-OCRv5 cross-check: 46 vs 48 correct (-2 [-9, 5]), +12 [5, 20] by 7.5 s.
+The timed estimate (`policies/timed_ocr_model.py`) had predicted 37/4/0 and 45/1/1.
+

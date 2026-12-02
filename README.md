@@ -37,6 +37,9 @@ cd policies && python timed_ocr_model.py && cd ..
 L=data/real/live2
 python policies/live_eval.py $L/live2_gated_opt.tsv $L/live2_ocronly.tsv:ocr2 $L/live2_ocronly.tsv:conf3_80 \
     $L/live2_xcheck_opt.tsv $L/live2_xcheck_stock.tsv $L/live2_xcheck_opt_discover.tsv
+# Table 4, "With PP-OCRv6 tiny" rows, and the Sec. 5.2 deadline comparison with PP-OCRv6 tiny
+python policies/live_eval.py $L/live2_v6t_ocronly.tsv:ocr2 $L/live2_v6t_xcheck.tsv
+python policies/live_deadline.py $L/live2_v6t_ocronly.tsv:ocr2 $L/live2_v6t_xcheck.tsv:xcheck
 # Figure 3 and the Sec. 5.2 deadline comparison (paired by clip, 95% product bootstrap)
 python figures/fig_deadline.py
 python policies/live_deadline.py $L/live2_ocronly.tsv:ocr2 $L/live2_xcheck_opt.tsv:xcheck
