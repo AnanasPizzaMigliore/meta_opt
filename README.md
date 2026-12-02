@@ -55,6 +55,10 @@ cat ${T}_b3_L.tsv ${T}_b4_L.tsv > /tmp/toy_L.tsv
 python policies/live_eval.py /tmp/toy_O.tsv:ocr2 /tmp/toy_D.tsv /tmp/toy_L.tsv
 python policies/live_deadline.py /tmp/toy_O.tsv:ocr2 /tmp/toy_L.tsv:xcheck
 
+# Table 6 (matched work: same 24 crops, one every 25 s; encoder on GPU/CPU x default/low GPU priority)
+python live/matched_eval.py data/compositor/matched_disc
+python live/matched_eval.py data/compositor/matched_toy
+
 # Figure 2 (where a read's time goes) and Figure 4 (app frame rate during reads, Discover, both priorities)
 python figures/fig_breakdown.py
 python figures/fig_render.py
@@ -71,6 +75,7 @@ Figures are written to the repository root (`breakdown.pdf`, `deadline.pdf`, `re
 | Table 3 | `policies/eval_ppocrv6.py` | `data/real/clips_ppocrv6/{tiny,small,medium}/`, `data/measurements/replay_loc_{v5sub,v6tiny,v6small}.tsv` |
 | Sec. 5.2 timed estimate | `policies/timed_ocr_model.py` | as Table 2 and 3 |
 | Table 4, Figure 3 | `policies/live_eval.py`, `policies/live_deadline.py`, `figures/fig_deadline.py` | `data/real/live2/live2_*.tsv` |
+| Table 6 | `live/matched_eval.py` (driver: `bench/matched_gpu.py`) | `data/compositor/matched_{disc,toy}/` (blocks, per-read times and answers, VrApi log) |
 | Table 5, Figure 4 | `live/compositor_eval.py`, `live/compositor_split.py`, `figures/fig_render.py` | `data/compositor/*/`, `data/real/live2/{toy_ocr_vs_vlm,disc_prio148}/` (VrApi log + reader output per block) |
 
 Notes on timing. Table 2's times are serial: per-frame costs measured on the headset, summed along each rule's

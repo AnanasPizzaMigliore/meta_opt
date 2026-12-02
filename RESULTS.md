@@ -305,3 +305,27 @@ priority. Outcomes: OCR repeat 45/3/0, cross-check 45/2/0 (default) and 47/1/0 (
 cross-check has 15 fewer correct dates than OCR repeat (95 % product CI -24 to -7); overall +2 (-3 to +7).
 Compositor (`live/compositor_split.py`): stale 5.4-5.9 / 16.7-23.1 / 4.9-5.0 %, tears 1.3 / 42-86 / 38-77 per
 minute, app GPU p95 5.9-6.1 / 79-98 / 9.0-9.7 ms for O / D / L.
+
+## Matched-work GPU sharing (2026-12-02; paper Table 6)
+
+`bench/matched_gpu.py`: the same 24 crops (seeded sample of held-out frames with an OCR date, `crops.txt`), one
+every 25 s from the block start, same model, task-vocabulary head, image-first prompt and stop rule, no OCR; only
+the vision encoder's placement (G = GPU, C = CPU with `--no-mmproj-offload`) and the GPU context priority (D/L)
+vary. Order A GD CD GL CL CL GL CD GD A, 10-minute reader blocks, 5-minute app-alone blocks; one session per app.
+Every reader block returns the same 24 answers. Analysis: `live/matched_eval.py <session>`.
+
+| Condition | Read median (s) | Discover stale % | Discover tears/min | Toybox stale % | Toybox tears/min |
+|---|---|---|---|---|---|
+| App alone | - | 0.00-0.07 | 1.8-2.0 | 0.00 | 4.2-4.5 |
+| GPU, default | 3.85-3.99 | 26.2-26.8 | 116-117 | 23.1 | 127-128 |
+| GPU, low | 4.64-5.10 | 1.6-2.0 | 99-101 | 1.6-1.7 | 142-145 |
+| CPU, default | 6.82-7.48 | 10.1-10.7 | 19-21 | 10.9-11.3 | 56-57 |
+| CPU, low | 7.26-8.55 | 0.6-1.2 | 21 | 0.8-0.9 | 51-54 |
+
+Longest dip below rate: GD 13-21 s, CD 10-11 s, GL 0-6 s, CL 0-2 s. Queueing: with the encoder on the CPU, the
+largest crops (about 1,200 prompt tokens, 34-51 s reads) delay the next arrivals by up to 68 s. Notes: the Discover
+session's Wi-Fi adb link dropped after block 7 had finished its reads; its end time is its scheduled end (start +
+600 s) and blocks 8-10 ran over USB (block 2 over Wi-Fi and block 9 over USB agree: 26.8 vs 26.2 % stale). Toybox
+was started fresh by adb for its session and rendered a lighter scene (app GPU p95 0.9 ms against 7.1 ms in the
+earlier Toybox runs).
+
