@@ -1,0 +1,33 @@
+0.04.403.261 W resolve_fused_ops: layer 3 is assigned to device GPUOpenCL but Flash Attention is assigned to device CPU (usually due to missing support)
+0.04.403.280 W resolve_fused_ops: Flash Attention not supported, set to disabled
+0.04.421.863 I cmn          init: llama threadpool init, n_threads = 4
+0.04.634.212 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.04.634.224 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.04.634.225 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.04.922.512 I mtmd_cli_context: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.04.922.530 I main: loading model: /data/local/tmp/edb/qwen35_groupA_a3_Q4_0_tv.gguf
+0.04.922.660 W WARN: This is an experimental CLI for testing multimodal capability.
+0.04.922.666 W       For normal use cases, please use the standard llama-cli
+0.05.103.623 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)
+0.08.610.470 I mtmd batch encoding done in 3507 ms
+0.08.612.997 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 255 new tokens
+0.08.613.938 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 255 new tokens
+0.09.413.207 W find_slot: non-consecutive token position 209 after 4 for sequence 0 with 189 new tokens
+0.09.413.640 W find_slot: non-consecutive token position 209 after 4 for sequence 0 with 189 new tokens
+
+<think>
+
+The expiration date on the package reads 2027-05-02.
+{"year
+

@@ -1,0 +1,63 @@
+0.04.100.127 W resolve_fused_ops: layer 3 is assigned to device GPUOpenCL but Flash Attention is assigned to device CPU (usually due to missing support)
+0.04.100.137 W resolve_fused_ops: Flash Attention not supported, set to disabled
+0.04.110.989 I cmn          init: llama threadpool init, n_threads = 4
+0.04.317.295 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.04.317.307 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.04.317.308 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.04.528.579 I mtmd_cli_context: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.04.528.593 I main: loading model: /data/local/tmp/edb/qwen35_groupA_a3_Q4_0_tv.gguf
+0.04.528.699 W WARN: This is an experimental CLI for testing multimodal capability.
+0.04.528.705 W       For normal use cases, please use the standard llama-cli
+0.04.862.100 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)
+0.30.572.286 I mtmd batch encoding done in 25710 ms
+0.30.583.586 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 64 new tokens
+0.30.583.600 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.601 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.602 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.604 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.605 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.608 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.610 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.611 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.612 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.613 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.613 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.614 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.615 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.616 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.30.583.616 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 30 new tokens
+0.30.584.889 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 64 new tokens
+0.30.889.211 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.31.176.568 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.31.462.349 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.31.759.841 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.32.054.331 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.32.351.375 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.32.648.724 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.32.953.379 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.33.257.777 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.33.561.785 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.33.863.904 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.34.176.083 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.34.493.750 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.34.804.700 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 64 new tokens
+0.35.118.033 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 30 new tokens
+0.35.338.197 W find_slot: non-consecutive token position 100 after 4 for sequence 0 with 64 new tokens
+0.35.338.601 W find_slot: non-consecutive token position 100 after 4 for sequence 0 with 64 new tokens
+
+<think>
+
+The expiration date on the package reads 2028-07-24.
+{"year
+

@@ -376,3 +376,25 @@ OCR only beside Quill (`data/compositor/matched_e2e_quill/ocr_only/`, same day, 
 tears/min): 0.87-0.88 % stale, 1.1-1.4 tears/min. Same 30 clips per block, correct by 10/20/30 s / end (of 44),
 wrong+false: OCR repeat (ocr2) 6 / 12 / 14 / 14, 0; tuned OCR only (conf3_80) 2 / 8 / 8 / 8, 0; conf2_99
 2 / 6 / 6 / 6, 0. Median time to a correct date: OCR repeat 10.6 s (cross-check GD 12.5 s, CD 21.9 s, X 31.1 s).
+
+## Per-kernel GPU time of one read (2026-12-04)
+
+`data/kprof/`: profiling build of llama-mtmd-cli (GGML_OPENCL_PROFILING=ON, OpenCL event timestamps), headset idle,
+tiled kernel enabled (GGML_OPENCL_A7X_F32_LM_BYPASS=0), two held-out crops (452 and 1,187 visual tokens).
+E = encoder on the GPU, language model on the CPU; L = encoder on the CPU, language model on the GPU (prefill +
+decode); `_ub<N>` = ubatch size N (default 512). Analysis: `python kan.py *.csv.gz` after gunzip.
+
+| Run | Kernels | GPU ms | Max kernel (ms) | Kernels > 13.9 ms (share of GPU time) |
+|---|---|---|---|---|
+| 452 tok, E | 335 | 1511 | 72.5 (mul_mat_f32_f32) | 14 (61 %) |
+| 1187 tok, E | 335 | 14194 | 760.2 (mul_mat_f32_f32) | 76 (95 %) |
+| 452 tok, L | 21324 | 2319 | 9.8 (gated_delta_net) | 0 |
+| 1187 tok, L | 22207 | 4768 | 18.5 (mul_mm_f16_f32_kq) | 44 (15 %) |
+| 452 tok, L, ub 128 | 23090 | 2518 | 6.2 | 0 |
+| 1187 tok, L, ub 128 | 28388 | 5286 | 8.2 | 0 |
+| 452 tok, L, ub 64 | 25739 | 2869 | 3.1 | 0 |
+| 1187 tok, L, ub 64 | 36347 | 6362 | 4.3 | 0 |
+
+In the encoder, half of the attention matrix products still use the unblocked F32 kernel (12 calls, 57-63 % of
+encoder GPU time); the tiled kernel takes the other 12. ubatch 128 bounds every language-model kernel below 8.3 ms
+at +9-11 % GPU time; ubatch 64 below 4.4 ms at +24-33 %.
