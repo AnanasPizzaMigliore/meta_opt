@@ -370,3 +370,9 @@ OCR-only seconds: 0.9-2.2 % stale in every condition (beside Toybox on 2026-12-0
 CPU-sensitive). Low priority removes the app's stale frames but beside this app slows reads 5-6x; the CPU encoder
 cuts tears ~70 %; the whole VLM on the CPU brings tears to the app-alone level with no stale frames, at the cost of
 answers: by 20 s, 2 correct dates against 14 at GPU/default.
+
+OCR only beside Quill (`data/compositor/matched_e2e_quill/ocr_only/`, same day, same script with condition O:
+`run_live2.sh ... ocronly`, no VLM server; order A O O A, all valid; app alone 0.03-0.04 % stale, 0.0-1.0
+tears/min): 0.87-0.88 % stale, 1.1-1.4 tears/min. Same 30 clips per block, correct by 10/20/30 s / end (of 44),
+wrong+false: OCR repeat (ocr2) 6 / 12 / 14 / 14, 0; tuned OCR only (conf3_80) 2 / 8 / 8 / 8, 0; conf2_99
+2 / 6 / 6 / 6, 0. Median time to a correct date: OCR repeat 10.6 s (cross-check GD 12.5 s, CD 21.9 s, X 31.1 s).
