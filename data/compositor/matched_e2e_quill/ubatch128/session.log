@@ -1,0 +1,74 @@
+session mquill_ub order: A BD BL X X BL BD A
+14:06:52 block 1 (A) app alone 300s
+14:11:53 block 1 (A) done valid=1
+server up: BD [--no-mmproj-offload -ub 128] []
+Failed to write while dumping service activity: Broken pipe
+~/qwen/phone_bench/ocr_loc/liveloop2: 1 file pushed, 0 skipped. 367.4 MB/s (1692992 bytes in 0.004s)
+~/qwen/phone_bench/ocr_loc/latin_dict.txt: 1 file pushed, 0 skipped. 240.6 MB/s (2616 bytes in 0.000s)
+2 files pushed, 0 skipped. 1.6 MB/s (1695608 bytes in 1.005s)
+~/qwen/phone_bench/ocr_loc/live_plan_m30.txt: 1 file pushed, 0 skipped. 47.0 MB/s (338671 bytes in 0.007s)
+Failed to write while dumping service activity: Broken pipe
+start mquill_ub_b2_BD 14:12:46 fg:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+Failed to write while dumping service activity: Broken pipe
+done mquill_ub_b2_BD 14:23:39 rows 31 fg at end:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+14:23:41 block 2 (BD) done valid=1
+server up: BL [--no-mmproj-offload -ub 128] [GGML_OPENCL_CONTEXT_PRIORITY=low]
+Failed to write while dumping service activity: Broken pipe
+~/qwen/phone_bench/ocr_loc/liveloop2: 1 file pushed, 0 skipped. 163.1 MB/s (1692992 bytes in 0.010s)
+~/qwen/phone_bench/ocr_loc/latin_dict.txt: 1 file pushed, 0 skipped. 136.1 MB/s (2616 bytes in 0.000s)
+2 files pushed, 0 skipped. 2.2 MB/s (1695608 bytes in 0.748s)
+~/qwen/phone_bench/ocr_loc/live_plan_m30.txt: 1 file pushed, 0 skipped. 46.3 MB/s (338671 bytes in 0.007s)
+Failed to write while dumping service activity: Broken pipe
+start mquill_ub_b3_BL 14:24:46 fg:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+Failed to write while dumping service activity: Broken pipe
+done mquill_ub_b3_BL 14:39:43 rows 31 fg at end:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+14:39:45 block 3 (BL) done valid=1
+./run_matched_live.sh: line 41: [: =: unary operator expected
+server up: X [-ngl 0 --no-mmproj-offload --no-op-offload] []
+Failed to write while dumping service activity: Broken pipe
+~/qwen/phone_bench/ocr_loc/liveloop2: 1 file pushed, 0 skipped. 166.5 MB/s (1692992 bytes in 0.010s)
+~/qwen/phone_bench/ocr_loc/latin_dict.txt: 1 file pushed, 0 skipped. 272.9 MB/s (2616 bytes in 0.000s)
+2 files pushed, 0 skipped. 2.2 MB/s (1695608 bytes in 0.725s)
+~/qwen/phone_bench/ocr_loc/live_plan_m30.txt: 1 file pushed, 0 skipped. 43.8 MB/s (338671 bytes in 0.007s)
+Failed to write while dumping service activity: Broken pipe
+start mquill_ub_b4_X 14:40:38 fg:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+Failed to write while dumping service activity: Broken pipe
+done mquill_ub_b4_X 14:53:34 rows 31 fg at end:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+14:53:36 block 4 (X) done valid=1
+./run_matched_live.sh: line 41: [: =: unary operator expected
+server up: X [-ngl 0 --no-mmproj-offload --no-op-offload] []
+Failed to write while dumping service activity: Broken pipe
+~/qwen/phone_bench/ocr_loc/liveloop2: 1 file pushed, 0 skipped. 181.3 MB/s (1692992 bytes in 0.009s)
+~/qwen/phone_bench/ocr_loc/latin_dict.txt: 1 file pushed, 0 skipped. 300.1 MB/s (2616 bytes in 0.000s)
+2 files pushed, 0 skipped. 1.8 MB/s (1695608 bytes in 0.907s)
+~/qwen/phone_bench/ocr_loc/live_plan_m30.txt: 1 file pushed, 0 skipped. 68.3 MB/s (338671 bytes in 0.005s)
+Failed to write while dumping service activity: Broken pipe
+start mquill_ub_b5_X 14:54:27 fg:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+Failed to write while dumping service activity: Broken pipe
+done mquill_ub_b5_X 15:07:15 rows 31 fg at end:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+15:07:17 block 5 (X) done valid=1
+server up: BL [--no-mmproj-offload -ub 128] [GGML_OPENCL_CONTEXT_PRIORITY=low]
+Failed to write while dumping service activity: Broken pipe
+~/qwen/phone_bench/ocr_loc/liveloop2: 1 file pushed, 0 skipped. 159.8 MB/s (1692992 bytes in 0.010s)
+~/qwen/phone_bench/ocr_loc/latin_dict.txt: 1 file pushed, 0 skipped. 232.9 MB/s (2616 bytes in 0.000s)
+2 files pushed, 0 skipped. 2.3 MB/s (1695608 bytes in 0.708s)
+~/qwen/phone_bench/ocr_loc/live_plan_m30.txt: 1 file pushed, 0 skipped. 52.9 MB/s (338671 bytes in 0.006s)
+Failed to write while dumping service activity: Broken pipe
+start mquill_ub_b6_BL 15:08:24 fg:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+Failed to write while dumping service activity: Broken pipe
+done mquill_ub_b6_BL 15:22:19 rows 31 fg at end:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+15:22:20 block 6 (BL) done valid=1
+server up: BD [--no-mmproj-offload -ub 128] []
+Failed to write while dumping service activity: Broken pipe
+~/qwen/phone_bench/ocr_loc/liveloop2: 1 file pushed, 0 skipped. 213.2 MB/s (1692992 bytes in 0.008s)
+~/qwen/phone_bench/ocr_loc/latin_dict.txt: 1 file pushed, 0 skipped. 303.5 MB/s (2616 bytes in 0.000s)
+2 files pushed, 0 skipped. 2.4 MB/s (1695608 bytes in 0.676s)
+~/qwen/phone_bench/ocr_loc/live_plan_m30.txt: 1 file pushed, 0 skipped. 50.9 MB/s (338671 bytes in 0.006s)
+Failed to write while dumping service activity: Broken pipe
+start mquill_ub_b7_BD 15:23:13 fg:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+Failed to write while dumping service activity: Broken pipe
+done mquill_ub_b7_BD 15:34:05 rows 31 fg at end:       topResumedActivity=ActivityRecord{752f3ae u0 com.facebook.arvr.quillplayer/com.facebook.arvr.demoquillplayer.QuillPlayerVrActivity t4303}
+15:34:07 block 7 (BD) done valid=1
+15:34:37 block 8 (A) app alone 300s
+15:39:38 block 8 (A) done valid=1
+15:40:11 SESSION_END lines=5596

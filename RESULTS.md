@@ -398,3 +398,20 @@ decode); `_ub<N>` = ubatch size N (default 512). Analysis: `python kan.py *.csv.
 In the encoder, half of the attention matrix products still use the unblocked F32 kernel (12 calls, 57-63 % of
 encoder GPU time); the tiled kernel takes the other 12. ubatch 128 bounds every language-model kernel below 8.3 ms
 at +9-11 % GPU time; ubatch 64 below 4.4 ms at +24-33 %.
+
+### Bounded prefill kernels beside Quill (ubatch 128, 2026-12-04 afternoon)
+
+`data/compositor/matched_e2e_quill/ubatch128/`, same script and 30 clips; order A BD BL X X BL BD A, all valid.
+BD/BL = encoder on the CPU with `-ub 128` (every language-model kernel <= 8.2 ms, see the kernel table above).
+App alone: 0.00-0.01 % stale, 0.0-1.8 tears/min.
+
+| Cond | Stale % | Tears/min | Tears/s in VLM seconds | Read median (s) | Correct by 10/20/30 s / end (of 44) | Wrong+false |
+|---|---|---|---|---|---|---|
+| BD | 6.49-6.51 | 4.0-5.7 | 0.20-0.26 | 9.9-10.3 | 1 / 4 / 10 / 14 | 2 |
+| BL | 0.01-0.03 | 5.6-5.7 | 0.19-0.20 | 22.8-27.8 | 0 / 1 / 2 / 13 | 2 |
+| X | 0.02 | 0.6-0.7 | 0.01 | 16.5-18.2 | 0 / 4 / 7 / 12 | 2 |
+
+Against the morning session (CD 7, CL 8 tears/min, X 0.7-1.2), bounding kernels to <= 8.2 ms cuts tears 20-40 %
+at the same read time but leaves them far above the whole VLM on the CPU (same-session X: 0.6-0.7). With an app at
+10.4 ms of each 13.9 ms frame, GPU work by the reader of any length costs compositor deadlines. Answers vary between
+sessions (X ends at 12 here, 16 in the morning), so compare answers within a session.
