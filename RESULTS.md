@@ -415,3 +415,21 @@ Against the morning session (CD 7, CL 8 tears/min, X 0.7-1.2), bounding kernels 
 at the same read time but leaves them far above the whole VLM on the CPU (same-session X: 0.6-0.7). With an app at
 10.4 ms of each 13.9 ms frame, GPU work by the reader of any length costs compositor deadlines. Answers vary between
 sessions (X ends at 12 here, 16 in the morning), so compare answers within a session.
+
+## Table 2 from headset reads, single-read baselines, and what the VLM adds (2026-12-04)
+
+Table 2 now uses the headset's own VLM reads (deployed configuration; every one of the 1,036 frames was read on the
+headset). Headset and desktop reads agree on 871/1036 frames (84 %). `policies/replay_time.py` (output
+`data/measurements/replay_time_2026-12-04.txt`) gained two baselines: VLM single read (the first frame's answer)
+and VLM first date (first date read; not in the paper). Headset reads, correct / wrong / false: VLM single read
+51/38/15 (prec 49.0 %), VLM repeat 62/26/13, gated VLM repeat 62/25/10, repeat or cross-check 63/26/13, OCR
+cross-check 54/0/0 (strict 51/3). Paired cross-check vs OCR repeat: 8 gained, 3 lost, net +5 (95 % product
+bootstrap -3 to 13).
+
+Discordant clips (headset reads): on all 8 clips the cross-check gains, OCR found the correct date on exactly one
+of the seven frames (the VLM on 1-7, median 5): p014_d, p022_a, p022_d, p024_a, p029_b, p035_a, p039_a, p039_d.
+On the 3 it loses (p010_b, p030_a, p030_b), OCR read the date on 6-7 frames and the VLM on none.
+
+Matched Discover (Table 6) duty cycle: reads have a long tail (GD p90 14.7 s), so with the encoder on the GPU they
+overlap 190 of ~600 s per block (32 %), in which 79 % of refreshes are stale (`live/matched_eval.py`).
+Toybox app alone for Table 5 (session comp_toybox1, 2026-11-30): 0.00-0.01 % stale, 0.3-0.4 misses/min, 7.1 ms.

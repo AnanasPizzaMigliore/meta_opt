@@ -68,6 +68,21 @@ def until2(fr, gated=False, check_valid=False, confirm=False):
     return "abstain", len(fr), read
 
 
+def vlm_first(fr):
+    """Single read: the first frame's VLM answer (a date or "no date"). Added after review."""
+    return (fr[0]["v"], 1, [0]) if fr else ("abstain", 0, [])
+
+
+def vlm_first_date(fr):
+    """The first date the VLM reads (frames read as "no date" are skipped). Added after review."""
+    read = []
+    for i, x in enumerate(fr):
+        read.append(i)
+        if x["v"] != rp.NONE:
+            return x["v"], i + 1, read
+    return "abstain", len(fr), read
+
+
 def ocr_confirmed(fr):
     read = []
     for i, x in enumerate(fr):
@@ -110,6 +125,8 @@ def ocr_confirmed_skip(fr):
 # Names as in the paper's Table 2. The cross-check row of Table 2 is "OCR cross-check" (reads only frames with an
 # OCR date); "OCR cross-check, every frame" is the variant its footnote times (same decisions, more VLM reads).
 RULES = {
+    "VLM single read": vlm_first,
+    "VLM first date": vlm_first_date,
     "VLM repeat": lambda fr: until2(fr),
     "Gated VLM repeat": lambda fr: until2(fr, gated=True, check_valid=True),
     "Repeat or cross-check": lambda fr: until2(fr, confirm=True),
