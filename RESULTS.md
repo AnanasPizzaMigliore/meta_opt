@@ -347,3 +347,26 @@ The timed estimate (`policies/timed_ocr_model.py`) had predicted 37/4/0 and 45/1
 Tuned OCR only with PP-OCRv6 tiny (same run and frames as OCR repeat; k=3, confidence >= 0.80, fixed on simulated
 photos): 34/2/0, precision 94.4 %, correct 6.7 (10.6) s; conf2_99: 13/0/0. Cross-check minus tuned OCR only:
 5 s +4 [-3, 11]; 10 s +3 [-5, 11]; 15 s +8 [1, 16]; all +12 [6, 19], wrong or false -1 [-4, 2].
+
+## Matched end-to-end beside a heavy app (Quill Player demo scene, 2026-12-04)
+
+`data/compositor/matched_e2e_quill/` (script `live/run_matched_live.sh`, keeper `live/keep_front.sh`). Quill Player
+opens into the same animated scene without input: app GPU 10.1 ms median / 10.4 ms p95 alone, 72 Hz, GPU level 4
+(both app-alone blocks). Every reader block runs the full live loop (on-device OCR on cores 4-5, 2 threads, OCR
+cross-check) over the same 30 clips (`live_plan_m30.txt`: seeded 22 dated + 8 no-date sides). Order A GD CD GL CL X X
+CL GL CD GD A, all 12 blocks valid, app never left the front. X = whole VLM on the CPU (-ngl 0 --no-mmproj-offload
+--no-op-offload).
+
+| Cond | Stale % | Tears/min | Stale % in VLM seconds | Read median (s) | Correct by 10/20/30 s / end (of 44) | Wrong+false |
+|---|---|---|---|---|---|---|
+| A (alone) | 0.00-0.03 | 0.2-0.4 | - | - | - | - |
+| GD | 15.9-17.2 | 19-24 | 73-75 | 3.2-4.3 | 5 / 14 / 16 / 18 | 1 |
+| GL | 0.92 | 26-28 | 0.9 | 18.0-23.8 | 0 / 3 / 5 / 17 | 1 |
+| CD | 6.7-6.8 | 6.9-7.4 | 16 | 9.6-9.9 | 1 / 6 / 10 / 16 | 0 |
+| CL | 0.55-0.58 | 8.0-8.1 | 0.2 | 19.2-25.3 | 0 / 2 / 6 / 16 | 1 |
+| X | 0.45-0.47 | 0.7-1.2 | 0.0-0.1 | 21.6-22.6 | 0 / 2 / 7 / 16 | 0 |
+
+OCR-only seconds: 0.9-2.2 % stale in every condition (beside Toybox on 2026-12-03: 15-20 %, i.e. Toybox is
+CPU-sensitive). Low priority removes the app's stale frames but beside this app slows reads 5-6x; the CPU encoder
+cuts tears ~70 %; the whole VLM on the CPU brings tears to the app-alone level with no stale frames, at the cost of
+answers: by 20 s, 2 correct dates against 14 at GPU/default.
