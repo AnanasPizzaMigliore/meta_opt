@@ -444,3 +444,14 @@ data/real/live2/live2_xcheck_opt.tsv`): final +5 [-1, 11]; the pointwise 95 % pr
 deadline from 0.5 to 45 s in 0.5 s steps. (The older `data/real/live/` runs give 47/52; the paper uses live2.)
 Correct-date latency on the 45 clips (24 products) that the optimised, stock and beside-Discover cross-check runs
 all get right: medians 9.0 / 17.9 / 12.5 s; paired median delay stock +7.2 s [6.0, 9.6], Discover +2.2 s [1.9, 2.9].
+
+## Misses during reads; "no date" answers (2026-12-04, paper Sec. 6.1 and 7)
+
+Beside Quill (matched_e2e_quill, `live/compositor_split.py`): share of compositor misses in seconds with a VLM read
+in flight: GD 96.8 %, GL 97.9 %, CD 92.1 %, CL 93.9 % (VLM on the GPU), X 34.4 % (whole VLM on the CPU; 25 misses).
+"No date" answers and abstentions (headset reads, 111 dated clips / 37 no-date sides): VLM single read says "no
+date" on 22 dated clips and 22 no-date sides; VLM repeat 21 / 24 (abstains on 2 dated); gated VLM repeat 15 / 13
+(abstains on 9 dated and 14 no-date); OCR repeat and the cross-check never say "no date" (abstain on 59 / 57 dated
+and all 37 no-date sides).
+Matched replay read times (Table 6 "Read"): Discover GD 3.85-3.92, CD 6.87-7.48, GL 4.69-5.10, CL 8.38-8.55 s;
+Toybox GD 3.94-3.99, CD 6.82, GL 4.64, CL 7.26-7.27 s.
