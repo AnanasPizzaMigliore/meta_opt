@@ -62,7 +62,11 @@ python policies/live_deadline.py /tmp/toy_O.tsv:ocr2 /tmp/toy_L.tsv:xcheck
 python live/matched_eval.py data/compositor/matched_disc
 python live/matched_eval.py data/compositor/matched_toy
 
-# Figure 2 (where a read's time goes) and Figure 4 (app frame rate during reads, Discover, both priorities)
+# Table 7 (end to end beside a heavy app: full live loop, same 30 clips per block, encoder GPU/CPU x priority + whole VLM on CPU)
+python live/compositor_split.py data/compositor/matched_e2e_quill   # stale, tears, read median per block
+#   correct by deadline per condition: concatenate each condition's blocks and run policies/live_eval.py (see RESULTS.md)
+
+# Figure 2 (where a read's time goes); fig_render.py draws the frame-rate trace (Discover, both priorities) no longer in the paper
 python figures/fig_breakdown.py
 python figures/fig_render.py
 ```
@@ -79,7 +83,8 @@ Figures are written to the repository root (`breakdown.pdf`, `deadline.pdf`, `re
 | Sec. 5.2 timed estimate | `policies/timed_ocr_model.py` | as Table 2 and 3 |
 | Table 4, Figure 3 | `policies/live_eval.py`, `policies/live_deadline.py`, `figures/fig_deadline.py` | `data/real/live2/live2_*.tsv` |
 | Table 6 | `live/matched_eval.py` (driver: `bench/matched_gpu.py`) | `data/compositor/matched_{disc,toy}/` (blocks, per-read times and answers, VrApi log) |
-| Table 5, Figure 4 | `live/compositor_eval.py`, `live/compositor_split.py`, `figures/fig_render.py` | `data/compositor/*/`, `data/real/live2/{toy_ocr_vs_vlm,disc_prio148}/` (VrApi log + reader output per block) |
+| Table 7 | `live/compositor_split.py`, `policies/live_eval.py` (session: `live/run_matched_live.sh`, `live/keep_front.sh`) | `data/compositor/matched_e2e_quill/` |
+| Table 5 | `live/compositor_eval.py`, `live/compositor_split.py`, `figures/fig_render.py` | `data/compositor/*/`, `data/real/live2/{toy_ocr_vs_vlm,disc_prio148}/` (VrApi log + reader output per block) |
 
 Notes on timing. Table 2's times are serial: per-frame costs measured on the headset, summed along each rule's
 stopping path. Its cross-check row reads only frames on which OCR parsed a date (same decisions; the footnote gives
