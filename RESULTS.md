@@ -433,3 +433,14 @@ On the 3 it loses (p010_b, p030_a, p030_b), OCR read the date on 6-7 frames and 
 Matched Discover (Table 6) duty cycle: reads have a long tail (GD p90 14.7 s), so with the encoder on the GPU they
 overlap 190 of ~600 s per block (32 %), in which 79 % of refreshes are stale (`live/matched_eval.py`).
 Toybox app alone for Table 5 (session comp_toybox1, 2026-11-30): 0.00-0.01 % stale, 0.3-0.4 misses/min, 7.1 ms.
+
+## Offline -> real time, paired latency, deadline band (2026-12-04, paper Sec. 6.2)
+
+Same first seven frames per clip, headset VLM reads, OCR dates from the C++ port (`data/real/live2/onloc_port_2292_frames.tsv.gz`)
+instead of the offline pipeline: cross-check 54/0/0 -> 51/0/0, OCR repeat 49/3/0 -> 51/4/0. Live (Table 4): 48/1/0 and
+43/2/0, so frame dropping costs the cross-check 3 and OCR repeat 8 (it needs two frames).
+Live PP-OCRv5 cross-check minus OCR repeat (`policies/live_deadline.py data/real/live2/live2_ocronly.tsv:ocr2
+data/real/live2/live2_xcheck_opt.tsv`): final +5 [-1, 11]; the pointwise 95 % product band includes zero at every
+deadline from 0.5 to 45 s in 0.5 s steps. (The older `data/real/live/` runs give 47/52; the paper uses live2.)
+Correct-date latency on the 45 clips (24 products) that the optimised, stock and beside-Discover cross-check runs
+all get right: medians 9.0 / 17.9 / 12.5 s; paired median delay stock +7.2 s [6.0, 9.6], Discover +2.2 s [1.9, 2.9].
