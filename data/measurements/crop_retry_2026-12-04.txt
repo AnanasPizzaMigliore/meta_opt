@@ -1,0 +1,10 @@
+v5 336 [56.0, 49.0] desktop med ms 92.0
+retry [42, 5, 0]
+vlm [50, 3, 0]
+repeat [47, 5, 0]
+strict correct joint {(True, True): 40, (False, False): 96, (True, False): 10, (False, True): 2}
+v6tiny 232 [17.0, 12.0] desktop med ms 38.0
+retry [39, 4, 1]
+vlm [42, 4, 1]
+repeat [35, 6, 0]
+strict correct joint {(True, False): 5, (False, False): 104, (True, True): 37, (False, True): 2}

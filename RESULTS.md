@@ -455,3 +455,19 @@ date" on 22 dated clips and 22 no-date sides; VLM repeat 21 / 24 (abstains on 2 
 and all 37 no-date sides).
 Matched replay read times (Table 6 "Read"): Discover GD 3.85-3.92, CD 6.87-7.48, GL 4.69-5.10, CL 8.38-8.55 s;
 Toybox GD 3.94-3.99, CD 6.82, GL 4.64, CL 7.26-7.27 s.
+
+## Offline baselines and strict counts from the Codex co-author discussion (2026-12-04, paper Sec. 6-7)
+
+- Same-crop OCR retry (`policies/crop_retry.py`, output `data/measurements/crop_retry_2026-12-04.txt`): the desktop
+  x86 build of the headset OCR port rerun on the saved x2 crops in place of the VLM. Strict C/W/F, OCR repeat /
+  crop retry / cross-check (desktop VLM reads): PP-OCRv5 47/5/0, 42/5/0, 50/3/0; PP-OCRv6 tiny 35/6/0, 39/4/1, 42/4/1.
+- Single-sighting rule on the live OCR-only traces (recogniser confidence >= 0.90 + expiry keyword, OCR repeat as
+  fallback): no extra strict correct decision over OCR repeat (40/5/0 either way).
+- Strict live (Table 4): v5 cross-check 45/4/0 vs OCR repeat 40/5/0; v6 tiny 43/4/0 vs 34/6/0 (same margins as lenient).
+- Strict Quill (Table 7): 4 fewer correct at the end in every condition; by 20 s GPU default 10 (14 end, 5 wrong),
+  OCR repeat only 8 (10 end, 4 wrong). The 22 dated Quill clips come from 17 products.
+- Matched Toybox read exposure (`live/matched_eval.py data/compositor/matched_toy`): seconds with a read in flight
+  171-176 (GD) -> 240-243 (GL) per block; misses per such second 399-410 -> 347-350/min while the block rate rises 127-128 -> 142-145/min.
+- Corrections: kernel crops have 452- and 1,187-token *prompts* (not visual tokens); camera saves ~7.47 fps, every
+  sixth frame median 0.81 s apart (replays use 0.75 s); 8.2 ms bound is from the two idle kprof reads; p020_c is a
+  date printed on a side labelled undated (v6 medium's one false date).
