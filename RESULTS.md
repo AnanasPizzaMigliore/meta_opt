@@ -471,3 +471,16 @@ Toybox GD 3.94-3.99, CD 6.82, GL 4.64, CL 7.26-7.27 s.
 - Corrections: kernel crops have 452- and 1,187-token *prompts* (not visual tokens); camera saves ~7.47 fps, every
   sixth frame median 0.81 s apart (replays use 0.75 s); 8.2 ms bound is from the two idle kprof reads; p020_c is a
   date printed on a side labelled undated (v6 medium's one false date).
+
+## Frame-matched live margin (2026-12-04, paper Sec. 6.2; `policies/frame_matched.py`, output `data/measurements/frame_matched_2026-12-04.txt`)
+
+OCR repeat applied to the port-OCR results of exactly the frames the cross-check run localised (both rules on the same
+evidence). Reproduces the logged decisions (cross-check 48/1/0, OCR repeat own run 43/2/0).
+- PP-OCRv5: cross-check 48/1/0 vs OCR repeat on the same frames 40/2/0: +8 (product bootstrap 95% CI [2, 15]).
+  By deadline (same frames): 5 s 1 vs 3; 10 s 24 vs 26; 12 s 27 vs 29; 20 s 41 vs 38; end 48 vs 40.
+  Frames localised per clip: 3.95 (cross-check run) vs 4.47 (OCR-only run); identical frame ids on 77/148 clips.
+- PP-OCRv6 tiny: 46/1/0 vs 30/4/0: +16 [9, 23]; 5 s 11 vs 22; 10 s 31 vs 29; 20 s 44 vs 30. Frames 5.68 vs 6.64.
+- Correct before the 12 s clip ends (logged runs): v5 cross-check 27, OCR repeat 32; v6 tiny 34, 36.
+- Interpretation: offline (7 consecutive frames, port OCR) the two rules tie at 51; live only ~4 frames spread over the
+  clip are localised, which favours single-frame confirmation over two OCR sightings. Replaces the earlier
+  "dropped frames decide the margin" reading (which was wrong in direction).

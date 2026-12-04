@@ -1,0 +1,29 @@
+clips 148
+cross-check on its own frames       48/1/0
+OCR repeat on cross-check run frames 40/2/0
+OCR repeat on its own run frames     43/2/0
+frames examined: xcheck run mean 3.95, ocr-only run mean 4.47
+clips with identical examined frame ids: 77
+same-frame difference xcheck - OCR repeat: +8 (95% CI [2, 15])
+xcheck: correct by 12 s = 27
+ocr2: correct by 12 s = 32
+same frames, by 5s: xcheck 1  OCR repeat 3
+same frames, by 10s: xcheck 24  OCR repeat 26
+same frames, by 12s: xcheck 27  OCR repeat 29
+same frames, by 20s: xcheck 41  OCR repeat 38
+same frames, by 999s: xcheck 48  OCR repeat 40
+== PP-OCRv6 tiny
+clips 148
+cross-check on its own frames       46/1/0
+OCR repeat on cross-check run frames 30/4/0
+OCR repeat on its own run frames     36/4/0
+frames examined: xcheck run mean 5.68, ocr-only run mean 6.64
+clips with identical examined frame ids: 62
+same-frame difference xcheck - OCR repeat: +16 (95% CI [9, 23])
+xcheck: correct by 12 s = 34
+ocr2: correct by 12 s = 36
+same frames, by 5s: xcheck 11  OCR repeat 22
+same frames, by 10s: xcheck 31  OCR repeat 29
+same frames, by 12s: xcheck 34  OCR repeat 30
+same frames, by 20s: xcheck 44  OCR repeat 30
+same frames, by 999s: xcheck 46  OCR repeat 30
