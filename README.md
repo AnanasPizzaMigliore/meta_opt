@@ -19,9 +19,11 @@ pip install numpy matplotlib
 python bench/table1.py
 python bench/table1_energy.py      # energy column
 
-# Table 2 (real video, offline, PP-OCRv5): all rows except "Tuned OCR only", incl. the Strict C/W and Time columns,
-# the cross-check timed with and without skipping frames that have no OCR date (footnote), and the paired
-# comparison with OCR repeat (+4 clips, product bootstrap)
+# Table 2 (real video, offline, PP-OCRv5): all rows except "Tuned OCR only", from the section "decisions from
+# headset reads" (the paper's Table 2; the section above it uses desktop reads, given in the table note), incl.
+# strict scoring, the Time column and the cross-check timed with and without skipping frames without an OCR date.
+# Paired cross-check vs OCR repeat with headset reads: python -c "import replay_time as r; r.paired('hvlm')"
+# Clips the two rules disagree on (Sec. 6.1, "The VLM confirms what OCR sees once"): see RESULTS.md
 cd policies && python replay_time.py && cd ..
 # Table 2, "Tuned OCR only" (k=3 frames at confidence >= 0.80, chosen on simulated photos)
 cd policies && python ocr_conf_eval.py && cd ..
@@ -30,17 +32,17 @@ cd policies && python real_eval.py && cd ..
 
 # Table 3 (each OCR model with its own crops, VLM reads and dates)
 cd policies && python eval_ppocrv6.py tiny small medium && cd ..
-# Sec. 5.2: timed estimate, OCR repeat vs cross-check by deadline with PP-OCRv5 and PP-OCRv6 tiny
+# Sec. 6.2: timed estimate, OCR repeat vs cross-check by deadline with PP-OCRv5 and PP-OCRv6 tiny
 cd policies && python timed_ocr_model.py && cd ..
 
 # Table 4 (real-time replay on the headset, 148 clips); RULE after ':' selects one rule of an OCR-only file
 L=data/real/live2
 python policies/live_eval.py $L/live2_gated_opt.tsv $L/live2_ocronly.tsv:ocr2 $L/live2_ocronly.tsv:conf3_80 \
     $L/live2_xcheck_opt.tsv $L/live2_xcheck_stock.tsv $L/live2_xcheck_opt_discover.tsv
-# Table 4, "With PP-OCRv6 tiny" rows, and the Sec. 5.2 deadline comparison with PP-OCRv6 tiny
+# Table 4, "With PP-OCRv6 tiny" rows, and the Sec. 6.2 deadline comparison with PP-OCRv6 tiny
 python policies/live_eval.py $L/live2_v6t_ocronly.tsv:ocr2 $L/live2_v6t_xcheck.tsv
 python policies/live_deadline.py $L/live2_v6t_ocronly.tsv:ocr2 $L/live2_v6t_xcheck.tsv:xcheck
-# Figure 3 and the Sec. 5.2 deadline comparison (paired by clip, 95% product bootstrap)
+# Figure 3 and the Sec. 6.2 deadline comparison (paired by clip, 95% product bootstrap)
 python figures/fig_deadline.py
 python policies/live_deadline.py $L/live2_ocronly.tsv:ocr2 $L/live2_xcheck_opt.tsv:xcheck
 
@@ -66,6 +68,8 @@ python live/matched_eval.py data/compositor/matched_toy
 python live/compositor_split.py data/compositor/matched_e2e_quill   # stale, tears, read median per block
 #   correct by deadline per condition: concatenate each condition's blocks and run policies/live_eval.py (see RESULTS.md)
 
+# Sec. 7 kernel timing (per-kernel GPU durations, idle headset; ubatch 128/64): data/kprof/, python data/kprof/kan.py <csv>
+# Table 7, "OCR repeat only" row and "Second session" panel: data/compositor/matched_e2e_quill/{ocr_only,ubatch128}/
 # Figure 2 (where a read's time goes); fig_render.py draws the frame-rate trace (Discover, both priorities) no longer in the paper
 python figures/fig_breakdown.py
 python figures/fig_render.py
@@ -80,7 +84,7 @@ Figures are written to the repository root (`breakdown.pdf`, `deadline.pdf`, `re
 | Table 1, Figure 2 | `bench/table1.py`, `bench/table1_energy.py`, `figures/fig_breakdown.py` | `data/measurements/latency_r{1,2,3}.jsonl`, `energy_battery.jsonl` |
 | Table 2 | `policies/replay_time.py`, `policies/ocr_conf_eval.py`, `policies/real_eval.py` | `data/real/clips/` (per-clip OCR and VLM reads), `data/real/truth.json`, `data/measurements/replay_loc.tsv` (localisation per frame on the headset), `replay_vlm.jsonl` (headset reads) |
 | Table 3 | `policies/eval_ppocrv6.py` | `data/real/clips_ppocrv6/{tiny,small,medium}/`, `data/measurements/replay_loc_{v5sub,v6tiny,v6small}.tsv` |
-| Sec. 5.2 timed estimate | `policies/timed_ocr_model.py` | as Table 2 and 3 |
+| Sec. 6.2 timed estimate | `policies/timed_ocr_model.py` | as Table 2 and 3 |
 | Table 4, Figure 3 | `policies/live_eval.py`, `policies/live_deadline.py`, `figures/fig_deadline.py` | `data/real/live2/live2_*.tsv` |
 | Table 6 | `live/matched_eval.py` (driver: `bench/matched_gpu.py`) | `data/compositor/matched_{disc,toy}/` (blocks, per-read times and answers, VrApi log) |
 | Table 7 | `live/compositor_split.py`, `policies/live_eval.py` (session: `live/run_matched_live.sh`, `live/keep_front.sh`) | `data/compositor/matched_e2e_quill/` |
@@ -89,7 +93,7 @@ Figures are written to the repository root (`breakdown.pdf`, `deadline.pdf`, `re
 Notes on timing. Table 2's times are serial: per-frame costs measured on the headset, summed along each rule's
 stopping path. Its cross-check row reads only frames on which OCR parsed a date (same decisions; the footnote gives
 the time when every frame is read, row "OCR cross-check, every frame"). Table 4 and the Toybox runs are wall-clock
-times of the live loop on the headset. The Sec. 5.2 estimate pipelines the per-frame costs (see the script's
+times of the live loop on the headset. The Sec. 6.2 estimate pipelines the per-frame costs (see the script's
 docstring for its assumptions).
 
 ## Layout
@@ -103,7 +107,7 @@ docstring for its assumptions).
 | `live/` | The live loop that runs on the headset (`liveloop2.cpp`, `onloc.hpp`: localisation and the rules in C++), the session scripts (`run_live2*.sh`, `run_compositor.sh`, `watch_fg.sh`) and the compositor analysis. |
 | `capture/` | The passthrough-camera capture app (`MainActivity.java`, manifest) and the recording script. |
 | `policies/` | Localisation of real clips, VLM reads, the stopping rules (`reading_policy.py`, fixed before the held-out products were evaluated), offline evaluation and timing, live-run evaluation. |
-| `simulation/` | Simulated headset frames, OCR-only baseline, voting policies (paper Sec. 5.1, "In simulation"). |
+| `simulation/` | Simulated headset frames, OCR-only baseline, voting policies (paper Sec. 6.1, "In simulation"). |
 | `figures/` | Figures 2-4 and the shared plot style (`style.py`; Linux Biolinum if TinyTeX is installed, else the default font). |
 | `data/measurements/` | Raw headset measurements: latency (3 rounds), energy on battery, deployed accuracy on 544 crops, VLM replay reads, localisation timings (PP-OCRv5 and v6), the frame list, and saved outputs of the evaluation scripts. |
 | `data/real/` | Ground truth for the 40 recorded products (`truth.json`, dates as printed, day first); per clip the localisation output (`meta.json`) and the VLM reads at the 1024- and 384-token caps (`clips/`, `clips_ppocrv6/`); live runs (`live2/`). |
