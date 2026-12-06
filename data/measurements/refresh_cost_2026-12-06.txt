@@ -1,0 +1,165 @@
+== data/compositor/comp_full1: 3/3 valid blocks
+   1 A :  604 samples, 72 Hz,  43488 refreshes,    6 tears (0.138/1000), stale 0.055%, App p95 2.79 ms
+   2 B :  610 samples, 72 Hz,  43920 refreshes,  370 tears (8.424/1000), stale 17.987%, App p95 80.53 ms
+   3 C :  597 samples, 72 Hz,  42984 refreshes,   96 tears (2.233/1000), stale 6.509%, App p95 9.27 ms
+== data/compositor/comp_full1b: 3/3 valid blocks
+   1 C :  607 samples, 72 Hz,  43704 refreshes,   89 tears (2.036/1000), stale 6.494%, App p95 9.18 ms
+   2 B :  605 samples, 72 Hz,  43560 refreshes,  327 tears (7.507/1000), stale 18.347%, App p95 80.77 ms
+   3 A :  601 samples, 72 Hz,  43272 refreshes,   10 tears (0.231/1000), stale 0.058%, App p95 2.77 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.06          0.14–0.23    2.77–2.79     
+    B   17.99–18.35   7.51–8.42    80.53–80.77   
+    C   6.49–6.51     2.04–2.23    9.18–9.27     
+== data/compositor/comp_prio1: 4/4 valid blocks
+   1 D :  606 samples, 72 Hz,  43632 refreshes,  552 tears (12.651/1000), stale 19.823%, App p95 86.94 ms
+   2 L :  604 samples, 72 Hz,  43488 refreshes,  461 tears (10.601/1000), stale 3.373%, App p95 11.71 ms
+   3 L :  605 samples, 72 Hz,  43560 refreshes,  332 tears (7.622/1000), stale 3.152%, App p95 11.71 ms
+   4 D :  609 samples, 72 Hz,  43848 refreshes,  518 tears (11.814/1000), stale 20.322%, App p95 84.93 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    D   19.82–20.32   11.81–12.65  84.93–86.94   
+    L   3.15–3.37     7.62–10.60   11.71         
+== data/compositor/comp_toybox1: 8/8 valid blocks
+   1 A :  606 samples, 90 Hz,  54540 refreshes,    3 tears (0.055/1000), stale 0.006%, App p95 7.08 ms
+   2 C :  607 samples, 90 Hz,  54630 refreshes,  247 tears (4.521/1000), stale 15.400%, App p95 25.27 ms
+   3 D :  583 samples, 90 Hz,  52470 refreshes,  609 tears (11.607/1000), stale 26.228%, App p95 92.88 ms
+   4 L :  607 samples, 90 Hz,  54630 refreshes,  632 tears (11.569/1000), stale 9.945%, App p95 9.40 ms
+   5 L :  627 samples, 90 Hz,  56430 refreshes,  635 tears (11.253/1000), stale 9.646%, App p95 9.96 ms
+   6 D :  579 samples, 90 Hz,  52110 refreshes,  625 tears (11.994/1000), stale 26.538%, App p95 87.55 ms
+   7 C :  607 samples, 90 Hz,  54630 refreshes,  230 tears (4.210/1000), stale 15.448%, App p95 32.39 ms
+   8 A :  601 samples, 90 Hz,  54090 refreshes,    4 tears (0.074/1000), stale 0.000%, App p95 7.09 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.00–0.01     0.06–0.07    7.08–7.09     
+    C   15.40–15.45   4.21–4.52    25.27–32.39   
+    D   26.23–26.54   11.61–11.99  87.55–92.88   
+    L   9.65–9.95     11.25–11.57  9.40–9.96     
+== data/real/live2/toy_ocr_vs_vlm: 6/6 valid blocks
+   1 O : 1338 samples, 90 Hz, 120420 refreshes,   29 tears (0.241/1000), stale 5.874%, App p95 6.08 ms
+   2 D : 1379 samples, 90 Hz, 124110 refreshes,  971 tears (7.824/1000), stale 16.682%, App p95 78.84 ms
+   3 L : 1701 samples, 90 Hz, 153090 refreshes, 1078 tears (7.042/1000), stale 4.927%, App p95 9.03 ms
+   4 L : 1739 samples, 90 Hz, 156510 refreshes, 2235 tears (14.280/1000), stale 5.019%, App p95 9.65 ms
+   5 D : 1288 samples, 90 Hz, 115920 refreshes, 1846 tears (15.925/1000), stale 23.075%, App p95 98.35 ms
+   6 O : 1335 samples, 90 Hz, 120150 refreshes,   29 tears (0.241/1000), stale 5.437%, App p95 5.87 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    O   5.44–5.87     0.24         5.87–6.08     
+    D   16.68–23.07   7.82–15.92   78.84–98.35   
+    L   4.93–5.02     7.04–14.28   9.03–9.65     
+== data/compositor/matched_disc: 10/10 valid blocks
+   1 A :  297 samples, 72 Hz,  21384 refreshes,   10 tears (0.468/1000), stale 0.065%, App p95 2.62 ms
+   2 GD:  597 samples, 72 Hz,  42984 refreshes, 1166 tears (27.126/1000), stale 26.768%, App p95 150.22 ms, 24 reads, read median 3.920 s
+   3 CD:  599 samples, 72 Hz,  43128 refreshes,  185 tears (4.290/1000), stale 10.698%, App p95 81.10 ms, 24 reads, read median 7.482 s
+   4 GL:  597 samples, 72 Hz,  42984 refreshes,  982 tears (22.846/1000), stale 1.977%, App p95 13.92 ms, 24 reads, read median 5.099 s
+   5 CL:  645 samples, 72 Hz,  46440 refreshes,  226 tears (4.866/1000), stale 1.167%, App p95 11.35 ms, 24 reads, read median 8.381 s
+   6 CL:  598 samples, 72 Hz,  43056 refreshes,  209 tears (4.854/1000), stale 0.609%, App p95 11.29 ms, 24 reads, read median 8.547 s
+   7 GL:  597 samples, 72 Hz,  42984 refreshes, 1009 tears (23.474/1000), stale 1.626%, App p95 12.55 ms, 24 reads, read median 4.694 s
+   8 CD:  598 samples, 72 Hz,  43056 refreshes,  207 tears (4.808/1000), stale 10.140%, App p95 80.74 ms, 24 reads, read median 6.870 s
+   9 GD:  597 samples, 72 Hz,  42984 refreshes, 1157 tears (26.917/1000), stale 26.203%, App p95 94.97 ms, 24 reads, read median 3.846 s
+  10 A :  294 samples, 72 Hz,  21168 refreshes,    9 tears (0.425/1000), stale 0.000%, App p95 1.87 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.00–0.07     0.43–0.47    1.87–2.62     
+    GD  26.20–26.77   26.92–27.13  94.97–150.22   3.85–3.92
+    CD  10.14–10.70   4.29–4.81    80.74–81.10    6.87–7.48
+    GL  1.63–1.98     22.85–23.47  12.55–13.92    4.69–5.10
+    CL  0.61–1.17     4.85–4.87    11.29–11.35    8.38–8.55
+    GD->CD, tears/1000 pooled: 27.022 -> 4.548 (raw reduction 83.17%); baseline 0.447, excess 26.575 -> 4.102 (excess reduction 84.56%)
+    GL->CL, tears/1000 pooled: 23.160 -> 4.861 (raw reduction 79.01%); baseline 0.447, excess 22.713 -> 4.414 (excess reduction 80.57%)
+== data/compositor/matched_toy: 10/10 valid blocks
+   1 A :  297 samples, 90 Hz,  26730 refreshes,   21 tears (0.786/1000), stale 0.000%, App p95 0.91 ms
+   2 GD:  564 samples, 90 Hz,  50760 refreshes, 1195 tears (23.542/1000), stale 23.067%, App p95 89.20 ms, 24 reads, read median 3.994 s
+         176 overlap samples, 1171 tears in reads, 24 outside
+   3 CD:  597 samples, 90 Hz,  53730 refreshes,  564 tears (10.497/1000), stale 10.927%, App p95 82.87 ms, 24 reads, read median 6.819 s
+         389 overlap samples, 546 tears in reads, 18 outside
+   4 GL:  598 samples, 90 Hz,  53820 refreshes, 1416 tears (26.310/1000), stale 1.635%, App p95 10.00 ms, 24 reads, read median 4.636 s
+         240 overlap samples, 1390 tears in reads, 26 outside
+   5 CL:  597 samples, 90 Hz,  53730 refreshes,  504 tears (9.380/1000), stale 0.905%, App p95 8.65 ms, 24 reads, read median 7.267 s
+         404 overlap samples, 486 tears in reads, 18 outside
+   6 CL:  597 samples, 90 Hz,  53730 refreshes,  538 tears (10.013/1000), stale 0.821%, App p95 8.66 ms, 24 reads, read median 7.256 s
+         398 overlap samples, 519 tears in reads, 19 outside
+   7 GL:  598 samples, 90 Hz,  53820 refreshes, 1446 tears (26.867/1000), stale 1.687%, App p95 9.47 ms, 24 reads, read median 4.641 s
+         243 overlap samples, 1419 tears in reads, 27 outside
+   8 CD:  597 samples, 90 Hz,  53730 refreshes,  557 tears (10.367/1000), stale 11.307%, App p95 79.04 ms, 24 reads, read median 6.818 s
+         384 overlap samples, 539 tears in reads, 18 outside
+   9 GD:  564 samples, 90 Hz,  50760 refreshes, 1204 tears (23.719/1000), stale 23.109%, App p95 102.11 ms, 24 reads, read median 3.941 s
+         171 overlap samples, 1169 tears in reads, 35 outside
+  10 A :  294 samples, 90 Hz,  26460 refreshes,   22 tears (0.831/1000), stale 0.000%, App p95 0.88 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.00          0.79–0.83    0.88–0.91     
+    GD  23.07–23.11   23.54–23.72  89.20–102.11   3.94–3.99
+    CD  10.93–11.31   10.37–10.50  79.04–82.87    6.82
+    GL  1.64–1.69     26.31–26.87  9.47–10.00     4.64
+    CL  0.82–0.90     9.38–10.01   8.65–8.66      7.26–7.27
+    GD->CD, tears/1000 pooled: 23.631 -> 10.432 (raw reduction 55.86%); baseline 0.808, excess 22.822 -> 9.623 (excess reduction 57.83%)
+    GL->CL, tears/1000 pooled: 26.589 -> 9.697 (raw reduction 63.53%); baseline 0.808, excess 25.780 -> 8.888 (excess reduction 65.52%)
+== Matched Toybox: sensitivity to unsampled seconds
+  2 GD: 34 unsampled nominal seconds, 34 overlap a read
+  4 GL: 0 unsampled nominal seconds, 0 overlap a read
+  7 GL: 0 unsampled nominal seconds, 0 overlap a read
+  9 GD: 33 unsampled nominal seconds, 33 overlap a read
+  To equal the low-priority pooled block rate, the 67 default gaps would need 6.87 tears per unsampled second on average.
+== data/compositor/matched_e2e_quill: 12/12 valid blocks
+   1 A :  298 samples, 72 Hz,  21456 refreshes,    1 tears (0.047/1000), stale 0.000%, App p95 10.44 ms
+   2 GD:  530 samples, 72 Hz,  38160 refreshes,  210 tears (5.503/1000), stale 17.201%, App p95 86.14 ms, 17 reads, read median 3.224 s
+   3 CD:  683 samples, 72 Hz,  49176 refreshes,   78 tears (1.586/1000), stale 6.772%, App p95 15.33 ms, 15 reads, read median 9.581 s
+   4 GL:  896 samples, 72 Hz,  64512 refreshes,  411 tears (6.371/1000), stale 0.921%, App p95 12.75 ms, 16 reads, read median 18.023 s
+   5 CL:  901 samples, 72 Hz,  64872 refreshes,  121 tears (1.865/1000), stale 0.547%, App p95 12.32 ms, 16 reads, read median 25.322 s
+   6 X :  871 samples, 72 Hz,  62712 refreshes,   17 tears (0.271/1000), stale 0.467%, App p95 10.38 ms, 18 reads, read median 21.590 s
+   7 X :  866 samples, 72 Hz,  62352 refreshes,   10 tears (0.160/1000), stale 0.447%, App p95 10.40 ms, 17 reads, read median 22.576 s
+   8 CL:  835 samples, 72 Hz,  60120 refreshes,  111 tears (1.846/1000), stale 0.584%, App p95 12.31 ms, 16 reads, read median 19.224 s
+   9 GL:  896 samples, 72 Hz,  64512 refreshes,  390 tears (6.045/1000), stale 0.916%, App p95 13.08 ms, 14 reads, read median 23.772 s
+  10 CD:  682 samples, 72 Hz,  49104 refreshes,   84 tears (1.711/1000), stale 6.708%, App p95 14.98 ms, 15 reads, read median 9.863 s
+  11 GD:  563 samples, 72 Hz,  40536 refreshes,  178 tears (4.391/1000), stale 15.860%, App p95 84.49 ms, 16 reads, read median 4.261 s
+  12 A :  298 samples, 72 Hz,  21456 refreshes,    2 tears (0.093/1000), stale 0.033%, App p95 10.35 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.00–0.03     0.05–0.09    10.35–10.44   
+    GD  15.86–17.20   4.39–5.50    84.49–86.14    3.22–4.26
+    CD  6.71–6.77     1.59–1.71    14.98–15.33    9.58–9.86
+    GL  0.92          6.05–6.37    12.75–13.08    18.02–23.77
+    CL  0.55–0.58     1.85–1.87    12.31–12.32    19.22–25.32
+    X   0.45–0.47     0.16–0.27    10.38–10.40    21.59–22.58
+  Answer summaries, pooled over two replays of the same clips:
+    GD: 12 correct by 20 s, 18 correct at end, 1 wrong, 0 false, 12.74 s median among correct answers
+    CD: 6 correct by 20 s, 16 correct at end, 0 wrong, 0 false, 24.21 s median among correct answers
+    GL: 3 correct by 20 s, 17 correct at end, 1 wrong, 0 false, 34.25 s median among correct answers
+    CL: 2 correct by 20 s, 16 correct at end, 1 wrong, 0 false, 34.24 s median among correct answers
+    X : 2 correct by 20 s, 16 correct at end, 0 wrong, 0 false, 31.07 s median among correct answers
+== data/compositor/matched_e2e_quill/ubatch128: 8/8 valid blocks
+   1 A :  298 samples, 72 Hz,  21456 refreshes,    0 tears (0.000/1000), stale 0.000%, App p95 10.33 ms
+   2 BD:  653 samples, 72 Hz,  47016 refreshes,   44 tears (0.936/1000), stale 6.487%, App p95 16.95 ms, 14 reads, read median 9.881 s
+   3 BL:  896 samples, 72 Hz,  64512 refreshes,   84 tears (1.302/1000), stale 0.026%, App p95 12.11 ms, 15 reads, read median 27.757 s
+   4 X :  777 samples, 72 Hz,  55944 refreshes,    9 tears (0.161/1000), stale 0.021%, App p95 10.20 ms, 15 reads, read median 16.523 s
+   5 X :  768 samples, 72 Hz,  55296 refreshes,    8 tears (0.145/1000), stale 0.024%, App p95 10.19 ms, 15 reads, read median 18.205 s
+   6 BL:  834 samples, 72 Hz,  60048 refreshes,   79 tears (1.316/1000), stale 0.015%, App p95 12.13 ms, 14 reads, read median 22.831 s
+   7 BD:  651 samples, 72 Hz,  46872 refreshes,   62 tears (1.323/1000), stale 6.511%, App p95 15.27 ms, 14 reads, read median 10.300 s
+   8 A :  297 samples, 72 Hz,  21384 refreshes,    9 tears (0.421/1000), stale 0.014%, App p95 10.19 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.00–0.01     0.00–0.42    10.19–10.33   
+    BD  6.49–6.51     0.94–1.32    15.27–16.95    9.88–10.30
+    BL  0.01–0.03     1.30–1.32    12.11–12.13    22.83–27.76
+    X   0.02          0.14–0.16    10.19–10.20    16.52–18.20
+  Answer summaries, pooled over two replays of the same clips:
+    BD: 4 correct by 20 s, 14 correct at end, 2 wrong, 0 false, 21.39 s median among correct answers
+    BL: 1 correct by 20 s, 13 correct at end, 2 wrong, 0 false, 34.74 s median among correct answers
+    X : 4 correct by 20 s, 12 correct at end, 2 wrong, 0 false, 26.73 s median among correct answers
+== data/compositor/matched_e2e_quill/ocr_only: 4/4 valid blocks
+   1 A :  298 samples, 72 Hz,  21456 refreshes,    0 tears (0.000/1000), stale 0.037%, App p95 10.31 ms
+   2 O :  562 samples, 72 Hz,  40464 refreshes,   10 tears (0.247/1000), stale 0.870%, App p95 10.49 ms
+   3 O :  564 samples, 72 Hz,  40608 refreshes,   13 tears (0.320/1000), stale 0.877%, App p95 10.49 ms
+   4 A :  297 samples, 72 Hz,  21384 refreshes,    5 tears (0.234/1000), stale 0.028%, App p95 10.32 ms
+  Block ranges: stale %, tears/1000, App p95 ms, read median s
+    A   0.03–0.04     0.00–0.23    10.31–10.32   
+    O   0.87–0.88     0.25–0.32    10.49         
+  Answer summaries, pooled over two replays of the same clips:
+    O : 12 correct by 20 s, 14 correct at end, 0 wrong, 0 false, 10.58 s median among correct answers
+== Archive inventory, including runs outside the paper's tables
+  data/compositor/comp_full1: 3/3 valid
+  data/compositor/comp_full1b: 3/3 valid
+  data/compositor/comp_prio1: 4/4 valid
+  data/compositor/comp_toybox1: 8/8 valid
+  data/compositor/comp_toybox_cpu: 6/6 valid
+  data/compositor/matched_disc: 10/10 valid
+  data/compositor/matched_e2e_quill: 12/12 valid
+  data/compositor/matched_e2e_quill/ocr_only: 4/4 valid
+  data/compositor/matched_e2e_quill/ubatch128: 8/8 valid
+  data/compositor/matched_toy: 10/10 valid
+  data/real/live2/disc_prio148: 4/4 valid
+  data/real/live2/toy_ocr_vs_vlm: 6/6 valid
+  12 archived block logs, 10 used in the display tables.

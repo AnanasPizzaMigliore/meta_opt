@@ -593,3 +593,44 @@ Run `python live/display_revision.py` from the repository root. Saved output:
 - The offline desktop/headset comparison has 871 identical parsed answers, 117 different dates, 29
   desktop-only dates and 19 headset-only dates across 1,036 held-out frames. The counts describe how
   the answers differ. The traces do not isolate the causes of the differences.
+
+## Refresh-normalised display comparisons and Quill timing (2026-12-06)
+
+Run `python live/refresh_cost.py`. Output: `data/measurements/refresh_cost_2026-12-06.txt`.
+The analysis uses valid blocks and samples beginning three seconds after each block starts, as
+in `live/matched_eval.py` and `live/compositor_split.py`. The denominator for both display
+counters is the sum of the target refresh rate in the retained per-second samples. It excludes
+unsampled intervals and uses no imputation. App p95 is the nearest-rank approximation used
+by the previous analysis (nearest sample to the 95th percentile of the logged App values).
+
+- The two matched blocks per setting are pooled by summing counts and refreshes. The pooled
+  raw reductions from CPU placement are 83.17% and 79.01% beside Discover and 55.86% and 63.53%
+  beside Toybox, at default and low priority respectively. Subtracting the pooled same-session
+  app-alone rate from each placement gives excess-rate reductions of 84.56% and 80.57% beside
+  Discover and 57.83% and 65.52% beside Toybox. The two apps' baselines are 0.447 and 0.808
+  tears per 1,000 observed refreshes. Subtraction is descriptive and assumes an additive
+  background rate for the purpose of comparison.
+- Both matched Toybox GPU-default log blocks have gaps. The gap check counts missing integer
+  seconds between the rounded first and last sample and tests whether they overlap a read.
+  The output gives the average omitted event count that would erase the low-priority increase.
+  The exposure comparison uses observed samples only.
+- The Quill trade-off table uses the median loop-act time among correct answers, pooled within
+  setting and session. The correct counts at 20 s and at completion show which answers contribute.
+  VLM request medians are block-level medians. CPU encoder time grows between the fixed-crop
+  runs and Quill, but the latter uses different crops, a different foreground workload and OCR
+  on two of the four fast cores to which the server is pinned. These traces cannot isolate
+  the effect of overlapping OCR.
+- The fixed-crop sessions each record 10 valid blocks. The archive inventory lists all recorded
+  blocks for the archived experiments. The lab notes document a separate incomplete full-loop
+  Toybox attempt, stopped before the all-CPU block finished and before the mirrored half.
+  It is excluded from the complete Quill comparison. Discover check runs and a fixed-crop smoke
+  test also precede the reported experiments. Discover's matched run resumed over USB after
+  a link drop following the reads in block 7. The scheduled endpoint is used for that block.
+- The isolated stock and optimised benchmark settings do not request a clock override.
+  Display scripts likewise make no performance-level requests. The foreground runtime reports
+  level 2 / 456 MHz for the GPU in the Discover and Toybox sessions used here, and level 4 /
+  545 MHz in Quill reader blocks. The saved VrApi records do not distinguish app requests
+  from runtime policy as the source of the applied level.
+- The updated `live/fig_matched_toy.py` normalises both counters per observed refresh and marks
+  unsampled nominal seconds with crosses. Its PDF is
+  `data/measurements/matched_toy_refresh_timeline_2026-12-06.pdf`.
