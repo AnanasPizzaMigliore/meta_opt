@@ -40,9 +40,9 @@ a.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.2)
 
 # (b) mean time per read, prefill + decode; group headers as rows
 from matplotlib.patches import Patch
-C = [("H", "Default clocks"), ("orig", "Baseline"), ("+gpu_vit", "+ tiled ViT kernel"),
+C = [("H", "Default clocks"), ("orig", "Stock (ViT on CPU)"), ("+gpu_vit", "+ ViT on GPU, tiled"),
      ("+task_vocab", "+ task-vocab. head"), ("+stop_if", "+ early stop"),
-     ("H", "Maximum clocks"), ("orig_max", "Baseline"), ("+stop_if_max", "+ all three"),
+     ("H", "Maximum clocks"), ("orig_max", "Stock"), ("+stop_if_max", "+ all three"),
      ("+cap384_if_max", "+ 384-token cap")]
 ys, labels = [], []
 y = 0
