@@ -1,0 +1,18 @@
+== matched_disc: tears per second wholly inside the prompt phase (encoder + prefill)
+  GD  <300 vis. tok:  2.00 ( 10 s, 5 crops)  |  >=300:  8.66 (245 s, 11 crops)
+  GL  <300 vis. tok:  1.88 ( 33 s, 13 crops)  |  >=300:  5.60 (321 s, 11 crops)
+  CD  <300 vis. tok:  0.32 ( 62 s, 13 crops)  |  >=300:  0.35 (651 s, 11 crops)
+  CL  <300 vis. tok:  0.40 ( 75 s, 13 crops)  |  >=300:  0.39 (686 s, 11 crops)
+  paired GD-CD over 16 crops with whole prompt seconds in both: mean diff +6.70 tears/s [+3.60, +10.02], GPU higher on 15/16
+  paired GL-CL over 24 crops with whole prompt seconds in both: mean diff +3.35 tears/s [+1.98, +4.81], GPU higher on 21/24
+  GD: rank corr (crop tokens, tear rate in prompt seconds) = +0.63 over 16 crops
+  CD: rank corr (crop tokens, tear rate in prompt seconds) = +0.17 over 24 crops
+== matched_toy: tears per second wholly inside the prompt phase (encoder + prefill)
+  GD  <300 vis. tok:  1.31 ( 26 s, 13 crops)  |  >=300: 10.44 (187 s, 11 crops)
+  GL  <300 vis. tok:  1.33 ( 36 s, 13 crops)  |  >=300:  8.15 (306 s, 11 crops)
+  CD  <300 vis. tok:  0.62 ( 52 s, 13 crops)  |  >=300:  1.28 (588 s, 11 crops)
+  CL  <300 vis. tok:  0.63 ( 63 s, 13 crops)  |  >=300:  1.22 (605 s, 11 crops)
+  paired GD-CD over 24 crops with whole prompt seconds in both: mean diff +4.18 tears/s [+2.09, +6.48], GPU higher on 18/24
+  paired GL-CL over 24 crops with whole prompt seconds in both: mean diff +3.72 tears/s [+1.92, +5.72], GPU higher on 19/24
+  GD: rank corr (crop tokens, tear rate in prompt seconds) = +0.86 over 24 crops
+  CD: rank corr (crop tokens, tear rate in prompt seconds) = +0.24 over 24 crops

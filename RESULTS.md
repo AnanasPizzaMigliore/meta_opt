@@ -540,3 +540,18 @@ Table 7 now uses these): crops >= 400 tokens cause 4-23x the tears per read of c
 the GPU, 1.4-1.8x with it on the CPU; middle seconds of reads >= 3 s: 0.9-6.7 tears/s (GPU encoder) vs 0.2-0.3 (CPU).
 Mean read (40 crops, 3 rounds): 10.47 s stock -> 5.83 tiled -> 5.26 task head -> 4.37 early stop (tiled = 76 % of the
 mean reduction).
+
+## Fixed-crop, stage-resolved tear rates (2026-12-06, paper Table 7; `live/matched_stage_tears.py`, output `data/measurements/matched_stage_tears_2026-12-06.txt`)
+
+Matched sessions (same 24 crops per block, `bench/matched_gpu.py`). Tears per one-second VrApi sample lying wholly
+inside a read's prompt phase (encoder + prefill), so read length cannot inflate the rate. Encoder on the GPU: crops
+>= 300 visual tokens 5.6-10.4 tears/s vs 1.3-2.0 for < 300; encoder on the CPU (language model still on the GPU):
+0.3-1.3 either way. Crop-paired GPU-CPU difference (bootstrap 95 % CI): Discover D +6.70 [+3.60, +10.02] (15/16
+crops), L +3.35 [+1.98, +4.81] (21/24); Toybox D +4.18 [+2.09, +6.48] (18/24), L +3.72 [+1.92, +5.72] (19/24). Rank
+correlation of crop tokens with the rate: GPU encoder +0.63 / +0.86, CPU encoder +0.17 / +0.24.
+
+## Coverage-matched accuracy (2026-12-06, paper Sec. 5.1; `policies/coverage_matched.py`, output `data/measurements/coverage_matched_2026-12-06.txt`)
+
+Headset reads, 111 clips. Making VLM agreement stricter (k agreeing valid dates) lowers coverage toward the
+cross-check's 48.6 %, but at k = 5 (46.8 % coverage) it still answers 3 wrong dates and 4 dates on dateless clips
+(87.5 % precision; gated 43.2 %, 93.9 %), vs 0 and 0 for the cross-check and 3 and 0 for OCR repeat.
