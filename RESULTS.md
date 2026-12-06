@@ -525,3 +525,13 @@ logged cross-check result (idle 48/1/0, 20 correct by 10 s; Quill GD 12/18 (1), 
   then; Toybox default blocks 31-52 reads, in flight 15-24 % of the time (`live/compositor_split.py`).
 - Localisation (live OCR-only run, 662 frames, 4 threads, 1728 px detector input): median 3.32 s = detection 1.38 s +
   recognition 1.88 s of ~27 boxes.
+
+## Tears per read-second by crop size (2026-12-06, paper Table 7 "mechanism")
+
+`live/miss_vs_crop.py` (output `data/measurements/miss_vs_crop_2026-12-06.txt`). Per live-loop read: crop tokens from
+its OCR box (2x enlarged, 32x32 px per token, whole frames ~980), VrApi Tear counts in the seconds the read overlaps.
+With the encoder on the GPU, crops with >= 400 tokens cause 1.3-8x the tears per read-second of crops < 150 tokens
+in every session (rank correlation +0.11 to +0.82); with it on the CPU, fewer (-0.11 to -0.76). Discover session 1
+(comp_full1 + comp_full1b pooled): optimised (GPU encoder) 0.96 / 1.20 / 1.27 (27 reads); stock (CPU encoder)
+0.44 / 0.29 / 0.25 (23 reads). Meta defines Tear as a screen tear when ATW takes too long (Logcat Performance
+Statistics Guide). Paper Table 5 now uses the in-session app-alone and stock rows of comp_full1/1b for Discover.

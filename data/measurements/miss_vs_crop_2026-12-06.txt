@@ -1,0 +1,17 @@
+session                cond reads | misses per read-second by crop tokens           <150        150-400          >=400 | Spearman-like rank corr
+comp_full1             B       14 |    0.96 (n= 7)    1.20 (n= 1)    1.31 (n= 4) | +0.50
+comp_full1             C       12 |    0.39 (n= 5)    0.35 (n= 1)    0.24 (n= 5) | -0.55
+comp_full1b            B       13 |    0.95 (n= 6)    1.20 (n= 1)    1.23 (n= 4) | +0.82
+comp_full1b            C       11 |    0.51 (n= 4)    0.24 (n= 1)    0.26 (n= 5) | -0.68
+comp_prio1             D       30 |    0.88 (n=14)    0.90 (n= 2)    3.41 (n=10) | +0.67
+comp_prio1             L       27 |    0.83 (n=12)    0.69 (n= 2)    2.08 (n= 9) | +0.73
+matched_e2e_quill      CD      30 |    0.61 (n=10)    0.72 (n= 6)    0.26 (n=10) | -0.76
+matched_e2e_quill      CL      32 |    0.36 (n=10)    0.28 (n= 6)    0.22 (n=12) | -0.62
+matched_e2e_quill      GD      33 |    1.04 (n=14)    0.83 (n= 5)    1.54 (n=10) | +0.11
+matched_e2e_quill      GL      30 |    0.55 (n=10)    0.48 (n= 6)    0.79 (n=10) | +0.51
+matched_e2e_quill      X       35 |    0.00 (n=12)    0.01 (n= 5)    0.01 (n=14) | +0.37
+toy_ocr_vs_vlm         D       83 |    0.96 (n=37)    0.93 (n=17)    7.73 (n=21) | +0.68
+toy_ocr_vs_vlm         L       80 |    0.79 (n=36)    0.88 (n=14)    3.01 (n=22) | +0.77
+ubatch128              BD      28 |    0.34 (n=10)    0.38 (n= 6)    0.20 (n= 8) | -0.55
+ubatch128              BL      29 |    0.21 (n= 9)    0.20 (n= 6)    0.16 (n=10) | -0.11
+ubatch128              X       30 |    0.02 (n= 8)    0.00 (n= 6)    0.00 (n=12) | +0.07

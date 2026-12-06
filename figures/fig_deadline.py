@@ -32,7 +32,7 @@ def load(name, rule):
     return out
 
 
-R = {"OCR cross-check": load("live2_xcheck_opt.tsv", "xcheck"), "OCR repeat": load("live2_ocronly.tsv", "ocr2"),
+R = {"Cross-check (VLM+OCR)": load("live2_xcheck_opt.tsv", "xcheck"), "OCR repeat": load("live2_ocronly.tsv", "ocr2"),
      "tuned OCR only": load("live2_ocronly.tsv", "conf3_80"), "gated VLM repeat": load("live2_gated_opt.tsv", "gated"),
      "OCR-first (traces)": load("live2_ocrfirst_from_xcheck_opt.tsv", "ocrfirst")}  # policies/ocr_first.py
 clips = sorted(set.intersection(*[set(r) for r in R.values()]))
@@ -40,7 +40,7 @@ T = np.arange(0, 45.01, 0.25)
 cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in clips) for t in T])
 
 fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 2.75), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
-sty = {"OCR cross-check": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
+sty = {"Cross-check (VLM+OCR)": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
        "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX),
        "OCR-first (traces)": (INK, (0, (1, 1)), LW_MAIN)}
 for name, r in R.items():
@@ -54,7 +54,7 @@ ax.set_ylim(0, 80); ax.set_yticks([0, 20, 40, 60])
 panel_title(ax, "a", "Correct dates confirmed by each deadline")
 
 prods = sorted({c.split("_")[0] for c in clips})
-A, B = R["OCR repeat"], R["OCR cross-check"]
+A, B = R["OCR repeat"], R["Cross-check (VLM+OCR)"]
 D = np.array([[sum(int(B[c][0] == "correct" and B[c][1] <= t) - int(A[c][0] == "correct" and A[c][1] <= t)
                    for c in clips if c.startswith(p + "_")) for t in T] for p in prods])
 rng = np.random.default_rng(0)
