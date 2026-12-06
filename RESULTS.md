@@ -555,3 +555,41 @@ correlation of crop tokens with the rate: GPU encoder +0.63 / +0.86, CPU encoder
 Headset reads, 111 clips. Making VLM agreement stricter (k agreeing valid dates) lowers coverage toward the
 cross-check's 48.6 %, but at k = 5 (46.8 % coverage) it still answers 3 wrong dates and 4 dates on dateless clips
 (87.5 % precision; gated 43.2 %, 93.9 %), vs 0 and 0 for the cross-check and 3 and 0 for OCR repeat.
+
+## Display and replay checks for the focused revision (2026-12-06)
+
+Run `python live/display_revision.py` from the repository root. Saved output:
+`data/measurements/display_revision_2026-12-06.txt`. This is a reanalysis of archived runs.
+
+- Tears/read is the sum of Tear counts in the union of one-second samples overlapping any read in a block,
+  divided by its 24 reads. We use the same log window as `live/matched_eval.py`, count a shared sample once,
+  and do not subtract the app-alone baseline. Table 6 reports ranges across the two blocks. Beside Toybox,
+  low GPU priority increases pooled exposure from 347 to 483 samples and read-overlap tears from 2,340 to 2,809,
+  despite a 13.8% decrease in the rate within those samples.
+- The crop-paired placement contrast stays positive when requiring the same crops across all four settings or
+  when counting prompt-boundary samples that overlap the prompt. The boundary check includes short prompts
+  but can mix encoder/prefill with other work. Exact whole-prompt sample and crop counts for each cell are in
+  `data/measurements/matched_stage_tears_2026-12-06.txt`.
+- Display logs record clock levels, sampled frequencies, the power state (PLS) and battery temperature.
+  Toybox's 22–29-minute blocks report 1,651/456 MHz, normal power state and 35–37 C battery temperature.
+  Discover and the fixed-crop Toybox run report the same frequencies. Quill reader blocks report 545 MHz GPU
+  and a varying sampled CPU clock, 1,382–1,920 MHz. Across these display logs the sensor field is zero.
+  The scripts do not set a governor or log compositor layer types or the reader's scheduling class/cgroup.
+  These samples do not establish SoC temperature or rule out thermal effects.
+- For each correct PP-OCRv5 cross-check, the deciding read's input frame is identified by its VLM log record.
+  Median input availability was the first replay frame (0 s); all 48 source frames arrived by 12 s, while
+  26 corresponding decisions were acted on by then. Times use the replay cadence and `live_eval.act_times()`.
+- The maximum kernels in the two idle encoder profiles are 72.5 and 760.2 ms. Both dispatch the untiled
+  `kernel_mul_mat_f32_f32`, although `data/kprof/run_kprof.sh` enabled the tiled path in that build.
+- `live/fig_matched_toy.py` plots archived per-second Stale and Tear counts for the first valid GPU-encoder
+  block at each priority in the matched Toybox session, shading each logged read's request interval. The
+  rendered output is `data/measurements/matched_toy_timeline_2026-12-06.pdf`.
+- The same reanalysis tabulates correct decisions at 5, 10 and 20 s for OCR repeat and the cross-check with
+  both OCR versions, using the loop-act timestamp. With v6 tiny, OCR repeat and the cross-check respectively
+  reach 22/10 by 5 s, 35/31 by 10 s and 36/44 by 20 s.
+- The Toybox app-alone diagnostics include p95 of the per-second `TW` field, 1.56–1.57 ms for the
+  with-objects blocks and 1.56 ms in both no-objects blocks. These aggregates do not provide
+  event-level corroboration for Tear or explain the baseline difference.
+- The offline desktop/headset comparison has 871 identical parsed answers, 117 different dates, 29
+  desktop-only dates and 19 headset-only dates across 1,036 held-out frames. The counts describe how
+  the answers differ. The traces do not isolate the causes of the differences.

@@ -1,0 +1,133 @@
+== matched_disc: full-read overlapping buckets; no baseline subtraction
+   2 GD  n=24  1149/203 tears/samples = 5.660/s; 47.88 tears/read; queue median/max 1.01/1.65 s
+   3 CD  n=24  178/436 tears/samples = 0.408/s; 7.42 tears/read; queue median/max 1.45/28.67 s
+   4 GL  n=24  972/259 tears/samples = 3.753/s; 40.50 tears/read; queue median/max 0.99/2.75 s
+   5 CL  n=24  223/491 tears/samples = 0.454/s; 9.29 tears/read; queue median/max 3.71/68.32 s
+   6 CL  n=24  203/412 tears/samples = 0.493/s; 8.46 tears/read; queue median/max 4.22/32.22 s
+   7 GL  n=24  999/237 tears/samples = 4.215/s; 41.62 tears/read; queue median/max 1.48/33.78 s
+   8 CD  n=24  203/411 tears/samples = 0.494/s; 8.46 tears/read; queue median/max 1.63/26.66 s
+   9 GD  n=24  1146/190 tears/samples = 6.032/s; 47.75 tears/read; queue median/max 0.83/1.38 s
+  GPU default -> low, pooled: 393 -> 496 read-overlap seconds; 2295 -> 1971 tears; rate -32.0%
+  Paired mean GPU minus CPU tears/s, by treatment of prompt boundaries:
+    GD-CD whole, pair eligible: +6.70 (n=16)
+    GD-CD whole, all four eligible: +6.70 (n=16)
+    GD-CD overlap, pair eligible: +3.97 (n=24)
+    GL-CL whole, pair eligible: +3.35 (n=24)
+    GL-CL whole, all four eligible: +4.25 (n=16)
+    GL-CL overlap, pair eligible: +2.61 (n=24)
+== matched_toy: full-read overlapping buckets; no baseline subtraction
+   2 GD  n=24  1171/176 tears/samples = 6.653/s; 48.79 tears/read; queue median/max 0.86/0.98 s
+   3 CD  n=24  546/389 tears/samples = 1.404/s; 22.75 tears/read; queue median/max 0.99/19.04 s
+   4 GL  n=24  1390/240 tears/samples = 5.792/s; 57.92 tears/read; queue median/max 0.91/1.52 s
+   5 CL  n=24  486/404 tears/samples = 1.203/s; 20.25 tears/read; queue median/max 0.91/20.12 s
+   6 CL  n=24  519/398 tears/samples = 1.304/s; 21.62 tears/read; queue median/max 1.19/20.98 s
+   7 GL  n=24  1419/243 tears/samples = 5.840/s; 59.12 tears/read; queue median/max 0.87/0.96 s
+   8 CD  n=24  539/384 tears/samples = 1.404/s; 22.46 tears/read; queue median/max 0.98/19.09 s
+   9 GD  n=24  1169/171 tears/samples = 6.836/s; 48.71 tears/read; queue median/max 0.89/1.28 s
+  GPU default -> low, pooled: 347 -> 483 read-overlap seconds; 2340 -> 2809 tears; rate -13.8%
+  Paired mean GPU minus CPU tears/s, by treatment of prompt boundaries:
+    GD-CD whole, pair eligible: +4.18 (n=24)
+    GD-CD whole, all four eligible: +4.18 (n=24)
+    GD-CD overlap, pair eligible: +3.88 (n=24)
+    GL-CL whole, pair eligible: +3.72 (n=24)
+    GL-CL whole, all four eligible: +3.72 (n=24)
+    GL-CL overlap, pair eligible: +3.30 (n=24)
+== data/compositor/comp_full1: VrApi telemetry by block
+   1  A  n=604  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 31..34 C sensor 0..0 C
+   2  B  n=610  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..36 C sensor 0..0 C
+   3  C  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+== data/compositor/comp_full1b: VrApi telemetry by block
+   1  C  n=607  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   2  B  n=605  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..39 C sensor 0..0 C
+   3  A  n=601  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..39 C sensor 0..0 C
+== data/compositor/comp_prio1: VrApi telemetry by block
+   1  D  n=606  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   2  L  n=604  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   3  L  n=605  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+   4  D  n=609  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..37 C sensor 0..0 C
+== data/compositor/comp_toybox1: VrApi telemetry by block
+   1  A  n=606  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+   2  C  n=607  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+   3  D  n=583  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..39 C sensor 0..0 C
+   4  L  n=607  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 39..39 C sensor 0..0 C
+   5  L  n=627  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..39 C sensor 0..0 C
+   6  D  n=579  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   7  C  n=607  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+   8  A  n=601  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..37 C sensor 0..0 C
+== data/real/live2/toy_ocr_vs_vlm: VrApi telemetry by block
+   1  O  n=1338  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..36 C sensor 0..0 C
+   2  D  n=1379  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 36..36 C sensor 0..0 C
+   3  L  n=1701  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..36 C sensor 0..0 C
+   4  L  n=1739  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..36 C sensor 0..0 C
+   5  D  n=1288  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 36..36 C sensor 0..0 C
+   6  O  n=1336  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+== data/compositor/matched_disc: VrApi telemetry by block
+   1  A  n=297  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 34..35 C sensor 0..0 C
+   2 GD  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..37 C sensor 0..0 C
+   3 CD  n=599  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   4 GL  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   5 CL  n=645  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+   6 CL  n=598  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+   7 GL  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..37 C sensor 0..0 C
+   8 CD  n=598  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+   9 GD  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+  10  A  n=294  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 38..38 C sensor 0..0 C
+== data/compositor/matched_toy: VrApi telemetry by block
+   1  A  n=297  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 34..34 C sensor 0..0 C
+   2 GD  n=564  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 34..34 C sensor 0..0 C
+   3 CD  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 34..35 C sensor 0..0 C
+   4 GL  n=598  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   5 CL  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   6 CL  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   7 GL  n=598  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   8 CD  n=597  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   9 GD  n=564  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+  10  A  n=294  levels CPU 3..3 GPU 2..2; MHz CPU 1651..1651 GPU 456..456; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+== data/compositor/matched_e2e_quill: VrApi telemetry by block
+   1  A  n=298  levels CPU 2..2 GPU 4..4; MHz CPU 1382..1382 GPU 545..545; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   2 GD  n=530  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+   3 CD  n=683  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 37..38 C sensor 0..0 C
+   4 GL  n=896  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 38..40 C sensor 0..0 C
+   5 CL  n=901  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 40..40 C sensor 0..0 C
+   6  X  n=871  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 38..40 C sensor 0..0 C
+   7  X  n=866  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..38 C sensor 0..0 C
+   8 CL  n=835  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..36 C sensor 0..0 C
+   9 GL  n=896  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+  10 CD  n=682  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+  11 GD  n=563  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+  12  A  n=298  levels CPU 2..2 GPU 4..4; MHz CPU 1382..1382 GPU 545..545; PLS 0..0; Temp battery 37..37 C sensor 0..0 C
+== data/compositor/matched_e2e_quill/ubatch128: VrApi telemetry by block
+   1  A  n=298  levels CPU 2..2 GPU 3..4; MHz CPU 1382..1382 GPU 492..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+   2 BD  n=653  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+   3 BL  n=896  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 35..36 C sensor 0..0 C
+   4  X  n=777  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   5  X  n=768  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 35..35 C sensor 0..0 C
+   6 BL  n=834  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 35..36 C sensor 0..0 C
+   7 BD  n=651  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..36 C sensor 0..0 C
+   8  A  n=297  levels CPU 2..2 GPU 4..4; MHz CPU 1382..1382 GPU 545..545; PLS 0..0; Temp battery 36..36 C sensor 0..0 C
+== data/compositor/matched_e2e_quill/ocr_only: VrApi telemetry by block
+   1  A  n=298  levels CPU 2..2 GPU 4..4; MHz CPU 1382..1382 GPU 545..545; PLS 0..0; Temp battery 37..37 C sensor 0..0 C
+   2  O  n=562  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 37..37 C sensor 0..0 C
+   3  O  n=564  levels CPU 2..4 GPU 4..4; MHz CPU 1382..1920 GPU 545..545; PLS 0..0; Temp battery 36..37 C sensor 0..0 C
+   4  A  n=297  levels CPU 2..2 GPU 4..4; MHz CPU 1382..1382 GPU 545..545; PLS 0..0; Temp battery 36..36 C sensor 0..0 C
+== Toybox app-alone diagnostics from the same VrApi samples
+  comp_toybox1, block 1: p95 TW 1.57 ms (n=606)
+  comp_toybox1, block 8: p95 TW 1.56 ms (n=601)
+  matched_toy, block 1: p95 TW 1.56 ms (n=297)
+  matched_toy, block 10: p95 TW 1.56 ms (n=294)
+== PP-OCRv5 cross-check: scheduled replay arrival of the deciding read's input frame vs loop action
+  n=48, median input 0 s, median action 10.8865 s
+  by 12 s: input 48; action 26
+== Real-time replay: correct decisions at fixed deadlines and completion
+  live2_ocronly.tsv (ocr2): 5 s: 3, 10 s: 27, 20 s: 41, end: 43
+  live2_xcheck_opt.tsv (xcheck): 5 s: 0, 10 s: 20, 20 s: 40, end: 48
+  live2_v6t_ocronly.tsv (ocr2): 5 s: 22, 10 s: 35, 20 s: 36, end: 36
+  live2_v6t_xcheck.tsv (xcheck): 5 s: 10, 10 s: 31, 20 s: 44, end: 46
+== Desktop/headset parsed-answer agreement, offline held-out frames
+  desktop date only: 29
+  different dates: 117
+  headset date only: 19
+  same parsed answer: 871
+== Idle encoder kernel traces (tiled path enabled in run_kprof.sh)
+  p014_a_rot0_x2_f024_E.csv.gz: kernel_mul_mat_f32_f32, 72.5 ms
+  p034_b_rot0_x2_f012_E.csv.gz: kernel_mul_mat_f32_f32, 760.2 ms
