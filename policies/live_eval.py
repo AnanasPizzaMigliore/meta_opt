@@ -7,7 +7,7 @@ for correct answers and for abstentions; frames examined and VLM calls per clip.
 """
 import collections
 import statistics as st
-import sys
+import os, sys
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +24,23 @@ def tri(s):
     return tuple(None if "?" in v else int(v) for v in (y, m, d))
 
 
+def act_times(path):
+    """Loop-act time per (clip, rule) for VLM-decided answers. The log stamps a VLM decision when the deciding read
+    completes; the loop (live/liveloop2.cpp) acts on it only after the localisation in progress, i.e. at
+    max(read completion, last logged localisation before the read's log line). Set ACT=1 to score with these times."""
+    out, last = {}, {}
+    for l in open(path):
+        r = l.rstrip("\n").split("\t")
+        if r[0] != "#" or len(r) < 7:
+            continue
+        key = (r[1], r[2])
+        if r[5] == "ocr":
+            last[key] = int(r[4])
+        elif r[5] == "vlm":
+            out.setdefault(key, {})[int(r[4])] = max(int(r[4]), last.get(key, 0))
+    return out
+
+
 def q(v, p):
     return float(np.percentile(v, p)) if v else float("nan")
 
@@ -34,7 +51,9 @@ def main(paths):
         rows = [l.rstrip("\n").split("\t") for l in open(path) if l.strip() and not l.startswith("#") and not l.startswith("clip")]
         rows = [r for r in rows if not want or r[1] == want]
         cnt, T, Tc, Ta, ex, calls = collections.Counter(), [], [], [], [], []
+        act = act_times(path) if os.environ.get("ACT") == "1" else {}
         for clip, rule, ans, ms, nexam, ncalls, last in rows:
+            ms = act.get((clip, rule), {}).get(int(ms), int(ms)) if ans != "ABSTAIN" else ms
             p, c = clip.split("_")[0], clip.split("_")[1]
             o = re_.outcome(tri(ans), None if c == "c" else tuple(re_.TRUTH[p]))
             cnt[o] += 1

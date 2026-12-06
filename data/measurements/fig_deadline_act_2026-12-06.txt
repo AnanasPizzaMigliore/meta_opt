@@ -1,0 +1,5 @@
+10 {'OCR cross-check': 20, 'OCR repeat': 27, 'tuned OCR only': 9, 'gated VLM repeat': 4} diff -7 [np.float64(-17.0), np.float64(1.0)]
+20 {'OCR cross-check': 40, 'OCR repeat': 41, 'tuned OCR only': 33, 'gated VLM repeat': 31} diff -1 [np.float64(-8.0), np.float64(5.0)]
+30 {'OCR cross-check': 42, 'OCR repeat': 43, 'tuned OCR only': 38, 'gated VLM repeat': 42} diff -1 [np.float64(-9.0), np.float64(6.0)]
+45 {'OCR cross-check': 48, 'OCR repeat': 43, 'tuned OCR only': 38, 'gated VLM repeat': 54} diff 5 [np.float64(0.0), np.float64(11.0)]
+band below zero at [np.float64(5.75), np.float64(6.0), np.float64(6.75), np.float64(7.0), np.float64(7.25), np.float64(7.5), np.float64(8.0), np.float64(8.25)] ; above zero at []

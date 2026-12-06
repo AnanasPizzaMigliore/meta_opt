@@ -484,3 +484,19 @@ evidence). Reproduces the logged decisions (cross-check 48/1/0, OCR repeat own r
 - Interpretation: offline (7 consecutive frames, port OCR) the two rules tie at 51; live only ~4 frames spread over the
   clip are localised, which favours single-frame confirmation over two OCR sightings. Replaces the earlier
   "dropped frames decide the margin" reading (which was wrong in direction).
+
+## Loop-act timing and unbiased same-evidence check (2026-12-06, paper Sec. 6.2, Table 4, Fig. 3, Table 7)
+
+- `policies/live_eval.py` now has `act_times()`; `ACT=1` scores VLM decisions at the time the loop acts on them
+  (max(read completion, last localisation before the read's log line); live/liveloop2.cpp polls the read only between
+  localisations). The paper now uses act times throughout. Cross-check (v5): correct median 9.9 -> 10.9 s (p90 24.9 -> 30.3),
+  decision p90 21.5 -> 21.7; beside Discover 12.8 -> 14.9 s; gated 15.7 -> 16.9 s; stock and PP-OCRv6 tiny unchanged.
+  Correct by 10 s: cross-check 24 -> 20 (OCR repeat 27); by 12 s 27 -> 26. Paired delays on the 45 common correct clips:
+  stock 7.2 -> 6.6 s, beside Discover 2.2 -> 2.7 s. Quill GPU default by 20 s 14 -> 12 (strict 10 -> 8); others unchanged.
+  Toybox low-priority cross-check vs OCR repeat by 10 s unchanged (-15 [-24, -7]).
+- Fig. 3 (`figures/fig_deadline.py`, output `data/measurements/fig_deadline_act_2026-12-06.txt`): with act times the
+  pointwise 95 % band lies below zero at 5.75-8.25 s (cross-check behind) and never above zero.
+- Fixed subsets (`policies/fixed_subsets.py`, `data/measurements/fixed_subsets_2026-12-06.txt`): every fixed set of
+  4 of the first 7 frames, headset VLM reads. Port OCR: cross-check leads by +1.8 on average (min -2, max +5), lenient;
+  +1.5 strict. Offline OCR: +3.9 (+3.7 strict). k = 7 reproduces 54/49 and the port tie 51/51. The retrospective
+  "same frames as the cross-check run" comparison (+8) is biased toward the cross-check (its run ends the frame set).

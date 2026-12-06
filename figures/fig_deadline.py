@@ -1,6 +1,7 @@
 """Figure: correct dates by deadline in the real-time headset replay (Table 4 runs, 148 clips), and the paired
 difference cross-check minus two-frame OCR repeat with a 95% product-level bootstrap band (37 products).
-Data: data/real/live2/live2_{xcheck_opt,ocronly,gated_opt}.tsv; outcomes as policies/live_eval.py.
+Data: data/real/live2/live2_{xcheck_opt,ocronly,gated_opt}.tsv; outcomes as policies/live_eval.py. Times: when the
+loop acts on an answer (VLM decisions: after the localisation in progress, policies/live_eval.act_times).
 """
 import sys
 from pathlib import Path
@@ -13,19 +14,21 @@ from style import AQUA, BLUE, INK2, ORANGE, COL_W, LW_MAIN, LW_AUX, panel_title
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "policies"))
 import real_eval as re_  # noqa: E402
-from live_eval import tri  # noqa: E402
+from live_eval import tri, act_times  # noqa: E402
 
 L2 = ROOT / "data/real/live2"
 
 
 def load(name, rule):
     out = {}
+    act = act_times(L2 / name)
     for l in open(L2 / name):
         x = l.rstrip("\n").split("\t")
         if x[0] == "#" or l.startswith("clip") or not l.strip() or x[1] != rule:
             continue
         p, c = x[0].split("_")[:2]
-        out[x[0]] = (re_.outcome(tri(x[2]), None if c == "c" else tuple(re_.TRUTH[p])), float(x[3]) / 1e3)
+        ms = act.get((x[0], rule), {}).get(int(x[3]), int(x[3])) if x[2] != "ABSTAIN" else int(x[3])
+        out[x[0]] = (re_.outcome(tri(x[2]), None if c == "c" else tuple(re_.TRUTH[p])), ms / 1e3)
     return out
 
 
@@ -37,7 +40,7 @@ cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in cl
 
 fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 2.75), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
 sty = {"OCR cross-check": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
-       "tuned OCR only": (ORANGE, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX)}
+       "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX)}
 for name, r in R.items():
     col, ls, lw = sty[name]
     y = cum(r, ("correct",)); bad = sum(r[c][0] in ("wrong", "false") for c in clips)
@@ -62,7 +65,11 @@ bx.set_ylabel("Difference")
 bx.set_xlabel("Deadline after the first frame (s)")
 panel_title(bx, "b", "Cross-check minus OCR repeat, 95% band")
 bx.set_xlim(0, 45)
+for a_ in (ax, bx):
+    a_.axvline(12, color=INK2, lw=0.6, ls=":")
+ax.text(12.4, 72, "clip ends", fontsize=6, color=INK2, va="top")
 fig.align_ylabels()
 fig.savefig(ROOT / "deadline.pdf"); fig.savefig(ROOT / "deadline.png", dpi=300)
 for t in (10, 20, 30, 45):
     i = int(t / 0.25); print(t, {n: int(cum(r, ('correct',))[i]) for n, r in R.items()}, "diff", int(D.sum(0)[i]), [lo[i], hi[i]])
+print("band below zero at", list(T[hi < 0]), "; above zero at", list(T[lo > 0]))
