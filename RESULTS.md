@@ -535,3 +535,8 @@ in every session (rank correlation +0.11 to +0.82); with it on the CPU, fewer (-
 (comp_full1 + comp_full1b pooled): optimised (GPU encoder) 0.96 / 1.20 / 1.27 (27 reads); stock (CPU encoder)
 0.44 / 0.29 / 0.25 (23 reads). Meta defines Tear as a screen tear when ATW takes too long (Logcat Performance
 Statistics Guide). Paper Table 5 now uses the in-session app-alone and stock rows of comp_full1/1b for Discover.
+Tears per read and within-read phase (`live/tear_phase.py`, output `data/measurements/tear_phase_2026-12-06.txt`; paper
+Table 7 now uses these): crops >= 400 tokens cause 4-23x the tears per read of crops < 150 tokens with the encoder on
+the GPU, 1.4-1.8x with it on the CPU; middle seconds of reads >= 3 s: 0.9-6.7 tears/s (GPU encoder) vs 0.2-0.3 (CPU).
+Mean read (40 crops, 3 rounds): 10.47 s stock -> 5.83 tiled -> 5.26 task head -> 4.37 early stop (tiled = 76 % of the
+mean reduction).
