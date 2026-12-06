@@ -1,0 +1,148 @@
+# policies/ocr_first.py on the live cross-check traces (2026-12-06)
+== ../data/real/live2/live2_xcheck_opt.tsv  (148 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck           20/0/0    40/0/0    48/1/0      45/4/0           10.9       0.53
+ocr repeat       26/0/0    38/1/0    40/2/0      37/5/0            8.8          0
+ocr-first        30/0/0    47/1/0    50/3/0      47/6/0            9.2       0.45
+== ../data/real/live2/live2_xcheck_opt_discover.tsv  (148 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            9/0/0    34/0/0    49/2/0      46/5/0           14.9       0.52
+ocr repeat       13/0/0    34/0/0    37/2/0      34/5/0           11.5          0
+ocr-first        16/0/0    43/0/0    50/3/0      47/6/0           12.4       0.45
+== ../data/real/live2/live2_v6t_xcheck.tsv  (148 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck           31/0/0    44/1/0    46/1/0      43/4/0            7.0       0.45
+ocr repeat       29/3/0    30/4/0    30/4/0      28/6/0            4.1          0
+ocr-first        41/3/0    46/4/0    46/4/0      43/7/0            5.0       0.39
+== ../data/real/live2/toy_ocr_vs_vlm/live2_toy_ocr_vs_vlm_b2_D.tsv  (72 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            5/0/0    10/0/0    13/1/0      13/1/0           12.6       0.43
+ocr repeat        6/0/0    12/0/0    13/2/0      13/2/0           11.1          0
+ocr-first         7/0/0    13/0/0    14/3/0      14/3/0           10.4       0.36
+== ../data/real/live2/toy_ocr_vs_vlm/live2_toy_ocr_vs_vlm_b3_L.tsv  (72 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            3/0/0     8/0/0    13/1/0      13/1/0           15.2       0.43
+ocr repeat        6/0/0    11/0/0    12/2/0      12/2/0           10.2          0
+ocr-first         6/0/0    13/0/0    14/3/0      14/3/0           12.1       0.35
+== ../data/real/live2/toy_ocr_vs_vlm/live2_toy_ocr_vs_vlm_b4_L.tsv  (76 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            2/0/0    20/0/0    34/0/0      31/3/0           16.9       0.64
+ocr repeat       14/0/0    29/0/0    30/0/0      27/3/0           10.4          0
+ocr-first        15/0/0    33/0/0    35/0/0      32/3/0           10.8       0.59
+== ../data/real/live2/toy_ocr_vs_vlm/live2_toy_ocr_vs_vlm_b5_D.tsv  (76 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            9/0/0    25/1/0    32/1/0      29/4/0           12.1       0.68
+ocr repeat       15/0/0    29/0/0    30/0/0      27/3/0           10.0          0
+ocr-first        16/0/0    32/1/0    34/1/0      31/4/0           10.2       0.59
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b10_CD.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     3/0/0     8/0/0       6/2/0           23.7       0.50
+ocr repeat        2/0/0     4/0/0     6/0/0       4/2/0           15.4          0
+ocr-first         2/0/0     4/0/0     8/0/0       6/2/0           19.0       0.47
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b11_GD.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            2/0/0     6/1/0     9/1/0       7/3/0           12.8       0.53
+ocr repeat        3/0/0     5/0/0     6/0/0       4/2/0            9.6          0
+ocr-first         3/0/0     7/1/0     9/1/0       7/3/0           11.2       0.50
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b2_GD.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            2/0/0     6/0/0     9/0/0       7/2/0           12.7       0.57
+ocr repeat        3/0/0     7/0/0     8/0/0       6/2/0           11.4          0
+ocr-first         3/0/0     8/0/0     9/0/0       7/2/0           11.0       0.53
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b3_CD.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            1/0/0     3/0/0     8/0/0       6/2/0           24.2       0.50
+ocr repeat        2/0/0     5/0/0     7/0/0       5/2/0           16.5          0
+ocr-first         2/0/0     5/0/0     8/0/0       6/2/0           17.9       0.47
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b4_GL.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     2/0/0     9/0/0       7/2/0           34.2       0.53
+ocr repeat        3/0/0     5/0/0     6/0/0       4/2/0           13.6          0
+ocr-first         3/0/0     6/0/0     9/0/0       7/2/0           19.1       0.50
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b5_CL.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     1/0/0     7/0/0       5/2/0           36.0       0.53
+ocr repeat        1/0/0     4/0/0     7/0/0       5/2/0           19.7          0
+ocr-first         1/0/0     4/0/0     8/0/0       6/2/0           22.6       0.47
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b6_X.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     1/0/0     8/0/0       6/2/0           32.0       0.60
+ocr repeat        1/0/0     3/0/0     6/0/0       4/2/0           20.4          0
+ocr-first         1/0/0     3/0/0     9/0/0       7/2/0           25.8       0.53
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b7_X.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     1/0/0     8/0/0       6/2/0           28.4       0.57
+ocr repeat        0/0/0     4/0/0     8/0/0       6/2/0           19.9          0
+ocr-first         0/0/0     4/0/0     9/0/0       7/2/0           22.9       0.50
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b8_CL.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     1/0/0     9/1/0       7/3/0           32.8       0.53
+ocr repeat        1/0/0     4/0/0     8/0/0       6/2/0           17.9          0
+ocr-first         1/0/0     4/0/0     9/1/0       7/3/0           20.2       0.50
+== ../data/compositor/matched_e2e_quill/live2_mquill_e2e_b9_GL.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     1/0/0     8/1/0       6/3/0           34.3       0.47
+ocr repeat        3/0/0     5/0/0     6/0/0       4/2/0           13.4          0
+ocr-first         3/0/0     5/0/0     8/1/0       6/3/0           17.7       0.43
+== ../data/compositor/matched_e2e_quill/ubatch128/live2_mquill_ub_b2_BD.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            1/0/0     2/0/0     7/1/0       5/3/0           21.7       0.47
+ocr repeat        2/0/0     4/0/0     6/0/0       4/2/0           14.6          0
+ocr-first         2/0/0     4/0/0     7/1/0       5/3/0           17.1       0.43
+== ../data/compositor/matched_e2e_quill/ubatch128/live2_mquill_ub_b3_BL.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     0/0/0     6/1/0       4/3/0           36.9       0.50
+ocr repeat        1/0/0     3/0/0     6/0/0       4/2/0           21.2          0
+ocr-first         1/0/0     3/0/0     7/1/0       5/3/0           26.6       0.43
+== ../data/compositor/matched_e2e_quill/ubatch128/live2_mquill_ub_b4_X.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     2/0/0     6/1/0       4/3/0           27.6       0.50
+ocr repeat        1/0/0     3/0/0     6/0/0       4/2/0           19.8          0
+ocr-first         1/0/0     3/0/0     7/1/0       5/3/0           25.0       0.43
+== ../data/compositor/matched_e2e_quill/ubatch128/live2_mquill_ub_b5_X.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     2/0/0     6/1/0       4/3/0           26.6       0.50
+ocr repeat        1/0/0     3/0/0     6/0/0       4/2/0           18.8          0
+ocr-first         1/0/0     3/0/0     7/1/0       5/3/0           24.0       0.43
+== ../data/compositor/matched_e2e_quill/ubatch128/live2_mquill_ub_b6_BL.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     1/0/0     7/1/0       5/3/0           34.7       0.47
+ocr repeat        1/0/0     3/0/0     6/0/0       4/2/0           21.1          0
+ocr-first         1/0/0     3/0/0     7/1/0       5/3/0           25.6       0.43
+== ../data/compositor/matched_e2e_quill/ubatch128/live2_mquill_ub_b7_BD.tsv  (30 clips)
+rule         C/W/F @10s      @20s       end  strict end to correct (s) reads/clip
+xcheck            0/0/0     2/0/0     7/1/0       5/3/0           21.1       0.47
+ocr repeat        2/0/0     4/0/0     6/0/0       4/2/0           15.6          0
+ocr-first         2/0/0     4/0/0     7/1/0       5/3/0           17.4       0.43
+
+# paired vs the separate OCR repeat runs (policies/live_deadline.py)
+A=../data/real/live2/live2_ocronly.tsv:ocr2  B=i.tsv:ocrfirst  (148 clips, 37 products)
+ D(s)   A C/W/F    B C/W/F    B-A correct [95% CI]   B-A wrong+false [95% CI]
+    5    3/0/0      3/0/0      +0 [+0, +0]             +0 [+0, +0]
+  7.5   14/0/0     13/0/0      -1 [-6, +4]             +0 [+0, +0]
+   10   27/0/0     30/0/0      +3 [-1, +8]             +0 [+0, +0]
+ 12.5   34/0/0     36/0/0      +2 [-3, +7]             +0 [+0, +0]
+   15   36/0/0     39/0/0      +3 [+0, +7]             +0 [+0, +0]
+   20   41/1/0     47/1/0      +6 [+2, +11]             +0 [+0, +0]
+   30   43/2/0     49/3/0      +6 [+1, +11]             +1 [+0, +3]
+  all   43/2/0     50/3/0      +7 [+3, +12]             +1 [+0, +3]
+A=o.tsv:ocr2  B=t.tsv:ocrfirst  (148 clips, 37 products)
+ D(s)   A C/W/F    B C/W/F    B-A correct [95% CI]   B-A wrong+false [95% CI]
+    5    1/0/0      0/0/0      -1 [-3, +0]             +0 [+0, +0]
+  7.5    7/0/0      6/0/0      -1 [-3, +0]             +0 [+0, +0]
+   10   20/0/0     21/0/0      +1 [+0, +3]             +0 [+0, +0]
+ 12.5   31/0/0     30/0/0      -1 [-5, +3]             +0 [+0, +0]
+   15   37/0/0     37/0/0      +0 [-4, +4]             +0 [+0, +0]
+   20   43/0/0     46/0/0      +3 [+0, +7]             +0 [+0, +0]
+   30   45/2/0     49/2/0      +4 [+1, +8]             +0 [+0, +0]
+  all   45/3/0     49/3/0      +4 [+1, +8]             +0 [+0, +0]
+A=../data/real/live2/live2_v6t_ocronly.tsv:ocr2  B=v.tsv:ocrfirst  (148 clips, 37 products)
+ D(s)   A C/W/F    B C/W/F    B-A correct [95% CI]   B-A wrong+false [95% CI]
+    5   22/0/0     23/0/0      +1 [-3, +5]             +0 [+0, +0]
+  7.5   32/0/0     38/0/0      +6 [+2, +11]             +0 [+0, +0]
+   10   35/1/0     41/3/0      +6 [+0, +12]             +2 [+0, +5]
+ 12.5   36/3/0     42/4/0      +6 [+0, +12]             +1 [+0, +3]
+   15   36/4/0     45/4/0      +9 [+2, +16]             +0 [-3, +3]
+   20   36/4/0     46/4/0     +10 [+4, +17]             +0 [-3, +3]
+   30   36/4/0     46/4/0     +10 [+4, +17]             +0 [-3, +3]
+  all   36/4/0     46/4/0     +10 [+4, +17]             +0 [-3, +3]

@@ -500,3 +500,28 @@ evidence). Reproduces the logged decisions (cross-check 48/1/0, OCR repeat own r
   4 of the first 7 frames, headset VLM reads. Port OCR: cross-check leads by +1.8 on average (min -2, max +5), lenient;
   +1.5 strict. Offline OCR: +3.9 (+3.7 strict). k = 7 reproduces 54/49 and the port tie 51/51. The retrospective
   "same frames as the cross-check run" comparison (+8) is biased toward the cross-check (its run ends the frame set).
+
+## OCR-first, estimated from the real-time traces (2026-12-06, paper Sec. 6.2, Table 4 last column, Figure 3)
+
+`policies/ocr_first.py` (output: `data/measurements/ocr_first_2026-12-06.txt`; decisions for Figure 3:
+`data/real/live2/live2_ocrfirst_from_xcheck_opt.tsv`). OCR-first answers at whichever comes first of OCR repeat (an
+OCR date seen on two localised frames) and the cross-check (timed when the loop acts). The cross-check run sends
+every localised frame with an OCR date to the VLM, which OCR-first also does until it stops, so the trace is
+OCR-first's own up to its decision; reads started before the decision are counted. The script reproduces every
+logged cross-check result (idle 48/1/0, 20 correct by 10 s; Quill GD 12/18 (1), etc.).
+
+- Idle headset, vs the separate OCR repeat run: +3 correct by 10 s [-1, 8], +6 by 20 s [2, 11], 50/3/0 against
+  43/2/0 at the end (+7 [3, 12]); strict 47/6 against 40/5; 0.45 VLM reads per clip against the cross-check's 0.53.
+- PP-OCRv6 tiny: 46/4/0 against OCR repeat 36/4/0 (+10 [4, 17]).
+- Beside Toybox, low priority: 21 by 10 s against OCR repeat's 20, 49/3 against 45/3 at the end (+4 [1, 8]).
+- Beside Quill (44 dated decisions), correct by 20 s / end (wrong), OCR-first against the cross-check: GD 15/18 (1)
+  vs 12/18; GL 11/17 (1) vs 3/17; CD 9/16 (0) vs 6/16; CL 8/17 (1) vs 2/16; X 7/18 (0) vs 2/16; ubatch-128 session
+  BD 8/14 (2) vs 4/14, BL 6/14 (2) vs 1/13, X 6/14 (2) vs 4/12. OCR repeat alone (separate session): 12/14 (0).
+
+## Review-17 checks (2026-12-06)
+
+- Table 5 (render) vs 0.5 VLM calls per clip: the Discover cross-check blocks have 13-15 reads per 10 minutes, median
+  4 s but up to 25 s (whole-frame and large crops), in flight 21-23 % of the block with 74-78 % of refreshes stale
+  then; Toybox default blocks 31-52 reads, in flight 15-24 % of the time (`live/compositor_split.py`).
+- Localisation (live OCR-only run, 662 frames, 4 threads, 1728 px detector input): median 3.32 s = detection 1.38 s +
+  recognition 1.88 s of ~27 boxes.

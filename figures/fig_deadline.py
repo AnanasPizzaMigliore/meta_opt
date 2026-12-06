@@ -1,6 +1,6 @@
 """Figure: correct dates by deadline in the real-time headset replay (Table 4 runs, 148 clips), and the paired
 difference cross-check minus two-frame OCR repeat with a 95% product-level bootstrap band (37 products).
-Data: data/real/live2/live2_{xcheck_opt,ocronly,gated_opt}.tsv; outcomes as policies/live_eval.py. Times: when the
+Data: data/real/live2/live2_{xcheck_opt,ocronly,gated_opt,ocrfirst_from_xcheck_opt}.tsv; outcomes as policies/live_eval.py. Times: when the
 loop acts on an answer (VLM decisions: after the localisation in progress, policies/live_eval.act_times).
 """
 import sys
@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from style import AQUA, BLUE, INK2, ORANGE, COL_W, LW_MAIN, LW_AUX, panel_title
+from style import AQUA, BLUE, INK, INK2, ORANGE, COL_W, LW_MAIN, LW_AUX, panel_title
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "policies"))
@@ -33,14 +33,16 @@ def load(name, rule):
 
 
 R = {"OCR cross-check": load("live2_xcheck_opt.tsv", "xcheck"), "OCR repeat": load("live2_ocronly.tsv", "ocr2"),
-     "tuned OCR only": load("live2_ocronly.tsv", "conf3_80"), "gated VLM repeat": load("live2_gated_opt.tsv", "gated")}
+     "tuned OCR only": load("live2_ocronly.tsv", "conf3_80"), "gated VLM repeat": load("live2_gated_opt.tsv", "gated"),
+     "OCR-first (traces)": load("live2_ocrfirst_from_xcheck_opt.tsv", "ocrfirst")}  # policies/ocr_first.py
 clips = sorted(set.intersection(*[set(r) for r in R.values()]))
 T = np.arange(0, 45.01, 0.25)
 cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in clips) for t in T])
 
 fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 2.75), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
 sty = {"OCR cross-check": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
-       "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX)}
+       "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX),
+       "OCR-first (traces)": (INK, (0, (1, 1)), LW_MAIN)}
 for name, r in R.items():
     col, ls, lw = sty[name]
     y = cum(r, ("correct",)); bad = sum(r[c][0] in ("wrong", "false") for c in clips)
