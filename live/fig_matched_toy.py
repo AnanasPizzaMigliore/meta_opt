@@ -40,7 +40,7 @@ def main():
                 if read["block"] == block_id:
                     left = (read["start_dev_ms"] / 1000 - start) / 60
                     right = (read["end_dev_ms"] / 1000 - start) / 60
-                    ax.axvspan(left, right, color="#e4e6ec", lw=0, zorder=0)
+                    ax.axvspan(left, right, color="#d3d7e0", lw=0, zorder=0)
             ax.vlines(times, 0, values, colors=color, lw=0.65)
             ax.plot([(t - start) / 60 for t in gaps], [0.97] * len(gaps), linestyle="none",
                     color="#404040", marker="x", markersize=2.2, markeredgewidth=0.6,
@@ -51,8 +51,9 @@ def main():
             ax.spines[["top", "right"]].set_visible(False)
             ax.tick_params(labelsize=8, length=2)
         axes[0, column].set_title(title, fontsize=9, loc="left")
-    axes[0, 0].set_ylabel("Stale refreshes (%)", fontsize=9)
-    axes[1, 0].set_ylabel("Tears / 1,000 refreshes", fontsize=9)
+    axes[0, 0].set_ylabel("Stale (%)", fontsize=9)
+    axes[1, 0].set_ylabel("Tear / 1k refreshes", fontsize=9)
+    fig.align_ylabels(axes[:, 0])
     fig.supxlabel("Time into block (min)", fontsize=9)
     fig.savefig(OUTPUT, metadata={"Title": "Matched Toybox replay", "Author": ""})
 

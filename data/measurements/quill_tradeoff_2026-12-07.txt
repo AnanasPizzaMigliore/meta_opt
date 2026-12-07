@@ -1,0 +1,9 @@
+OCR repeat only      Tear/1k  0.28  stale  0.87%  by20 12  end 14  wrong 0  median 10.6 s
+CPU enc., default    Tear/1k  1.65  stale  6.74%  by20  6  end 16  wrong 0  median 24.2 s
+CPU enc., low        Tear/1k  1.86  stale  0.56%  by20  2  end 16  wrong 1  median 34.2 s
+GPU enc., default    Tear/1k  4.93  stale 16.51%  by20 12  end 18  wrong 1  median 12.7 s
+GPU enc., low        Tear/1k  6.21  stale  0.92%  by20  3  end 17  wrong 1  median 34.2 s
+All on CPU           Tear/1k  0.22  stale  0.46%  by20  2  end 16  wrong 0  median 31.1 s
+Batched, default     Tear/1k  1.13  stale  6.50%  by20  4  end 14  wrong 2  median 21.4 s
+Batched, low         Tear/1k  1.31  stale  0.02%  by20  1  end 13  wrong 2  median 34.7 s
+All on CPU (s.2)     Tear/1k  0.15  stale  0.02%  by20  4  end 12  wrong 2  median 26.7 s
