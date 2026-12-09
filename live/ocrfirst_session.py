@@ -6,7 +6,8 @@ OCR-first racing the cross-check (F) and the delayed VLM fallback (Y), on the sa
 
 Per block: stale refreshes (%), logged Tear events per 1,000 observed refreshes (first 3 s of a block dropped, as in
 refresh_cost.py), VLM reads launched per clip, and correct / wrong / false dates acted on by 10, 12 and 20 s and at the
-end, lenient and strict. Decision times are when the loop acts (live_eval.act_times). Pooled per condition, and paired
+end, lenient and strict; pooled, also logged tears per clip and minutes per block (a read in flight when OCR
+answers runs to completion, which can lengthen a block). Decision times are when the loop acts (live_eval.act_times). Pooled per condition, and paired
 by product against OCR repeat (bootstrap over products, both blocks pooled).
 """
 import random
@@ -81,6 +82,8 @@ def summary(pooled, disp, title):
             line += f"  {sum(d['launched'] for d in ds) / len(ds):6.2f}   {fmt(ds)}"
             tc = sorted(d["t"] for d in ds if d["o"] == "correct")
             line += f"  median to correct {tc[len(tc) // 2]:.1f} s" if tc else ""
+            nb = len(ds) / 30   # 30 clips per block
+            line += f"  tears/clip {tear / len(ds):.2f}  min/block {n / 60 / nb:.1f}"
         print(line)
     for ref in ("O", "K"):
         if ref not in pooled:

@@ -12,10 +12,10 @@ blk cond                  stale%  Tear/1k  tears/min  VLM/clip  correct/wrong/fa
  10 A  app alone              0.04     0.09     0.4/min
 pooled over blocks:
     A  app alone              0.03     0.12     0.5/min
-    O  OCR repeat only        0.43     0.17     0.8/min    0.00    6/0/0 (s 4/2)   7/0/0 (s 4/3)  11/0/0 (s 7/4)  13/0/0 (s 9/4)  median to correct 11.7 s
-    K  cross-check           15.94     5.32    23.0/min    0.53    4/0/0 (s 4/0)   6/0/0 (s 6/0)  11/1/0 (s 7/5)  17/1/0 (s 13/5)  median to correct 13.4 s
-    F  OCR-first (race)      13.99     4.90    21.2/min    0.47    6/0/0 (s 4/2)  10/0/0 (s 6/4)  13/2/0 (s 9/6)  16/2/0 (s 12/6)  median to correct 11.5 s
-    Y  delayed VLM fallback   5.96     2.23     9.6/min    0.17    6/0/0 (s 4/2)   7/0/0 (s 5/2)  13/0/0 (s 9/4)  17/0/0 (s 13/4)  median to correct 12.7 s
+    O  OCR repeat only        0.43     0.17     0.8/min    0.00    6/0/0 (s 4/2)   7/0/0 (s 4/3)  11/0/0 (s 7/4)  13/0/0 (s 9/4)  median to correct 11.7 s  tears/clip 0.23  min/block 9.3
+    K  cross-check           15.94     5.32    23.0/min    0.53    4/0/0 (s 4/0)   6/0/0 (s 6/0)  11/1/0 (s 7/5)  17/1/0 (s 13/5)  median to correct 13.4 s  tears/clip 7.12  min/block 9.3
+    F  OCR-first (race)      13.99     4.90    21.2/min    0.47    6/0/0 (s 4/2)  10/0/0 (s 6/4)  13/2/0 (s 9/6)  16/2/0 (s 12/6)  median to correct 11.5 s  tears/clip 6.38  min/block 9.0
+    Y  delayed VLM fallback   5.96     2.23     9.6/min    0.17    6/0/0 (s 4/2)   7/0/0 (s 5/2)  13/0/0 (s 9/4)  17/0/0 (s 13/4)  median to correct 12.7 s  tears/clip 2.98  min/block 9.3
   paired by product against OCR repeat only (correct dates; 95% bootstrap CI over products):
     K - O: 10 s -2 [-6, +0]; 10 s strict +0 [+0, +0]; 12 s -1 [-9, +6]; 12 s strict +2 [+0, +6]; 20 s +0 [-6, +6]; 20 s strict +0 [-6, +6]; end +4 [+0, +9]; end strict +4 [+0, +9]
     F - O: 10 s +0 [+0, +0]; 10 s strict +0 [+0, +0]; 12 s +3 [+0, +8]; 12 s strict +2 [+0, +6]; 20 s +2 [+0, +6]; 20 s strict +2 [+0, +6]; end +3 [+0, +8]; end strict +3 [+0, +8]
@@ -37,10 +37,10 @@ blk cond                  stale%  Tear/1k  tears/min  VLM/clip  correct/wrong/fa
  10 A  app alone              0.02     0.14     0.6/min
 pooled over blocks:
     A  app alone              0.02     0.09     0.4/min
-    O  OCR repeat only        0.93     0.19     0.8/min    0.00    6/0/0 (s 4/2)   9/0/0 (s 6/3)  14/0/0 (s 10/4)  16/0/0 (s 12/4)  median to correct 11.2 s
-    K  cross-check           14.60     4.06    17.5/min    0.50    4/0/0 (s 4/0)   7/0/0 (s 6/1)  11/2/0 (s 7/6)  16/2/0 (s 12/6)  median to correct 12.6 s
-    F  OCR-first (race)      13.09     3.89    16.8/min    0.48    6/0/0 (s 4/2)  10/0/0 (s 6/4)  14/1/0 (s 10/5)  17/1/0 (s 13/5)  median to correct 11.0 s
-    Y  delayed VLM fallback   5.06     1.52     6.6/min    0.17    6/0/0 (s 4/2)   6/0/0 (s 4/2)  14/0/0 (s 10/4)  17/0/0 (s 13/4)  median to correct 13.0 s
+    O  OCR repeat only        0.93     0.19     0.8/min    0.00    6/0/0 (s 4/2)   9/0/0 (s 6/3)  14/0/0 (s 10/4)  16/0/0 (s 12/4)  median to correct 11.2 s  tears/clip 0.25  min/block 9.3
+    K  cross-check           14.60     4.06    17.5/min    0.50    4/0/0 (s 4/0)   7/0/0 (s 6/1)  11/2/0 (s 7/6)  16/2/0 (s 12/6)  median to correct 12.6 s  tears/clip 5.43  min/block 9.3
+    F  OCR-first (race)      13.09     3.89    16.8/min    0.48    6/0/0 (s 4/2)  10/0/0 (s 6/4)  14/1/0 (s 10/5)  17/1/0 (s 13/5)  median to correct 11.0 s  tears/clip 5.05  min/block 9.0
+    Y  delayed VLM fallback   5.06     1.52     6.6/min    0.17    6/0/0 (s 4/2)   6/0/0 (s 4/2)  14/0/0 (s 10/4)  17/0/0 (s 13/4)  median to correct 13.0 s  tears/clip 2.03  min/block 9.3
   paired by product against OCR repeat only (correct dates; 95% bootstrap CI over products):
     K - O: 10 s -2 [-6, +0]; 10 s strict +0 [+0, +0]; 12 s -2 [-6, +0]; 12 s strict +0 [+0, +0]; 20 s -3 [-8, +0]; 20 s strict -3 [-8, +0]; end +0 [+0, +0]; end strict +0 [+0, +0]
     F - O: 10 s +0 [+0, +0]; 10 s strict +0 [+0, +0]; 12 s +1 [+0, +3]; 12 s strict +0 [+0, +0]; 20 s +0 [-3, +3]; 20 s strict +0 [-3, +3]; end +1 [+0, +3]; end strict +1 [+0, +3]
@@ -50,10 +50,10 @@ pooled over blocks:
     Y - K: 10 s +2 [+0, +6]; 10 s strict +0 [+0, +0]; 12 s -1 [-6, +3]; 12 s strict -2 [-6, +0]; 20 s +3 [+0, +8]; 20 s strict +3 [+0, +8]; end +1 [+0, +3]; end strict +1 [+0, +3]
 == all sessions pooled:
     A  app alone              0.02     0.11     0.5/min
-    O  OCR repeat only        0.68     0.18     0.8/min    0.00   12/0/0 (s 8/4)  16/0/0 (s 10/6)  25/0/0 (s 17/8)  29/0/0 (s 21/8)  median to correct 11.2 s
-    K  cross-check           15.27     4.69    20.3/min    0.52    8/0/0 (s 8/0)  13/0/0 (s 12/1)  22/3/0 (s 14/11)  33/3/0 (s 25/11)  median to correct 12.6 s
-    F  OCR-first (race)      13.54     4.40    19.0/min    0.47   12/0/0 (s 8/4)  20/0/0 (s 12/8)  27/3/0 (s 19/11)  33/3/0 (s 25/11)  median to correct 11.1 s
-    Y  delayed VLM fallback   5.51     1.88     8.1/min    0.17   12/0/0 (s 8/4)  13/0/0 (s 9/4)  27/0/0 (s 19/8)  34/0/0 (s 26/8)  median to correct 12.9 s
+    O  OCR repeat only        0.68     0.18     0.8/min    0.00   12/0/0 (s 8/4)  16/0/0 (s 10/6)  25/0/0 (s 17/8)  29/0/0 (s 21/8)  median to correct 11.2 s  tears/clip 0.24  min/block 9.3
+    K  cross-check           15.27     4.69    20.3/min    0.52    8/0/0 (s 8/0)  13/0/0 (s 12/1)  22/3/0 (s 14/11)  33/3/0 (s 25/11)  median to correct 12.6 s  tears/clip 6.28  min/block 9.3
+    F  OCR-first (race)      13.54     4.40    19.0/min    0.47   12/0/0 (s 8/4)  20/0/0 (s 12/8)  27/3/0 (s 19/11)  33/3/0 (s 25/11)  median to correct 11.1 s  tears/clip 5.72  min/block 9.0
+    Y  delayed VLM fallback   5.51     1.88     8.1/min    0.17   12/0/0 (s 8/4)  13/0/0 (s 9/4)  27/0/0 (s 19/8)  34/0/0 (s 26/8)  median to correct 12.9 s  tears/clip 2.51  min/block 9.3
   paired by product against OCR repeat only (correct dates; 95% bootstrap CI over products):
     K - O: 10 s -4 [-12, +0]; 10 s strict +0 [+0, +0]; 12 s -3 [-15, +6]; 12 s strict +2 [+0, +6]; 20 s -3 [-14, +6]; 20 s strict -3 [-14, +6]; end +4 [+0, +9]; end strict +4 [+0, +9]
     F - O: 10 s +0 [+0, +0]; 10 s strict +0 [+0, +0]; 12 s +4 [+0, +10]; 12 s strict +2 [+0, +6]; 20 s +2 [-2, +7]; 20 s strict +2 [-2, +7]; end +4 [+0, +9]; end strict +4 [+0, +9]
