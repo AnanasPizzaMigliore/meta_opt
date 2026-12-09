@@ -14,7 +14,7 @@ if [ "$RENDER" != none ]; then
   if ! fg | grep -q "$RENDER"; then echo "ABORT: $RENDER is not in the foreground: $(fg)"; exit 3; fi
 fi
 cd ${META_OPT_WORK:-$HOME}/qwen/phone_bench/dvfs
-if [ "$RULE" != "ocronly" ]; then
+if [ "$RULE" != "ocronly" ] && [ -z "$SKIP_SERVER" ]; then   # SKIP_SERVER=1: caller started the server
   if [ "$CFG" = opt ]; then CONF="+stop_if"; else CONF="orig"; fi
   python3 -c "
 import e2e_bench as eb, server_bench as sb

@@ -634,3 +634,23 @@ by the previous analysis (nearest sample to the 95th percentile of the logged Ap
 - The updated `live/fig_matched_toy.py` normalises both counters per observed refresh and marks
   unsampled nominal seconds with crosses. Its PDF is
   `data/measurements/matched_toy_refresh_timeline_2026-12-06.pdf`.
+
+## Implemented OCR-first beside Quill, same session (2026-12-09; `live/ocrfirst_session.py`, output `data/measurements/ocrfirst_session_2026-12-09.txt`)
+
+New rules in `live/liveloop2.cpp`: `ocrfirst` (OCR repeat races the cross-check; every OCR-dated frame is read, a read
+in flight when OCR answers is not cancelled) and `ocrdelay` (delayed VLM fallback: OCR repeat alone for the first 2
+examined frames, then the VLM cross-checks the most recent unread OCR-dated frame, one read at a time, and the last
+unread one when the frames run out). Session `data/compositor/matched_e2e_quill_of1/`: Quill Player demo scene, same 30
+clips (live_plan_m30), order A O K F Y Y F K O A, VLM rules on the optimised runtime (GPU encoder, default priority),
+OCR on 2 cores; all 10 blocks valid, keeper never needed. Pooled over two blocks (44 dated decisions; no false dates):
+
+| Rule | Stale % | Tear/1k | VLM reads/clip | Correct by 10/12/20 s/end (W at end) | Strict end | Median to correct |
+|---|---|---|---|---|---|---|
+| App alone | 0.03 | 0.12 | - | - | - | - |
+| OCR repeat | 0.43 | 0.17 | 0 | 6/7/11/13 (0) | 9/4 | 11.7 s |
+| Cross-check | 15.94 | 5.32 | 0.53 | 4/6/11/17 (1) | 13/5 | 13.4 s |
+| OCR-first (race) | 13.99 | 4.90 | 0.47 | 6/10/13/16 (2) | 12/6 | 11.5 s |
+| Delayed fallback | 5.96 | 2.23 | 0.17 | 6/7/13/17 (0) | 13/4 | 12.7 s |
+
+Paired by product vs OCR repeat (bootstrap over 17 products): delayed fallback +2 [-2, +7] by 20 s, +4 [0, +9] at
+the end (strict also +4 [0, +9]); OCR-first +3 [0, +8] by 12 s; cross-check +4 [0, +9] at the end.

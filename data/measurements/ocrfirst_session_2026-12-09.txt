@@ -1,0 +1,22 @@
+== matched_e2e_quill_of1
+blk cond                  stale%  Tear/1k  VLM/clip   correct/wrong/false by 10 s, 12 s, 20 s, end (strict)
+  1 A  app alone              0.01     0.14
+  2 O  OCR repeat only        0.02     0.22      0.00    3/0/0 (s 2/1)   3/0/0 (s 2/1)   5/0/0 (s 3/2)   6/0/0 (s 4/2)
+  3 K  cross-check           15.99     5.44      0.53    2/0/0 (s 2/0)   3/0/0 (s 3/0)   6/1/0 (s 4/3)   9/1/0 (s 7/3)
+  4 F  OCR-first (race)      13.71     4.51      0.47    3/0/0 (s 2/1)   5/0/0 (s 3/2)   6/1/0 (s 4/3)   8/1/0 (s 6/3)
+  5 Y  delayed VLM fallback   6.31     2.37      0.20    3/0/0 (s 2/1)   3/0/0 (s 2/1)   7/0/0 (s 5/2)   9/0/0 (s 7/2)
+  6 Y  delayed VLM fallback   5.60     2.09      0.13    3/0/0 (s 2/1)   4/0/0 (s 3/1)   6/0/0 (s 4/2)   8/0/0 (s 6/2)
+  7 F  OCR-first (race)      14.28     5.31      0.47    3/0/0 (s 2/1)   5/0/0 (s 3/2)   7/1/0 (s 5/3)   8/1/0 (s 6/3)
+  8 K  cross-check           15.88     5.21      0.53    2/0/0 (s 2/0)   3/0/0 (s 3/0)   5/0/0 (s 3/2)   8/0/0 (s 6/2)
+  9 O  OCR repeat only        0.83     0.12      0.00    3/0/0 (s 2/1)   4/0/0 (s 2/2)   6/0/0 (s 4/2)   7/0/0 (s 5/2)
+ 10 A  app alone              0.04     0.09
+pooled over blocks:
+    A  app alone              0.03     0.12
+    O  OCR repeat only        0.43     0.17      0.00    6/0/0 (s 4/2)   7/0/0 (s 4/3)  11/0/0 (s 7/4)  13/0/0 (s 9/4)  median to correct 11.7 s
+    K  cross-check           15.94     5.32      0.53    4/0/0 (s 4/0)   6/0/0 (s 6/0)  11/1/0 (s 7/5)  17/1/0 (s 13/5)  median to correct 13.4 s
+    F  OCR-first (race)      13.99     4.90      0.47    6/0/0 (s 4/2)  10/0/0 (s 6/4)  13/2/0 (s 9/6)  16/2/0 (s 12/6)  median to correct 11.5 s
+    Y  delayed VLM fallback   5.96     2.23      0.17    6/0/0 (s 4/2)   7/0/0 (s 5/2)  13/0/0 (s 9/4)  17/0/0 (s 13/4)  median to correct 12.7 s
+paired by product against OCR repeat (correct dates, both blocks pooled; 95% bootstrap CI):
+    K - O: 10 s -2 [-6, +0]; 10 s strict +0 [+0, +0]; 12 s -1 [-9, +6]; 12 s strict +2 [+0, +6]; 20 s +0 [-6, +6]; 20 s strict +0 [-6, +6]; end +4 [+0, +9]; end strict +4 [+0, +9]
+    F - O: 10 s +0 [+0, +0]; 10 s strict +0 [+0, +0]; 12 s +3 [+0, +8]; 12 s strict +2 [+0, +6]; 20 s +2 [+0, +6]; 20 s strict +2 [+0, +6]; end +3 [+0, +8]; end strict +3 [+0, +8]
+    Y - O: 10 s +0 [+0, +0]; 10 s strict +0 [+0, +0]; 12 s +0 [-3, +3]; 12 s strict +1 [+0, +3]; 20 s +2 [-2, +7]; 20 s strict +2 [-2, +7]; end +4 [+0, +9]; end strict +4 [+0, +9]

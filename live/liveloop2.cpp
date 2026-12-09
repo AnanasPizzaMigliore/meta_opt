@@ -8,6 +8,12 @@
 //   liveloop2 DET REC DICT PLAN FRAME_DIR RULE PREFIX SUFFIX PORT THREADS [CADENCE_MS=750] [BUDGET=7]
 // RULE: xcheck   VLM read only on frames with an OCR date; answer when the VLM's date equals the OCR date
 //       gated    VLM read only on frames with a date-like or digit line; answer when a valid date (or "no date") is read twice
+//       ocrfirst OCR repeat (first OCR date seen on 2 frames) races the cross-check: every frame with an OCR date
+//                is sent to the VLM as in xcheck, and the clip ends at whichever rule answers first (a read in flight
+//                when OCR answers is not cancelled; it finishes before the next clip)
+//       ocrdelay delayed VLM fallback: OCR repeat alone for the first OCR_DELAY examined frames (default 2); after
+//                that the VLM cross-checks the most recent unread frame with an OCR date (one read at a time), and,
+//                when the frames run out, the last unread OCR-dated frame; answers at whichever rule agrees first
 //       ocronly  no VLM; decides three OCR-only rules on the same frames: ocr2 (first OCR date seen on 2 frames),
 //                conf2_99 (2 frames, line confidence >= 0.99) and conf3_80 (3 frames, confidence >= 0.80)
 // Live mode (LIVE_DIR set): one trial on frames the capture app is writing to LIVE_DIR (fNNN.jpg, renamed into place
@@ -105,6 +111,8 @@ int main(int argc, char **argv) {
     { int iw, ih, ch; unsigned char *img = stbi_load((fdir + "/" + clips[0].frames[0]).c_str(), &iw, &ih, &ch, 3); pl.run(img, iw, ih, false); stbi_image_free(img); }   // warm-up
     const char *live_dir = getenv("LIVE_DIR"); std::string ldir = live_dir ? live_dir : "";
     if (live_dir) { clips.assign(1, Clip{getenv("LIVE_TRIAL") ? getenv("LIVE_TRIAL") : "live", {}}); }
+    const bool ofirst = rule == "ocrfirst" || rule == "ocrdelay";
+    const int delay = rule == "ocrdelay" ? (getenv("OCR_DELAY") ? atoi(getenv("OCR_DELAY")) : 2) : 0;
     const std::vector<OcrRule> ocr_rules = {{"ocr2", 2, 0.f}, {"conf2_99", 2, 0.99f}, {"conf3_80", 3, 0.80f}};
     struct VR { std::string date; double dur; clk::time_point done; };
     auto vlm = [&](std::string jpeg) {
@@ -125,6 +133,7 @@ int main(int argc, char **argv) {
         std::vector<std::map<std::string, int>> oseen(ocr_rules.size());
         std::vector<std::string> oans(ocr_rules.size(), "ABSTAIN"); std::vector<double> odec(ocr_rules.size(), -1); std::vector<int> oex(ocr_rules.size(), 0);
         std::future<VR> pend; int pend_idx = -1;
+        std::map<std::string, int> rseen; std::string cand_jpeg, src = "none"; int cand_idx = -1, launched = 0;
         auto t0 = clk::now(); double decided = -1;
         if (live_dir) {   // trial time starts when f000.jpg was written, not when the loop noticed it
             struct stat st0; if (stat((ldir + "/f000.jpg").c_str(), &st0) == 0) {
@@ -135,7 +144,7 @@ int main(int argc, char **argv) {
                epoch_ms() - (long long) std::chrono::duration_cast<std::chrono::milliseconds>(clk::now() - t0).count());
 
         auto settle = [&](int idx, const std::string &v) {
-            if (rule == "xcheck") { if (v != "NONE" && v == fdate[idx]) return v; }
+            if (rule == "xcheck" || ofirst) { if (v != "NONE" && v == fdate[idx]) return v; }
             else if (rule == "gated") { if (valid(v) && ++seen[v] == 2) return v; }
             return std::string();
         };
@@ -144,19 +153,24 @@ int main(int argc, char **argv) {
             auto r = pend.get(); calls++; std::string a = settle(pend_idx, r.date);
             double at = std::chrono::duration<double, std::milli>(r.done - t0).count();
             printf("#\t%s\t%s\t%d\t%.0f\tvlm\t%.0f\t%s\n", c.id.c_str(), rule.c_str(), pend_idx, at, r.dur, r.date.c_str());
-            if (!a.empty()) { answer = a; decided = at; return true; }
+            if (!a.empty()) { answer = a; decided = at; src = "vlm"; return true; }
             return false;
+        };
+        auto launch = [&](std::string jpeg, int idx) { pend = std::async(std::launch::async, vlm, std::move(jpeg)); pend_idx = idx; launched++; };
+        auto drain = [&]() {   // end of the clip's frames: finish the read in flight; OCR-first rules read a last unread candidate
+            if (finish_pending()) return;
+            if (ofirst && cand_idx >= 0) { launch(std::move(cand_jpeg), cand_idx); cand_idx = -1; finish_pending(); }
         };
         auto all_ocr_decided = [&]() { for (auto d : odec) if (d < 0) return false; return true; };
         while (true) {
-            if (examined >= budget) { finish_pending(); break; }
+            if (examined >= budget) { drain(); break; }
             if (pend.valid() && pend.wait_for(std::chrono::seconds(0)) == std::future_status::ready)
                 if (finish_pending()) break;
             double now = ms_since(t0);
             int arrived = live_dir ? std::min(n - 1, newest_live(ldir)) : std::min(n - 1, (int) std::floor(now / cadence));
             if (arrived <= last) {
                 bool over = live_dir ? exists(ldir + "/frames.tsv") && newest_live(ldir) <= last : last == n - 1;
-                if (over) { finish_pending(); break; }
+                if (over) { drain(); break; }
                 std::this_thread::sleep_for(std::chrono::milliseconds(5)); continue;
             }
             int j = arrived; last = j; examined++;
@@ -167,18 +181,26 @@ int main(int argc, char **argv) {
             if (!img) { fprintf(stderr, "cannot read %s\n", path.c_str()); continue; }
             auto R = pl.run(img, iw, ih, false);
             fdate[j] = R.date; flevel[j] = R.level;
-            bool need = rule == "xcheck" ? R.date != "NONE" : rule == "gated" ? (R.level == "date" || R.level == "digits") : false;
+            bool need = (rule == "xcheck" || ofirst) ? R.date != "NONE" : rule == "gated" ? (R.level == "date" || R.level == "digits") : false;
             std::string jpeg; if (need) jpeg = onloc::crop_x2_jpeg(img, iw, R.crop);
             stbi_image_free(img);
             double tocr = ms_since(ts);
             printf("#\t%s\t%s\t%d\t%.0f\tocr\t%.0f\t%s\t%s\t%.3f\t%zu\t%.0f\t%.0f\t%.0f\t%d,%d,%d,%d\n", c.id.c_str(), rule.c_str(), j, ms_since(t0), tocr,
                    R.level.c_str(), R.date.c_str(), R.conf, R.lines.size(), R.t_det, R.t_rec, R.t_post, R.crop[0], R.crop[1], R.crop[2], R.crop[3]);
+            if (ofirst) {
+                if (pend.valid() && pend.wait_for(std::chrono::seconds(0)) == std::future_status::ready && finish_pending()) break;
+                if (R.date != "NONE" && ++rseen[R.date] == 2) { answer = R.date; decided = ms_since(t0); src = "ocr"; break; }
+                if (finish_pending()) break;                              // wait for the read in flight, as xcheck does
+                if (need) { cand_jpeg = std::move(jpeg); cand_idx = j; }
+                if (cand_idx >= 0 && examined > delay) { launch(std::move(cand_jpeg), cand_idx); cand_idx = -1; }
+                continue;
+            }
             if (finish_pending()) break;                                  // the earlier frame's read decides first
             if (rule == "ocronly") {
                 for (size_t k = 0; k < ocr_rules.size(); k++)
                     if (odec[k] < 0 && R.date != "NONE" && R.conf >= ocr_rules[k].tau && ++oseen[k][R.date] == ocr_rules[k].k) { oans[k] = R.date; odec[k] = ms_since(t0); oex[k] = examined; }
                 if (all_ocr_decided()) break;
-            } else if (need) { pend = std::async(std::launch::async, vlm, std::move(jpeg)); pend_idx = j; }
+            } else if (need) launch(std::move(jpeg), j);
         }
         double end = ms_since(t0);
         if (rule == "ocronly") {
@@ -187,6 +209,7 @@ int main(int argc, char **argv) {
         } else {
             if (decided < 0) decided = end;
             printf("%s\t%s\t%s\t%.0f\t%d\t%d\t%d\n", c.id.c_str(), rule.c_str(), answer.c_str(), decided, examined, calls, last);
+            printf("#\t%s\t%s\tsource\t%s\tlaunched\t%d\n", c.id.c_str(), rule.c_str(), src.c_str(), launched);
         }
         if (live_dir && getenv("LIVE_ANSWER")) {
             std::string ans = rule == "ocronly" ? oans[0] : answer;
