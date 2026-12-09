@@ -57,8 +57,8 @@ prods = sorted({c.split("_")[0] for c in clips})
 A, B = R["OCR repeat"], R["Cross-check (VLM+OCR)"]
 D = np.array([[sum(int(B[c][0] == "correct" and B[c][1] <= t) - int(A[c][0] == "correct" and A[c][1] <= t)
                    for c in clips if c.startswith(p + "_")) for t in T] for p in prods])
-rng = np.random.default_rng(0)
-bs = np.array([D[rng.integers(0, len(prods), len(prods))].sum(0) for _ in range(4000)])
+rng = np.random.default_rng(0); idx = rng.integers(0, len(prods), (10000, len(prods)))   # as policies/live_deadline.py
+bs = D[idx].sum(1)
 lo, hi = np.percentile(bs, [2.5, 97.5], axis=0)
 bx.fill_between(T, lo, hi, step="post", color=BLUE, alpha=0.18, lw=0)
 bx.step(T, D.sum(0), where="post", color=BLUE, lw=LW_MAIN)

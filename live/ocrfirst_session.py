@@ -10,7 +10,7 @@ end, lenient and strict; pooled, also logged tears per clip and minutes per bloc
 answers runs to completion, which can lengthen a block). Decision times are when the loop acts (live_eval.act_times). Pooled per condition, and paired
 by product against OCR repeat (bootstrap over products, both blocks pooled).
 """
-import random
+import numpy as np
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -58,16 +58,18 @@ def fmt(ds):
     return "  ".join(cells)
 
 
-def boot(a, b, deadline, key="o", n=4000):
-    """Paired difference in correct dates by `deadline`, bootstrap over products."""
+def boot(a, b, deadline, key="o", n=10000):
+    """Paired difference in correct dates by `deadline`, bootstrap over products (10,000 resamples, seed 0, 2.5/97.5
+    percentiles: the scheme of policies/live_deadline.py and figures/fig_deadline.py)."""
     per = defaultdict(lambda: [0, 0])
     for i, ds in enumerate((a, b)):
         for d in ds:
             per[d["product"]][i] += d[key] == "correct" and d["t"] is not None and d["t"] <= deadline
-    diffs = [x - y for x, y in per.values()]
-    rng = random.Random(0)
-    bs = sorted(sum(rng.choice(diffs) for _ in diffs) for _ in range(n))
-    return sum(diffs), bs[int(0.025 * n)], bs[int(0.975 * n)]
+    prods = sorted(per)
+    diffs = np.array([per[p][0] - per[p][1] for p in prods])
+    idx = np.random.default_rng(0).integers(0, len(prods), (n, len(prods)))
+    lo, hi = np.percentile(diffs[idx].sum(1), [2.5, 97.5])
+    return int(diffs.sum()), int(round(lo)), int(round(hi))
 
 
 def summary(pooled, disp, title):

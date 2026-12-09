@@ -440,8 +440,11 @@ Same first seven frames per clip, headset VLM reads, OCR dates from the C++ port
 instead of the offline pipeline: cross-check 54/0/0 -> 51/0/0, OCR repeat 49/3/0 -> 51/4/0. Live (Table 4): 48/1/0 and
 43/2/0, so frame dropping costs the cross-check 3 and OCR repeat 8 (it needs two frames).
 Live PP-OCRv5 cross-check minus OCR repeat (`policies/live_deadline.py data/real/live2/live2_ocronly.tsv:ocr2
-data/real/live2/live2_xcheck_opt.tsv`): final +5 [-1, 11]; the pointwise 95 % product band includes zero at every
-deadline from 0.5 to 45 s in 0.5 s steps. (The older `data/real/live/` runs give 47/52; the paper uses live2.)
+data/real/live2/live2_xcheck_opt.tsv`): final +5 [-1, 11]. (2026-12-09: live_deadline.py now times decisions when the
+loop acts and shares its bootstrap with figures/fig_deadline.py and live/ocrfirst_session.py: 10,000 product resamples,
+seed 0. With act times the band is below zero at 5.75-8.25 s and never above; by 10 s -7 [-17, 2], by 20 s -1 [-7, 5],
+end +5 [-1, 11] in both script and figure. Toybox -15 [-24, -7], PP-OCRv6 tiny +10 [4, 17], OCR-first traces +7 [3, 12]
+and all Table 7 intervals are unchanged.) (The older `data/real/live/` runs give 47/52; the paper uses live2.)
 Correct-date latency on the 45 clips (24 products) that the optimised, stock and beside-Discover cross-check runs
 all get right: medians 9.0 / 17.9 / 12.5 s; paired median delay stock +7.2 s [6.0, 9.6], Discover +2.2 s [1.9, 2.9].
 

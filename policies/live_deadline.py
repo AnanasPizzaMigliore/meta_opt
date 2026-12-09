@@ -1,21 +1,23 @@
 """Correct-by-deadline comparison of two live runs (paired by clip, product-level bootstrap), plus discordant clips.
   llm-env python live_deadline.py A.tsv:RULE B.tsv:RULE
-A decision counts at deadline D only if it was ready by D s after the clip's first frame; later decisions = no answer.
+A decision counts at deadline D only if the loop acted on it by D s after the clip's first frame (live_eval.act_times,
+the paper's convention); later decisions = no answer. Bootstrap: 10,000 product resamples, seed 0 (as figures/fig_deadline.py).
 """
 import collections, sys
 import numpy as np
 import real_eval as re_
-from live_eval import tri
+from live_eval import act_times, tri
 
 def load(arg):
     path, _, rule = arg.partition(":")
-    out = {}
+    out, act = {}, act_times(path)
     for l in open(path):
         if not l.strip() or l[0] == "#" or l.startswith("clip"): continue
         clip, r, ans, ms, *_ = l.rstrip("\n").split("\t")
         if rule and r != rule: continue
         p, c = clip.split("_")[0], clip.split("_")[1]
-        out[clip] = (re_.outcome(tri(ans), None if c == "c" else tuple(re_.TRUTH[p])), float(ms) / 1e3)
+        t = act.get((clip, r), {}).get(int(float(ms)), float(ms)) if ans != "ABSTAIN" else float(ms)
+        out[clip] = (re_.outcome(tri(ans), None if c == "c" else tuple(re_.TRUTH[p])), t / 1e3)
     return out
 
 A, B = load(sys.argv[1]), load(sys.argv[2])
