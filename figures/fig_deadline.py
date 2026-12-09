@@ -32,9 +32,14 @@ def load(name, rule):
     return out
 
 
-R = {"Cross-check (VLM+OCR)": load("live2_xcheck_opt.tsv", "xcheck"), "OCR repeat": load("live2_ocronly.tsv", "ocr2"),
-     "tuned OCR only": load("live2_ocronly.tsv", "conf3_80"), "gated VLM repeat": load("live2_gated_opt.tsv", "gated"),
-     "OCR-first (traces)": load("live2_ocrfirst_from_xcheck_opt.tsv", "ocrfirst")}  # policies/ocr_first.py
+THREE = "--three" in sys.argv   # refocused paper (2026-12-09): only the three rules it uses; gated VLM repeat = "VLM repeat"
+if THREE:
+    R = {"Cross-check (VLM+OCR)": load("live2_xcheck_opt.tsv", "xcheck"), "OCR repeat": load("live2_ocronly.tsv", "ocr2"),
+         "VLM repeat": load("live2_gated_opt.tsv", "gated")}
+else:
+    R = {"Cross-check (VLM+OCR)": load("live2_xcheck_opt.tsv", "xcheck"), "OCR repeat": load("live2_ocronly.tsv", "ocr2"),
+         "tuned OCR only": load("live2_ocronly.tsv", "conf3_80"), "gated VLM repeat": load("live2_gated_opt.tsv", "gated"),
+         "OCR-first (traces)": load("live2_ocrfirst_from_xcheck_opt.tsv", "ocrfirst")}  # policies/ocr_first.py
 clips = sorted(set.intersection(*[set(r) for r in R.values()]))
 T = np.arange(0, 45.01, 0.25)
 cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in clips) for t in T])
@@ -42,7 +47,7 @@ cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in cl
 fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 2.75), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
 sty = {"Cross-check (VLM+OCR)": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
        "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX),
-       "OCR-first (traces)": (INK, (0, (1, 1)), LW_MAIN)}
+       "OCR-first (traces)": (INK, (0, (1, 1)), LW_MAIN), "VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX)}
 for name, r in R.items():
     col, ls, lw = sty[name]
     y = cum(r, ("correct",)); bad = sum(r[c][0] in ("wrong", "false") for c in clips)
@@ -71,7 +76,8 @@ for a_ in (ax, bx):
     a_.axvline(12, color=INK2, lw=0.6, ls=":")
 ax.text(12.4, 1.5, "nominal clip end", fontsize=6, color=INK2, va="bottom")
 fig.align_ylabels()
-fig.savefig(ROOT / "deadline.pdf"); fig.savefig(ROOT / "deadline.png", dpi=300)
+OUT = "deadline3" if THREE else "deadline"
+fig.savefig(ROOT / f"{OUT}.pdf"); fig.savefig(ROOT / f"{OUT}.png", dpi=300)
 for t in (10, 20, 30, 45):
     i = int(t / 0.25); print(t, {n: int(cum(r, ('correct',))[i]) for n, r in R.items()}, "diff", int(D.sum(0)[i]), [lo[i], hi[i]])
 print("band below zero at", list(T[hi < 0]), "; above zero at", list(T[lo > 0]))
