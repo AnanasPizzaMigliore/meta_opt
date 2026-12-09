@@ -69,7 +69,7 @@ panel_title(bx, "b", "Cross-check minus OCR repeat, pointwise 95% band")
 bx.set_xlim(0, 45)
 for a_ in (ax, bx):
     a_.axvline(12, color=INK2, lw=0.6, ls=":")
-ax.text(12.4, 1.5, "clip ends", fontsize=6, color=INK2, va="bottom")
+ax.text(12.4, 1.5, "nominal clip end", fontsize=6, color=INK2, va="bottom")
 fig.align_ylabels()
 fig.savefig(ROOT / "deadline.pdf"); fig.savefig(ROOT / "deadline.png", dpi=300)
 for t in (10, 20, 30, 45):
