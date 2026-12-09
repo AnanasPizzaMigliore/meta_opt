@@ -654,3 +654,19 @@ OCR on 2 cores; all 10 blocks valid, keeper never needed. Pooled over two blocks
 
 Paired by product vs OCR repeat (bootstrap over 17 products): delayed fallback +2 [-2, +7] by 20 s, +4 [0, +9] at
 the end (strict also +4 [0, +9]); OCR-first +3 [0, +8] by 12 s; cross-check +4 [0, +9] at the end.
+
+Second session `data/compositor/matched_e2e_quill_of2/` (same day, reverse order A Y F K O O K F Y A; all 10 blocks
+valid). Both sessions pooled (four blocks per rule, 88 dated decisions; no false dates; output appended to
+`data/measurements/ocrfirst_session_2026-12-09.txt`):
+
+| Rule | Stale % | Tears/min | VLM reads/clip | Correct by 10/12/20 s/end (W) | Strict end C/W | Median to correct |
+|---|---|---|---|---|---|---|
+| App alone | 0.02 | 0.5 | - | - | - | - |
+| OCR repeat | 0.68 | 0.8 | 0 | 12/16/25/29 (0) | 21/8 | 11.2 s |
+| Cross-check | 15.27 | 20.3 | 0.52 | 8/13/22/33 (3) | 25/11 | 12.6 s |
+| OCR-first (race) | 13.54 | 19.0 | 0.47 | 12/20/27/33 (3) | 25/11 | 11.1 s |
+| Delayed fallback | 5.51 | 8.1 | 0.17 | 12/13/27/34 (0) | 26/8 | 12.9 s |
+
+Paired by product (bootstrap over 17 products, both sessions): delayed fallback vs OCR repeat +2 [-2, +7] by 20 s,
++5 [0, +11] at the end (strict +5 [0, +11]); delayed fallback vs cross-check +5 [0, +14] by 20 s, +1 [0, +3] at the
+end; OCR-first race vs OCR repeat +4 [0, +10] by 12 s, +4 [0, +9] at the end.

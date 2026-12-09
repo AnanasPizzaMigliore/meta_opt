@@ -1,0 +1,211 @@
+clip	rule	answer	decision_ms	examined	vlm_calls	last_frame_idx
+#	p005_d_rot0	ocrdelay	start_epoch_ms	1796823871492
+#	p005_d_rot0	ocrdelay	0	4800	ocr	4800	digits	NONE	0.000	30	1924	2797	4	721,320,890,442
+#	p005_d_rot0	ocrdelay	6	9265	ocr	4465	digits	NONE	0.000	33	1661	2719	5	1284,144,1389,240
+#	p005_d_rot0	ocrdelay	12	14016	ocr	4751	digits	2030-04-??	0.617	33	1712	2947	5	748,261,926,385
+#	p005_d_rot0	ocrdelay	17	17345	ocr	3329	digits	NONE	0.000	26	1519	1731	2	754,276,929,401
+#	p005_d_rot0	ocrdelay	12	16113	vlm	2097	NONE
+p005_d_rot0	ocrdelay	ABSTAIN	17345	4	1	17
+#	p005_d_rot0	ocrdelay	source	none	launched	1
+#	p005_c_rot0	ocrdelay	start_epoch_ms	1796823889338
+#	p005_c_rot0	ocrdelay	0	4283	ocr	4283	digits	NONE	0.000	37	1434	2783	6	753,206,1014,406
+#	p005_c_rot0	ocrdelay	5	8667	ocr	4384	digits	NONE	0.000	41	1582	2721	4	1314,111,1433,207
+#	p005_c_rot0	ocrdelay	11	12910	ocr	4243	digits	NONE	0.000	39	1629	2543	4	738,114,1010,324
+#	p005_c_rot0	ocrdelay	17	17782	ocr	4872	digits	NONE	0.000	36	1659	3141	5	1320,65,1429,161
+#	p005_c_rot0	ocrdelay	18	22078	ocr	4296	digits	NONE	0.000	38	1565	2644	4	1306,0,1409,94
+p005_c_rot0	ocrdelay	ABSTAIN	22078	5	0	18
+#	p005_c_rot0	ocrdelay	source	none	launched	0
+#	p007_b_rot0	ocrdelay	start_epoch_ms	1796823911915
+#	p007_b_rot0	ocrdelay	0	10956	ocr	10956	date	2027-06-??	0.926	88	1653	8948	24	684,194,1728,1042
+#	p007_b_rot0	ocrdelay	14	18982	ocr	8026	date	2027-06-??	0.994	60	1642	6234	18	720,890,1241,1198
+p007_b_rot0	ocrdelay	2027-06-??	18982	2	0	14
+#	p007_b_rot0	ocrdelay	source	ocr	launched	0
+#	p007_d_rot0	ocrdelay	start_epoch_ms	1796823931397
+#	p007_d_rot0	ocrdelay	0	7941	ocr	7941	date	2030-04-??	0.517	75	1687	6151	13	718,903,814,999
+#	p007_d_rot0	ocrdelay	10	17911	ocr	9970	date	2027-06-??	0.899	91	1689	8132	19	655,555,1121,869
+#	p007_d_rot0	ocrdelay	15	27108	ocr	9197	date	2027-06-??	0.858	90	1610	7439	17	650,570,1115,884
+p007_d_rot0	ocrdelay	2027-06-??	27108	3	0	15
+#	p007_d_rot0	ocrdelay	source	ocr	launched	0
+#	p009_b_rot0	ocrdelay	start_epoch_ms	1796823959006
+#	p009_b_rot0	ocrdelay	0	2594	ocr	2594	fallback_whole	NONE	0.000	11	1768	746	1	0,0,1728,1728
+#	p009_b_rot0	ocrdelay	3	5055	ocr	2460	fallback_whole	NONE	0.000	11	1543	853	1	0,0,1728,1728
+#	p009_b_rot0	ocrdelay	6	7862	ocr	2807	date	NONE	0.000	15	1667	1058	1	901,537,1673,1009
+#	p009_b_rot0	ocrdelay	10	10811	ocr	2949	date	NONE	0.000	11	1919	957	1	916,554,1685,1008
+#	p009_b_rot0	ocrdelay	14	13800	ocr	2989	date	NONE	0.000	11	1951	953	1	894,571,1621,1032
+p009_b_rot0	ocrdelay	ABSTAIN	13800	5	0	14
+#	p009_b_rot0	ocrdelay	source	none	launched	0
+#	p010_b_rot0	ocrdelay	start_epoch_ms	1796823973306
+#	p010_b_rot0	ocrdelay	0	9281	ocr	9281	date	2027-03-04	0.996	67	1672	7463	18	94,1187,639,1455
+#	p010_b_rot0	ocrdelay	12	17385	ocr	8103	date	NONE	0.000	67	1688	6313	14	54,906,659,1206
+#	p010_b_rot0	ocrdelay	14	25558	ocr	8173	date	NONE	0.000	63	1920	6159	13	49,892,662,1192
+#	p010_b_rot0	ocrdelay	0	34092	vlm	8534	2028-??-??
+p010_b_rot0	ocrdelay	ABSTAIN	34092	3	1	14
+#	p010_b_rot0	ocrdelay	source	none	launched	1
+#	p011_b_rot0	ocrdelay	start_epoch_ms	1796824007900
+#	p011_b_rot0	ocrdelay	0	4622	ocr	4622	date	NONE	0.000	45	1434	3120	7	1290,855,1464,985
+#	p011_b_rot0	ocrdelay	6	10755	ocr	6134	digits	NONE	0.000	47	1965	4076	8	1295,628,1708,1326
+#	p011_b_rot0	ocrdelay	14	15886	ocr	5131	digits	NONE	0.000	41	1686	3354	8	1125,527,1728,1376
+p011_b_rot0	ocrdelay	ABSTAIN	15886	3	0	14
+#	p011_b_rot0	ocrdelay	source	none	launched	0
+#	p012_c_rot0	ocrdelay	start_epoch_ms	1796824024287
+#	p012_c_rot0	ocrdelay	0	4733	ocr	4733	fallback_whole	NONE	0.000	32	1941	2703	2	0,0,1728,1728
+#	p012_c_rot0	ocrdelay	6	12919	ocr	8186	digits	NONE	0.000	66	1942	6144	10	1086,1459,1246,1608
+#	p012_c_rot0	ocrdelay	15	19841	ocr	6922	fallback_whole	NONE	0.000	70	1564	5263	6	0,0,1728,1728
+p012_c_rot0	ocrdelay	ABSTAIN	19841	3	0	15
+#	p012_c_rot0	ocrdelay	source	none	launched	0
+#	p015_b_rot0	ocrdelay	start_epoch_ms	1796824044630
+#	p015_b_rot0	ocrdelay	0	2726	ocr	2726	fallback_whole	NONE	0.000	13	1642	1017	2	0,0,1728,1728
+#	p015_b_rot0	ocrdelay	3	5659	ocr	2933	digits	NONE	0.000	10	1985	870	1	1265,773,1728,1221
+#	p015_b_rot0	ocrdelay	7	7533	ocr	1874	digits	NONE	0.000	2	1652	144	0	1224,1213,1481,1564
+#	p015_b_rot0	ocrdelay	10	9659	ocr	2126	digits	NONE	0.000	6	1635	422	1	1041,683,1728,1614
+#	p015_b_rot0	ocrdelay	12	11749	ocr	2090	fallback_whole	NONE	0.000	5	1658	365	0	0,0,1728,1728
+#	p015_b_rot0	ocrdelay	15	13763	ocr	2014	date	NONE	0.000	4	1665	284	1	1458,797,1728,1097
+p015_b_rot0	ocrdelay	ABSTAIN	13763	6	0	15
+#	p015_b_rot0	ocrdelay	source	none	launched	0
+#	p016_c_rot0	ocrdelay	start_epoch_ms	1796824058893
+#	p016_c_rot0	ocrdelay	0	3548	ocr	3548	fallback_whole	NONE	0.000	18	1944	1519	1	0,0,1728,1728
+#	p016_c_rot0	ocrdelay	4	7678	ocr	4131	fallback_whole	NONE	0.000	36	1729	2313	2	0,0,1728,1728
+#	p016_c_rot0	ocrdelay	10	12432	ocr	4754	fallback_whole	NONE	0.000	39	1652	3023	3	0,0,1728,1728
+#	p016_c_rot0	ocrdelay	15	17004	ocr	4572	fallback_whole	NONE	0.000	30	1945	2539	2	0,0,1728,1728
+p016_c_rot0	ocrdelay	ABSTAIN	17004	4	0	15
+#	p016_c_rot0	ocrdelay	source	none	launched	0
+#	p017_a_rot0	ocrdelay	start_epoch_ms	1796824076397
+#	p017_a_rot0	ocrdelay	0	4756	ocr	4756	digits	NONE	0.000	36	1687	2978	3	794,1040,1065,1195
+#	p017_a_rot0	ocrdelay	6	9720	ocr	4964	digits	NONE	0.000	39	1699	3176	3	945,967,1220,1111
+#	p017_a_rot0	ocrdelay	12	15004	ocr	5284	digits	NONE	0.000	43	1625	3578	4	943,982,1211,1126
+#	p017_a_rot0	ocrdelay	14	20162	ocr	5158	digits	NONE	0.000	41	1670	3399	4	1080,992,1189,1088
+p017_a_rot0	ocrdelay	ABSTAIN	20162	4	0	14
+#	p017_a_rot0	ocrdelay	source	none	launched	0
+#	p019_b_rot0	ocrdelay	start_epoch_ms	1796824097059
+#	p019_b_rot0	ocrdelay	0	3224	ocr	3224	digits	NONE	0.000	18	1659	1482	2	1382,1087,1631,1326
+#	p019_b_rot0	ocrdelay	4	6067	ocr	2843	digits	NONE	0.000	15	1686	1076	1	311,232,551,381
+#	p019_b_rot0	ocrdelay	8	8908	ocr	2840	digits	NONE	0.000	13	1656	1113	1	1022,1224,1380,1552
+#	p019_b_rot0	ocrdelay	11	11491	ocr	2584	digits	NONE	0.000	14	1668	839	1	1016,1221,1371,1539
+#	p019_b_rot0	ocrdelay	15	14892	ocr	3401	digits	NONE	0.000	20	1635	1705	1	947,1063,1521,1601
+p019_b_rot0	ocrdelay	ABSTAIN	14892	5	0	15
+#	p019_b_rot0	ocrdelay	source	none	launched	0
+#	p021_c_rot0	ocrdelay	start_epoch_ms	1796824112451
+#	p021_c_rot0	ocrdelay	0	3172	ocr	3172	digits	NONE	0.000	18	1732	1348	1	574,1013,670,1136
+#	p021_c_rot0	ocrdelay	4	6898	ocr	3726	digits	NONE	0.000	24	1687	1946	2	795,640,985,818
+#	p021_c_rot0	ocrdelay	9	10698	ocr	3800	date	NONE	0.000	25	1673	2034	3	848,653,944,749
+#	p021_c_rot0	ocrdelay	14	14710	ocr	4012	date	NONE	0.000	27	1667	2252	2	845,662,941,758
+p021_c_rot0	ocrdelay	ABSTAIN	14710	4	0	14
+#	p021_c_rot0	ocrdelay	source	none	launched	0
+#	p022_a_rot0	ocrdelay	start_epoch_ms	1796824127661
+#	p022_a_rot0	ocrdelay	0	3741	ocr	3741	digits	NONE	0.000	23	1705	1942	3	1096,728,1281,944
+#	p022_a_rot0	ocrdelay	4	6763	ocr	3021	digits	NONE	0.000	18	1698	1231	2	794,673,1050,949
+#	p022_a_rot0	ocrdelay	9	10032	ocr	3270	digits	NONE	0.000	17	1685	1495	3	876,705,1073,935
+#	p022_a_rot0	ocrdelay	13	12778	ocr	2745	digits	NONE	0.000	16	1653	1003	2	867,699,1065,928
+#	p022_a_rot0	ocrdelay	14	15990	ocr	3212	digits	NONE	0.000	17	1662	1481	2	861,701,1067,935
+p022_a_rot0	ocrdelay	ABSTAIN	15990	5	0	14
+#	p022_a_rot0	ocrdelay	source	none	launched	0
+#	p022_d_rot0	ocrdelay	start_epoch_ms	1796824144151
+#	p022_d_rot0	ocrdelay	0	2751	ocr	2751	digits	NONE	0.000	12	1676	982	2	1057,817,1189,1026
+#	p022_d_rot0	ocrdelay	3	5059	ocr	2308	digits	NONE	0.000	11	1554	664	1	889,761,985,861
+#	p022_d_rot0	ocrdelay	6	7357	ocr	2298	digits	NONE	0.000	11	1557	670	1	851,767,973,957
+#	p022_d_rot0	ocrdelay	9	10670	ocr	3313	digits	NONE	0.000	18	1742	1487	2	849,764,1019,989
+#	p022_d_rot0	ocrdelay	14	13068	ocr	2397	digits	NONE	0.000	12	1579	722	1	859,778,955,889
+p022_d_rot0	ocrdelay	ABSTAIN	13068	5	0	14
+#	p022_d_rot0	ocrdelay	source	none	launched	0
+#	p026_d_rot0	ocrdelay	start_epoch_ms	1796824157718
+#	p026_d_rot0	ocrdelay	0	6709	ocr	6709	date	2025-11-23	0.905	61	1770	4853	6	636,962,789,1058
+#	p026_d_rot0	ocrdelay	8	13881	ocr	7172	date	2026-04-02	0.728	67	1704	5350	8	690,858,892,1131
+#	p026_d_rot0	ocrdelay	14	22910	ocr	9029	date	2024-11-20	0.854	82	1934	6990	10	777,773,897,869
+#	p026_d_rot0	ocrdelay	14	25445	vlm	2535	2026-11-29
+p026_d_rot0	ocrdelay	ABSTAIN	25445	3	1	14
+#	p026_d_rot0	ocrdelay	source	none	launched	1
+#	p027_a_rot0	ocrdelay	start_epoch_ms	1796824183664
+#	p027_a_rot0	ocrdelay	0	3336	ocr	3336	date	2027-01-09	0.980	31	1440	1818	2	659,1092,826,1305
+#	p027_a_rot0	ocrdelay	4	7729	ocr	4392	date	2027-01-09	0.966	33	1656	2662	2	820,868,974,1083
+p027_a_rot0	ocrdelay	2027-01-09	7729	2	0	4
+#	p027_a_rot0	ocrdelay	source	ocr	launched	0
+#	p029_c_rot0	ocrdelay	start_epoch_ms	1796824191894
+#	p029_c_rot0	ocrdelay	0	2353	ocr	2353	fallback_whole	NONE	0.000	8	1679	584	1	0,0,1728,1728
+#	p029_c_rot0	ocrdelay	3	5269	ocr	2916	fallback_whole	NONE	0.000	14	1850	971	1	0,0,1728,1728
+#	p029_c_rot0	ocrdelay	7	8097	ocr	2828	fallback_whole	NONE	0.000	13	1660	1078	1	0,0,1728,1728
+#	p029_c_rot0	ocrdelay	10	11015	ocr	2918	fallback_whole	NONE	0.000	10	1973	856	0	0,0,1728,1728
+#	p029_c_rot0	ocrdelay	14	14003	ocr	2989	fallback_whole	NONE	0.000	16	1672	1228	1	0,0,1728,1728
+p029_c_rot0	ocrdelay	ABSTAIN	14003	5	0	14
+#	p029_c_rot0	ocrdelay	source	none	launched	0
+#	p031_a_rot0	ocrdelay	start_epoch_ms	1796824206398
+#	p031_a_rot0	ocrdelay	0	2550	ocr	2550	fallback_whole	NONE	0.000	11	1668	786	1	0,0,1728,1728
+#	p031_a_rot0	ocrdelay	3	5091	ocr	2541	digits	2026-11-22	0.927	14	1608	829	1	788,854,1135,1164
+#	p031_a_rot0	ocrdelay	6	7403	ocr	2312	digits	NONE	0.000	9	1564	678	1	813,866,1092,1102
+#	p031_a_rot0	ocrdelay	9	9532	ocr	2129	digits	NONE	0.000	7	1612	434	1	817,945,1060,1160
+#	p031_a_rot0	ocrdelay	3	13464	vlm	6060	2026-11-22
+p031_a_rot0	ocrdelay	2026-11-22	13464	4	1	9
+#	p031_a_rot0	ocrdelay	source	vlm	launched	1
+#	p032_c_rot0	ocrdelay	start_epoch_ms	1796824220363
+#	p032_c_rot0	ocrdelay	0	2856	ocr	2856	digits	NONE	0.000	20	1445	1342	1	580,1176,699,1272
+#	p032_c_rot0	ocrdelay	3	6767	ocr	3911	fallback_whole	NONE	0.000	30	1512	2330	1	0,0,1728,1728
+#	p032_c_rot0	ocrdelay	9	10478	ocr	3712	fallback_whole	NONE	0.000	30	1752	1889	2	0,0,1728,1728
+#	p032_c_rot0	ocrdelay	13	15888	ocr	5409	fallback_whole	NONE	0.000	45	1837	3491	2	0,0,1728,1728
+#	p032_c_rot0	ocrdelay	14	20748	ocr	4860	fallback_whole	NONE	0.000	39	1531	3255	3	0,0,1728,1728
+p032_c_rot0	ocrdelay	ABSTAIN	20748	5	0	14
+#	p032_c_rot0	ocrdelay	source	none	launched	0
+#	p033_a_rot0	ocrdelay	start_epoch_ms	1796824241611
+#	p033_a_rot0	ocrdelay	0	4130	ocr	4130	date	2028-03-??	0.999	31	1711	2323	4	1237,1241,1373,1357
+#	p033_a_rot0	ocrdelay	5	8580	ocr	4450	date	2028-03-18	1.000	33	1741	2594	4	773,870,997,1179
+#	p033_a_rot0	ocrdelay	11	12139	ocr	3560	date	2028-03-18	0.999	30	1588	1873	3	790,905,974,1042
+p033_a_rot0	ocrdelay	2028-03-18	12139	3	0	11
+#	p033_a_rot0	ocrdelay	source	ocr	launched	0
+#	p033_b_rot0	ocrdelay	start_epoch_ms	1796824254251
+#	p033_b_rot0	ocrdelay	0	5745	ocr	5745	date	2028-03-18	0.999	44	1713	3671	7	729,408,1728,1384
+#	p033_b_rot0	ocrdelay	7	9856	ocr	4111	date	2028-03-18	0.999	24	1673	2048	6	380,185,1432,1233
+p033_b_rot0	ocrdelay	2028-03-18	9856	2	0	7
+#	p033_b_rot0	ocrdelay	source	ocr	launched	0
+#	p035_b_rot0	ocrdelay	start_epoch_ms	1796824264607
+#	p035_b_rot0	ocrdelay	0	2580	ocr	2580	date	2027-12-12	0.961	10	1692	776	1	559,889,795,1326
+#	p035_b_rot0	ocrdelay	3	4721	ocr	2141	date	2027-12-12	0.922	6	1585	378	1	738,65,1206,1164
+p035_b_rot0	ocrdelay	2027-12-12	4721	2	0	3
+#	p035_b_rot0	ocrdelay	source	ocr	launched	0
+#	p036_b_rot0	ocrdelay	start_epoch_ms	1796824269829
+#	p036_b_rot0	ocrdelay	0	2714	ocr	2714	digits	NONE	0.000	12	1760	886	1	1389,604,1728,1597
+#	p036_b_rot0	ocrdelay	3	5173	ocr	2459	fallback_whole	NONE	0.000	9	1660	734	1	0,0,1728,1728
+#	p036_b_rot0	ocrdelay	6	8071	ocr	2898	fallback_whole	NONE	0.000	14	1603	1222	1	0,0,1728,1728
+#	p036_b_rot0	ocrdelay	10	10899	ocr	2828	fallback_whole	NONE	0.000	13	1703	1044	1	0,0,1728,1728
+#	p036_b_rot0	ocrdelay	14	13645	ocr	2746	fallback_whole	NONE	0.000	12	1658	1006	1	0,0,1728,1728
+#	p036_b_rot0	ocrdelay	15	16212	ocr	2567	fallback_whole	NONE	0.000	11	1691	797	0	0,0,1728,1728
+p036_b_rot0	ocrdelay	ABSTAIN	16212	6	0	15
+#	p036_b_rot0	ocrdelay	source	none	launched	0
+#	p037_c_rot0	ocrdelay	start_epoch_ms	1796824286541
+#	p037_c_rot0	ocrdelay	0	9581	ocr	9581	digits	NONE	0.000	95	1665	7817	8	617,51,742,147
+#	p037_c_rot0	ocrdelay	12	18378	ocr	8798	digits	NONE	0.000	89	1598	7103	7	1035,491,1153,868
+#	p037_c_rot0	ocrdelay	14	28163	ocr	9784	digits	NONE	0.000	90	1646	8041	8	945,587,1041,683
+p037_c_rot0	ocrdelay	ABSTAIN	28163	3	0	14
+#	p037_c_rot0	ocrdelay	source	none	launched	0
+#	p039_a_rot0	ocrdelay	start_epoch_ms	1796824315204
+#	p039_a_rot0	ocrdelay	0	2068	ocr	2068	digits	NONE	0.000	6	1607	374	0	362,1215,518,1401
+#	p039_a_rot0	ocrdelay	2	7898	ocr	5830	date	2027-10-??	0.981	51	1593	4046	8	779,804,1365,1468
+#	p039_a_rot0	ocrdelay	10	13237	ocr	5339	date	2027-10-??	0.972	48	1599	3521	9	647,720,1276,1354
+p039_a_rot0	ocrdelay	2027-10-??	13237	3	0	10
+#	p039_a_rot0	ocrdelay	source	ocr	launched	0
+#	p039_d_rot0	ocrdelay	start_epoch_ms	1796824328942
+#	p039_d_rot0	ocrdelay	0	2991	ocr	2991	digits	NONE	0.000	11	1960	942	1	550,799,646,903
+#	p039_d_rot0	ocrdelay	3	7422	ocr	4431	digits	NONE	0.000	39	1554	2779	5	841,787,995,971
+#	p039_d_rot0	ocrdelay	9	11131	ocr	3709	date	NONE	0.000	32	1642	1977	3	819,795,973,977
+#	p039_d_rot0	ocrdelay	14	15794	ocr	4663	digits	NONE	0.000	37	1646	2937	4	813,804,962,982
+p039_d_rot0	ocrdelay	ABSTAIN	15794	4	0	14
+#	p039_d_rot0	ocrdelay	source	none	launched	0
+#	p039_c_rot0	ocrdelay	start_epoch_ms	1796824345236
+#	p039_c_rot0	ocrdelay	0	3238	ocr	3238	fallback_whole	NONE	0.000	26	1542	1601	2	0,0,1728,1728
+#	p039_c_rot0	ocrdelay	4	6668	ocr	3430	fallback_whole	NONE	0.000	21	1845	1506	2	0,0,1728,1728
+#	p039_c_rot0	ocrdelay	8	9928	ocr	3260	fallback_whole	NONE	0.000	20	1732	1438	2	0,0,1728,1728
+#	p039_c_rot0	ocrdelay	13	13489	ocr	3560	fallback_whole	NONE	0.000	22	1666	1806	2	0,0,1728,1728
+#	p039_c_rot0	ocrdelay	14	16653	ocr	3164	fallback_whole	NONE	0.000	20	1674	1401	2	0,0,1728,1728
+p039_c_rot0	ocrdelay	ABSTAIN	16653	5	0	14
+#	p039_c_rot0	ocrdelay	source	none	launched	0
+#	p040_a_rot0	ocrdelay	start_epoch_ms	1796824362389
+#	p040_a_rot0	ocrdelay	0	3461	ocr	3461	fallback_whole	NONE	0.000	22	1714	1654	2	0,0,1728,1728
+#	p040_a_rot0	ocrdelay	4	7624	ocr	4163	digits	NONE	0.000	30	1686	2381	3	300,753,421,849
+#	p040_a_rot0	ocrdelay	10	11213	ocr	3589	digits	NONE	0.000	30	1634	1860	2	921,890,1065,1049
+#	p040_a_rot0	ocrdelay	14	15399	ocr	4186	digits	NONE	0.000	31	1677	2426	3	263,806,390,902
+p040_a_rot0	ocrdelay	ABSTAIN	15399	4	0	14
+#	p040_a_rot0	ocrdelay	source	none	launched	0
+#	p040_d_rot0	ocrdelay	start_epoch_ms	1796824378288
+#	p040_d_rot0	ocrdelay	0	3400	ocr	3400	fallback_whole	NONE	0.000	28	1566	1739	2	0,0,1728,1728
+#	p040_d_rot0	ocrdelay	4	7840	ocr	4440	fallback_whole	NONE	0.000	32	1923	2436	2	0,0,1728,1728
+#	p040_d_rot0	ocrdelay	10	12049	ocr	4209	fallback_whole	NONE	0.000	32	1643	2482	3	0,0,1728,1728
+#	p040_d_rot0	ocrdelay	14	16455	ocr	4406	fallback_whole	NONE	0.000	35	1661	2648	3	0,0,1728,1728
+p040_d_rot0	ocrdelay	ABSTAIN	16455	4	0	14
+#	p040_d_rot0	ocrdelay	source	none	launched	0

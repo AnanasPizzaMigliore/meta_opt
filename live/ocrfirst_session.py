@@ -69,49 +69,58 @@ def boot(a, b, deadline, key="o", n=4000):
     return sum(diffs), bs[int(0.025 * n)], bs[int(0.975 * n)]
 
 
+def summary(pooled, disp, title):
+    print(title)
+    for c in ("A", "O", "K", "F", "Y"):
+        if c not in disp:
+            continue
+        hz, tear, stale, n = disp[c]
+        line = f"    {c:2s} {NAME[c]:20s} {100 * stale / hz:6.2f}  {1000 * tear / hz:7.2f}  {60 * tear / n:6.1f}/min"
+        if c in pooled:
+            ds = pooled[c]
+            line += f"  {sum(d['launched'] for d in ds) / len(ds):6.2f}   {fmt(ds)}"
+            tc = sorted(d["t"] for d in ds if d["o"] == "correct")
+            line += f"  median to correct {tc[len(tc) // 2]:.1f} s" if tc else ""
+        print(line)
+    for ref in ("O", "K"):
+        if ref not in pooled:
+            continue
+        print(f"  paired by product against {NAME[ref]} (correct dates; 95% bootstrap CI over products):")
+        for c in ("K", "F", "Y"):
+            if c in pooled and c != ref:
+                cells = []
+                for Dl in DEADLINES:
+                    for key in ("o", "s"):
+                        d, lo, hi = boot(pooled[c], pooled[ref], Dl, key)
+                        cells.append(f"{'end' if Dl > 1e8 else str(Dl) + ' s'}{' strict' if key == 's' else ''} {d:+d} [{lo:+d}, {hi:+d}]")
+                print(f"    {c} - {ref}: " + "; ".join(cells))
+
+
 def main():
+    allp, alld = defaultdict(list), defaultdict(lambda: [0, 0, 0, 0])
     for arg in sys.argv[1:]:
         D = Path(arg)
         samples = log_samples(D)
         pooled = defaultdict(list)
-        disp = defaultdict(lambda: [0, 0, 0])
+        disp = defaultdict(lambda: [0, 0, 0, 0])
         print(f"== {D.name}")
-        print("blk cond                  stale%  Tear/1k  VLM/clip   correct/wrong/false by 10 s, 12 s, 20 s, end (strict)")
+        print("blk cond                  stale%  Tear/1k  tears/min  VLM/clip  correct/wrong/false by 10 s, 12 s, 20 s, end (strict)")
         for b in read_blocks(D):
             c = b["cond"]
             ss = block_samples(samples, b)
             hz, tear, stale = sum(s[1] for s in ss), sum(s[2] for s in ss), sum(s[3] for s in ss)
-            disp[c][0] += hz; disp[c][1] += tear; disp[c][2] += stale
-            line = f"{b['block']:>3s} {c:2s} {NAME[c]:20s} {100 * stale / hz:6.2f}  {1000 * tear / hz:7.2f}"
+            for acc in (disp[c], alld[c]):
+                acc[0] += hz; acc[1] += tear; acc[2] += stale; acc[3] += len(ss)
+            line = f"{b['block']:>3s} {c:2s} {NAME[c]:20s} {100 * stale / hz:6.2f}  {1000 * tear / hz:7.2f}  {60 * tear / len(ss):6.1f}/min"
             if c in RULE:
                 path = next(D.glob(f"live2_*_b{b['block']}_{c}.tsv"))
                 ds = decisions(path, RULE[c])
-                pooled[c] += ds
-                vl = sum(d["launched"] for d in ds) / len(ds)
-                line += f"  {vl:8.2f}   {fmt(ds)}"
+                pooled[c] += ds; allp[c] += ds
+                line += f"  {sum(d['launched'] for d in ds) / len(ds):6.2f}   {fmt(ds)}"
             print(line + ("" if b["valid"] == "1" else "  INVALID"))
-        print("pooled over blocks:")
-        for c in ("A", "O", "K", "F", "Y"):
-            if c not in disp:
-                continue
-            hz, tear, stale = disp[c]
-            line = f"    {c:2s} {NAME[c]:20s} {100 * stale / hz:6.2f}  {1000 * tear / hz:7.2f}"
-            if c in pooled:
-                ds = pooled[c]
-                line += f"  {sum(d['launched'] for d in ds) / len(ds):8.2f}   {fmt(ds)}"
-                tc = sorted(d["t"] for d in ds if d["o"] == "correct")
-                line += f"  median to correct {tc[len(tc) // 2]:.1f} s" if tc else ""
-            print(line)
-        if "O" in pooled:
-            print("paired by product against OCR repeat (correct dates, both blocks pooled; 95% bootstrap CI):")
-            for c in ("K", "F", "Y"):
-                if c in pooled:
-                    cells = []
-                    for Dl in DEADLINES:
-                        for key in ("o", "s"):
-                            d, lo, hi = boot(pooled[c], pooled["O"], Dl, key)
-                            cells.append(f"{'end' if Dl > 1e8 else str(Dl) + ' s'}{' strict' if key == 's' else ''} {d:+d} [{lo:+d}, {hi:+d}]")
-                    print(f"    {c} - O: " + "; ".join(cells))
+        summary(pooled, disp, "pooled over blocks:")
+    if len(sys.argv) > 2:
+        summary(allp, alld, "== all sessions pooled:")
 
 
 if __name__ == "__main__":
