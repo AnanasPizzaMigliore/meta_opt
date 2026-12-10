@@ -55,6 +55,37 @@ CONF = {  # same model, head, prompt order and stop rule; only encoder placement
     "K": (sb.TV, eb.BYPASS, "--no-mmproj-offload -ub 32"),
 }
 PRIO_BIN = os.environ.get("MATCHED_BIN", "llama-server-opencl-prio")
+# optional per-block Perfetto trace (added 2026-12-10): TRACE_CFG = local text config (its duration is set here);
+# the trace of block i is pulled to <out>/trace_b<i>_<cond>.pftrace
+TRACE_CFG = os.environ.get("TRACE_CFG")
+TDIR = "/data/misc/perfetto-traces"
+
+
+def trace_start(name, i, cond, secs):
+    if not TRACE_CFG:
+        return None
+    cfg = Path(TRACE_CFG).read_text() + f"\nduration_ms: {int(secs * 1000)}\n"
+    (sb.HERE / "trace_m.cfg").write_text(cfg)
+    subprocess.run([ADBQ, "push", str(sb.HERE / "trace_m.cfg"), f"{R}/trace_m.cfg"], capture_output=True)
+    f = f"{TDIR}/{name}_b{i}_{cond}.pftrace"
+    out = sb.sh(f"rm -f {f}; cat {R}/trace_m.cfg | perfetto --txt -c - -o {f} --background 2>&1")
+    pid = re.findall(r"^(\d+)\s*$", out, re.M)
+    time.sleep(2)
+    return (f, pid[-1] if pid else None)
+
+
+def trace_stop(t, out, i, cond):
+    if not t:
+        return
+    f, pid = t
+    if pid:
+        sb.sh(f"kill -TERM {pid} 2>/dev/null")
+    for _ in range(30):                        # wait for perfetto to finalise the file
+        if not pid or not sb.sh(f"ps -p {pid} -o PID= 2>/dev/null").strip():
+            break
+        time.sleep(1)
+    subprocess.run([ADBQ, "pull", f, str(out / f"trace_b{i}_{cond}.pftrace")], capture_output=True)
+    sb.sh(f"rm -f {f}")
 
 
 def crops():
@@ -145,6 +176,7 @@ def main(name, order):
     for i, cond in enumerate(order, first):
         if cond != "A":
             start_server(cond)
+        tr = trace_start(name, i, cond, (ALONE_S if cond == "A" else PERIOD_S * N_READS) + 60)
         t0 = dev_ms()
         h0 = time.time()
         print(f"{time.strftime('%T')} block {i} ({cond}) started", flush=True)
@@ -188,6 +220,7 @@ def main(name, order):
                 break
             time.sleep(0.2)
         t1 = dev_ms()
+        trace_stop(tr, out, i, cond)
         if tsv:
             tsv.close()
         stop_server()

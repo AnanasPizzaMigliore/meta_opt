@@ -756,3 +756,22 @@ Reading: shorter GPU dispatches (split encoder attention; smaller LM prefill bat
 and halve the logged tears, but the app gets fewer frames (stale up 13 % for the split, 121 % for -ub 32) and reads
 slow. Bounding dispatch length moves the display cost from compositor misses to app frames rather than removing it.
 Paper: new paragraph + Table 5 (tab:split) in Sec. 6, abstract, contribution 1, Sec. 7, limitations (2026-12-10).
+
+### Per-frame compositor traces beside Quill (2026-12-10, `data/compositor/matched_trace_quill/`)
+
+`live/run_split_session.sh trace` (TRACE_CFG=live/trace_compositor.cfg: Perfetto track_event category
+xr_runtime_markers), order A GD SD SD GD A with 12 crops per block; stopped by the user during block 2, so the data
+are block 1 (Quill alone, 120 s) and 7 complete GPU-encoder reads (+1 cut short) of block 2. On this user build
+KGSL ftrace and android.log are not available to Perfetto; the compositor's own markers are: per half-frame
+SliceGpu0/1 (GPU execution), SliceScanout0/1 (scanout window), SliceCpuStart, SliceTear. Raw traces (~320 MB) are
+not in the artifact; `live/compositor_trace.py` derives `compositor_slices.csv.gz` (one row per compositor slice).
+
+- VrApi Tear vs trace SliceTear per second (VrApi line reports the second before it is logged): 312 s, 62 vs 61,
+  equal in 96.2 % of seconds, within 1 in 99.0 %, r = 0.944. All 61 SliceTear markers sit on a slice whose GPU work
+  ended after its scanout began; 18 late slices carry no marker (the compositor's own test is stricter).
+- Quill alone: 17,718 slices, none late; wait (GPU start - CPU start) p50 0.55, p99 0.93, max 1.15 ms; run 0.57 ms.
+- GPU-encoder reads: prompt phase 15.2 late per 1k slices, wait p99 4.85 ms, max 9.40 ms; 97.8 % of late slices had a
+  wait above the alone p99, 0 % a run above the alone p99. Decode phase: 0 late of 1,415, wait max 1.78 ms.
+- Reading: the GPU does preempt the 72-760 ms encoder kernels for the compositor, but with up to ~9 ms latency; a
+  tear is a half-frame whose compositor job waited past its slack. Figure: figures/fig_compositor_trace.py; summary
+  of all fixes: figures/fig_fix_map.py. Paper: Fig. trace + Fig. fixmap, 7 pp (6 + refs) version 2026-12-10j.

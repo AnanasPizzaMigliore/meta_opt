@@ -85,6 +85,12 @@ case $MODE in
   verify) push; verify ;;
   main)   session matched_split_quill A GD SD SD GD GD SD A ;;
   h1)     session matched_ub_quill A CD MD KD KD MD CD A ;;
+  # 2026-12-10 (after R32/R33): per-frame compositor trace beside Quill (12 crops, traced blocks), then an independent
+  # repeat of the split session in counterbalanced order
+  trace)  TRACE_CFG=$HERE/live/trace_compositor.cfg N_READS=12 ALONE_S=120 session matched_trace_quill A GD SD SD GD A ;;
+  repeat) session matched_split_quill2 A SD GD GD SD SD GD A ;;
+  tr)     TRACE_CFG=$HERE/live/trace_compositor.cfg N_READS=12 ALONE_S=120 session matched_trace_quill A GD SD SD GD A
+          session matched_split_quill2 A SD GD GD SD SD GD A ;;
   all)    push; verify
           V=$HERE/data/compositor/split_verify
           # pass = the forced-split run fails exactly the tests the unsplit run fails (pre-existing f16 x f32 failures)
