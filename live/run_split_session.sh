@@ -9,7 +9,8 @@
 # Every reader condition uses the same server binary (llama-server-opencl-split): the split is off unless the env
 # var is set, and the build differs from llama-server-opencl-prio only by the split code.
 set -u
-MODE=${1:-all}; SERIAL=${SERIAL:?}; export SERIAL
+MODE=${1:-all}
+if [ "$MODE" != analyse ]; then SERIAL=${SERIAL:?}; fi; SERIAL=${SERIAL:-none}; export SERIAL
 A="$HOME/qwen/phone_bench/adbq -s $SERIAL"
 R=/data/local/tmp/edb; K=$R/kprof; LOC=$HOME/qwen/phone_bench/questcap_captures/pilot2/loc
 LL=$HOME/llama.cpp
@@ -20,15 +21,21 @@ QAPP=${QACT%%/*}
 export E2E_ADB=$HOME/qwen/phone_bench/adbq APP=$QAPP MATCHED_BIN=llama-server-opencl-split SPLIT_MS=${SPLIT_MS:-2.5}
 ts() { date +%T; }
 
-$A get-state > /dev/null 2>&1 || { echo "$(ts) ABORT: headset not reachable"; exit 2; }
-$A shell "am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null"
+if [ "$MODE" = analyse ]; then :; else
+  $A get-state > /dev/null 2>&1 || { echo "$(ts) ABORT: headset not reachable"; exit 2; }
+  $A shell "am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null"
+fi
 
-quill_front() {
-  if ! $A shell "dumpsys activity activities | grep -m1 topResumedActivity" | grep -q $QAPP; then
-    echo "$(ts) starting Quill"; $A shell "am start -n $QACT" > /dev/null; sleep 60
+DACT=com.meta.samples.discover/com.unity3d.player.UnityPlayerActivity
+
+front() {  # $1 activity: bring it to the front (60 s to settle) or abort
+  local act=$1 app=${1%%/*}
+  if ! $A shell "dumpsys activity activities | grep -m1 topResumedActivity" | grep -q $app; then
+    echo "$(ts) starting $app"; $A shell "am start -n $act" > /dev/null; sleep 60
   fi
-  $A shell "dumpsys activity activities | grep -m1 topResumedActivity" | grep -q $QAPP || { echo "$(ts) ABORT: Quill not in front"; exit 3; }
+  $A shell "dumpsys activity activities | grep -m1 topResumedActivity" | grep -q $app || { echo "$(ts) ABORT: $app not in front"; exit 3; }
 }
+quill_front() { front $QACT; }
 
 push() {
   echo "$(ts) pushing split build"
@@ -69,20 +76,41 @@ d.sort(); print(f'    {len(d)} dispatches, total {sum(d):.0f} ms, max {d[-1]:.1f
   done
 }
 
-session() {  # $1 name, $2.. order
+session() {  # $1 name, $2.. order; app = $SACT (default Quill)
   name=$1; shift
-  quill_front
-  ACT=$QACT setsid nohup $HERE/live/keep_front.sh $OUTM/$name.log > $OUTM/${name}_keep_front.log 2>&1 &
-  (cd $HERE/bench && python3 matched_gpu.py $name "$@") 2>&1 | tee $OUTM/$name.log
+  local act=${SACT:-$QACT}
+  if [ -e $OUTM/$name ]; then echo "$(ts) SKIP $name: $OUTM/$name exists (move it away to rerun)"; return; fi
+  front $act
+  ACT=$act setsid nohup $HERE/live/keep_front.sh $OUTM/$name.log > $OUTM/${name}_keep_front.log 2>&1 &
+  (cd $HERE/bench && APP=${act%%/*} python3 matched_gpu.py $name "$@") 2>&1 | tee $OUTM/$name.log
   echo "SESSION_END" >> $OUTM/$name.log
   mkdir -p $HERE/data/compositor/$name
-  cp $OUTM/$name/* $OUTM/$name.log $OUTM/${name}_keep_front.log $HERE/data/compositor/$name/ 2>/dev/null
+  # raw .pftrace files (~0.5-0.7 GB per traced block) stay in $OUTM/$name; compositor_trace.py writes the slice CSV
+  find $OUTM/$name -maxdepth 1 -type f ! -name '*.pftrace' -exec cp {} $HERE/data/compositor/$name/ \;
+  cp $OUTM/$name.log $OUTM/${name}_keep_front.log $HERE/data/compositor/$name/ 2>/dev/null
   gzip -f $HERE/data/compositor/$name/vrapi.log 2>/dev/null
+  # analyse in the background (server CPU only) so the next session starts on time
+  setsid nohup $HERE/live/run_split_session.sh analyse $name > $OUTM/${name}_analysis.txt 2>&1 &
+}
+
+analyse() {  # $1 name: block stats, crop-paired contrasts, per-slice compositor analysis (if traced)
+  local name=$1 D=$OUTM/$1 C=$HERE/data/compositor/$1 PY=$HOME/miniconda3/envs/llm/bin/python
+  echo "== matched_eval $name"; $PY $HERE/live/matched_eval.py $D
+  case $name in
+    *split*) echo "== paired vs GD/GL"; $PY $HERE/live/matched_paired.py $C GD SD; $PY $HERE/live/matched_paired.py $C GL SL ;;
+    *disc*)  echo "== paired vs GD"; $PY $HERE/live/matched_paired.py $C GD CD GL CL ;;
+  esac
+  if ls $D/trace_b*.pftrace > /dev/null 2>&1; then
+    echo "== compositor_trace $name"; $PY $HERE/live/compositor_trace.py $D
+    cp $D/compositor_slices.csv.gz $HERE/data/compositor/$name/ 2>/dev/null
+  fi
+  echo "ANALYSIS_DONE"
 }
 
 mkdir -p $OUTM
 case $MODE in
   verify) push; verify ;;
+  analyse) analyse ${2:?name}; exit 0 ;;
   main)   session matched_split_quill A GD SD SD GD GD SD A ;;
   h1)     session matched_ub_quill A CD MD KD KD MD CD A ;;
   # 2026-12-10 (after R32/R33): per-frame compositor trace beside Quill (12 crops, traced blocks), then an independent
@@ -91,6 +119,22 @@ case $MODE in
   repeat) session matched_split_quill2 A SD GD GD SD SD GD A ;;
   tr)     TRACE_CFG=$HERE/live/trace_compositor.cfg N_READS=12 ALONE_S=120 session matched_trace_quill A GD SD SD GD A
           session matched_split_quill2 A SD GD GD SD SD GD A ;;
+  # 2026-12-11 queue (after R34): full-block compositor traces.
+  # t1    : original vs split GPU encoder beside Quill, traced, same order as the main split session (~1.4 h)
+  # t1low : same at low context priority (~1.4 h; optional)
+  # t2    : independent repeat of the Discover placement/priority session, traced, same order and binary as
+  #         matched_disc (~1.7 h)
+  # tomorrow : t1 then t2 (~3.2 h); t1low runs only if TOMORROW_LOW=1
+  t1)     TRACE_CFG=$HERE/live/trace_compositor.cfg session matched_split_trace_quill A GD SD SD GD GD SD A ;;
+  t1low)  TRACE_CFG=$HERE/live/trace_compositor.cfg session matched_split_trace_low_quill A GL SL SL GL GL SL A ;;
+  t2)     TRACE_CFG=$HERE/live/trace_compositor.cfg SACT=$DACT MATCHED_BIN=llama-server-opencl-prio \
+            session matched_disc2_trace A GD CD GL CL CL GL CD GD A ;;
+  tomorrow)
+          TRACE_CFG=$HERE/live/trace_compositor.cfg session matched_split_trace_quill A GD SD SD GD GD SD A
+          TRACE_CFG=$HERE/live/trace_compositor.cfg SACT=$DACT MATCHED_BIN=llama-server-opencl-prio \
+            session matched_disc2_trace A GD CD GL CL CL GL CD GD A
+          [ "${TOMORROW_LOW:-0}" = 1 ] && TRACE_CFG=$HERE/live/trace_compositor.cfg \
+            session matched_split_trace_low_quill A GL SL SL GL GL SL A ;;
   all)    push; verify
           V=$HERE/data/compositor/split_verify
           # pass = the forced-split run fails exactly the tests the unsplit run fails (pre-existing f16 x f32 failures)
