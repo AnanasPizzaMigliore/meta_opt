@@ -84,6 +84,13 @@ case $MODE in
   verify) push; verify ;;
   main)   session matched_split_quill A GD SD SD GD GD SD A ;;
   h1)     session matched_ub_quill A CD MD KD KD MD CD A ;;
-  all)    push; verify; session matched_split_quill A GD SD SD GD GD SD A; session matched_ub_quill A CD MD KD KD MD CD A ;;
+  all)    push; verify
+          V=$HERE/data/compositor/split_verify
+          if [ -s $V/tbo_MUL_MAT_split0.0001.log ] && ! grep -q FAIL $V/tbo_MUL_MAT_split0.0001.log && grep -q "tests passed" $V/tbo_MUL_MAT_split0.0001.log; then
+            session matched_split_quill A GD SD SD GD GD SD A
+          else
+            echo "$(ts) GATE: forced-split MUL_MAT tests did not all pass; skipping the split session"
+          fi
+          session matched_ub_quill A CD MD KD KD MD CD A ;;
 esac
 echo "$(ts) ALL_DONE"
