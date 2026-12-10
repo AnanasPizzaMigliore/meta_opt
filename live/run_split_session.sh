@@ -43,6 +43,7 @@ verify() {
   V=$HERE/data/compositor/split_verify; mkdir -p $V
   echo "$(ts) test-backend-ops MUL_MAT, split off / forced on (GGML_OPENCL_SPLIT_MS=0.0001), tiled F32 on"
   for sm in "" 0.0001; do
+    [ -s $V/tbo_MUL_MAT_split${sm:-off}.log ] && grep -q "tests passed" $V/tbo_MUL_MAT_split${sm:-off}.log && { echo "  split=${sm:-off}: already run"; continue; }
     $A shell "cd $R && GGML_OPENCL_A7X_F32_LM_BYPASS=0 ${sm:+GGML_OPENCL_SPLIT_MS=$sm GGML_OPENCL_SPLIT_LOG=1} LD_LIBRARY_PATH=$R ./test-backend-ops-split -o MUL_MAT -b GPUOpenCL 2>&1" \
       > $V/tbo_MUL_MAT_split${sm:-off}.log
     echo "  split=${sm:-off}: $(grep -c 'OK' $V/tbo_MUL_MAT_split${sm:-off}.log) OK, $(grep -c 'FAIL' $V/tbo_MUL_MAT_split${sm:-off}.log) FAIL, $(grep -c 'ggml_opencl: split' $V/tbo_MUL_MAT_split${sm:-off}.log) split ops; $(grep -m1 'tests passed' $V/tbo_MUL_MAT_split${sm:-off}.log)"
@@ -86,7 +87,9 @@ case $MODE in
   h1)     session matched_ub_quill A CD MD KD KD MD CD A ;;
   all)    push; verify
           V=$HERE/data/compositor/split_verify
-          if [ -s $V/tbo_MUL_MAT_split0.0001.log ] && ! grep -q FAIL $V/tbo_MUL_MAT_split0.0001.log && grep -q "tests passed" $V/tbo_MUL_MAT_split0.0001.log; then
+          # pass = the forced-split run fails exactly the tests the unsplit run fails (pre-existing f16 x f32 failures)
+          fails() { grep 'FAIL$' $1 | grep -o 'MUL_MAT(.*)' | sort; }
+          if grep -q "tests passed" $V/tbo_MUL_MAT_split0.0001.log 2>/dev/null && [ "$(fails $V/tbo_MUL_MAT_split0.0001.log)" = "$(fails $V/tbo_MUL_MAT_splitoff.log)" ]; then
             session matched_split_quill A GD SD SD GD GD SD A
           else
             echo "$(ts) GATE: forced-split MUL_MAT tests did not all pass; skipping the split session"
