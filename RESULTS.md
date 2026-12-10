@@ -702,3 +702,27 @@ ne11/ne12. Built 2026-12-10 into build-android-opencl (server, mtmd-cli, test-ba
 build-android-opencl-prof; the previous binaries are kept in ~/llama.cpp/.bin_backup_20261210/. Headset session
 script: `live/run_split_session.sh [verify|main|h1|all]`; `bench/matched_gpu.py` conditions S (split), M/K (CPU
 encoder, -ub 128 / -ub 32). Not yet run (tunnel down).
+
+### Split-dispatch GPU encoder beside Quill (2026-12-10, `data/compositor/matched_split_quill/`)
+
+`live/run_split_session.sh all`, `bench/matched_gpu.py` with MATCHED_BIN=llama-server-opencl-split; order
+A GD SD SD GD GD SD A; G = original GPU encoder, S = same binary with GGML_OPENCL_SPLIT_MS=2.5; 24 crops per block,
+one every 25 s. All 8 blocks valid, keeper never intervened. Verification (`data/compositor/split_verify/`):
+test-backend-ops MUL_MAT 1571/1575 with the split off and with it forced on every eligible op (333 split ops); the
+same 4 f16 x f32 tests fail in both (kernels the split does not touch). Kernel profile beside Quill: small crop
+max dispatch 57.4 -> 8.9 ms, time in dispatches > 3.5 ms 1052 -> 212 ms; large crop 597 -> 99 ms (softmax and Q8_0
+GEMMs are not split), 11008 -> 2081 ms; total GPU time +1 %; same answers.
+
+| Block | Cond | Tears/min | Stale % | Median read (s) |
+|---|---|---|---|---|
+| 1 | A | 0.8 | 0.0 | - |
+| 2 / 5 / 6 | GD | 33.5 / 33.6 / 32.8 | 32.3 / 32.6 / 32.5 | 4.32 / 4.30 / 4.33 |
+| 3 / 4 / 7 | SD | 15.7 / 17.8 / 18.2 | 36.4 / 36.9 / 36.4 | 4.36 / 4.44 / 4.36 |
+| 8 | A | 0.6 | 0.0 | - |
+
+Identical answers for all 24 crops in all 6 reader blocks. Tears per read (credited over the read, mean of 3 blocks),
+crop-paired SD - GD, product of 10,000 crop resamples: small crops (<300 tok., 13) 4.1 -> 4.2, +0.1 [-0.5, 0.7];
+large (11) 24.7 -> 10.1, -14.6 [-25.6, -4.2] (-59 %); all 24: 13.5 -> 6.9, -6.6 [-12.6, -1.4] (-49 %). Prompt-phase
+tears/s, large crops 2.44 -> 0.85; Preempt/s unchanged (277 -> 290). So bounding the attention dispatches halves the
+logged tears at no read-time cost, entirely on large crops (dispatches of hundreds of ms); splitting 57 ms dispatches
+of small crops changed nothing.
