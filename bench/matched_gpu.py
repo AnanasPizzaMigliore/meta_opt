@@ -6,6 +6,7 @@ reads; seeded sample) at the same arrival times (one every PERIOD_S seconds from
 model, task-vocabulary output head, prompt order and stop rule. Only two things vary:
   encoder placement   G = vision encoder on the GPU (tiled kernel), C = on the CPU (--no-mmproj-offload, 4 threads)
   GPU context priority  D = default, L = low (cl_qcom_priority_hint via GGML_OPENCL_CONTEXT_PRIORITY=low)
+  (added 2026-12-10) S = GPU encoder with split dispatches; M / K = CPU encoder with -ub 128 / -ub 32 (see CONF)
 A = app alone (server stopped). No OCR runs. Default order A GD CD GL CL CL GL CD GD A (counterbalanced).
 A read that arrives while the previous one runs waits (its queueing is logged); the block ends after its last read
 returns, but not before PERIOD_S * N_READS seconds, so every reader block does the same work.
@@ -42,11 +43,18 @@ WORK = Path(os.environ.get("META_OPT_WORK", Path.home()))
 LOC = WORK / "qwen/phone_bench/questcap_captures/pilot2/loc"
 OUT = WORK / "qwen/phone_bench/dvfs/revision/matched"
 R = sb.R
+SPLIT_MS = os.environ.get("SPLIT_MS", "2.5")
 CONF = {  # same model, head, prompt order and stop rule; only encoder placement and priority differ
     "G": (sb.TV, eb.BYPASS, ""),
     "C": (sb.TV, eb.BYPASS, "--no-mmproj-offload"),
+    # 2026-12-10 additions (need MATCHED_BIN=llama-server-opencl-split, built with GGML_OPENCL_SPLIT_MS support):
+    # S = GPU encoder, its long attention matmuls enqueued as ~SPLIT_MS ms dispatches (same kernels, same results)
+    "S": (sb.TV, eb.BYPASS + " GGML_OPENCL_SPLIT_MS=" + SPLIT_MS, ""),
+    # M / K = CPU encoder, language-model prefill in 128- / 32-token batches (bounds each LM kernel)
+    "M": (sb.TV, eb.BYPASS, "--no-mmproj-offload -ub 128"),
+    "K": (sb.TV, eb.BYPASS, "--no-mmproj-offload -ub 32"),
 }
-PRIO_BIN = "llama-server-opencl-prio"
+PRIO_BIN = os.environ.get("MATCHED_BIN", "llama-server-opencl-prio")
 
 
 def crops():

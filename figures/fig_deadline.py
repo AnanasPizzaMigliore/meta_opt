@@ -68,7 +68,7 @@ lo, hi = np.percentile(bs, [2.5, 97.5], axis=0)
 bx.fill_between(T, lo, hi, step="post", color=BLUE, alpha=0.18, lw=0)
 bx.step(T, D.sum(0), where="post", color=BLUE, lw=LW_MAIN)
 bx.axhline(0, color=INK2, lw=0.6)
-bx.set_ylabel("Diff. (clips)")
+bx.set_ylabel("Cross-check \u2212\nOCR rep. (clips)")
 bx.set_xlabel("Deadline after the first frame (s)")
 panel_title(bx, "b", "Cross-check minus OCR repeat, pointwise 95% band")
 bx.set_xlim(0, 45)
@@ -78,6 +78,6 @@ ax.text(12.4, 1.5, "nominal clip end", fontsize=6, color=INK2, va="bottom")
 fig.align_ylabels()
 OUT = "deadline3" if THREE else "deadline"
 fig.savefig(ROOT / f"{OUT}.pdf"); fig.savefig(ROOT / f"{OUT}.png", dpi=300)
-for t in (10, 20, 30, 45):
+for t in (10, 12, 20, 30, 45):
     i = int(t / 0.25); print(t, {n: int(cum(r, ('correct',))[i]) for n, r in R.items()}, "diff", int(D.sum(0)[i]), [lo[i], hi[i]])
 print("band below zero at", list(T[hi < 0]), "; above zero at", list(T[lo > 0]))

@@ -673,3 +673,32 @@ valid). Both sessions pooled (four blocks per rule, 88 dated decisions; no false
 Paired by product (bootstrap over 17 products, both sessions): delayed fallback vs OCR repeat +2 [-2, +7] by 20 s,
 +5 [0, +11] at the end (strict +5 [0, +11]); delayed fallback vs cross-check +5 [0, +14] by 20 s, +1 [0, +3] at the
 end; OCR-first race vs OCR repeat +4 [0, +10] by 12 s, +4 [0, +9] at the end.
+
+## Phase-resolved tears, tears per read, and the split-dispatch encoder (2026-12-10)
+
+Correction: the 3 wrong Quill OCR-first/cross-check dates (clip p026_d, 2026-11-23 for 2026-11-29) are the package's
+printed production date ("23-11-2026 R-26", frame x2/f054; p026 is in `data/real/multidate_products.txt`), read by OCR
+and the VLM on one frame, not a shared misread digit.
+
+`live/matched_phase_tears.py data/compositor/matched_disc data/compositor/matched_toy` credits every one-second VrApi
+sample to the prompt phase, decode phase or idle (no read within 0.5 s) by overlap. Discover (72 Hz), tears/s:
+prompt <300 tok. GD 1.50, GL 1.70, CD 0.48, CL 0.62; prompt >=300 GD 7.94, GL 5.26, CD 0.37, CL 0.40; decode 0.6-2.3
+in every condition (paired GPU-CPU encoder, decode: GD-CD +0.25 [-0.28, 0.74], GL-CL -0.33 [-0.68, 0.02]; prompt
++4.25 [2.17, 6.52] and +2.98 [1.78, 4.31]); idle 0.01-0.03. Toybox (90 Hz) decode 1.8-4.4, also no placement
+difference. Tears per read (credited over the read), Discover small/large: GD 4.6/98.2, GL 5.2/83.4, CD 3.4/12.2,
+CL 4.4/13.6; Toybox GD 4.7/99.4, GL 5.1/120.7, CD 4.1/43.0, CL 4.8/39.1. VrApi `Preempt` per second: ~163-170
+outside reads (Discover), 258 (GD) / 402 (GL) in large-crop prompt phases, 176-195 with the CPU encoder, 240-440 in
+decode; Toybox ~205 idle. The counter is undocumented; it rises with GPU work and more at low priority.
+
+Kernel profile (data/kprof, idle): the long encoder dispatches are `kernel_mul_mat_f32_f32` (attention x V; the
+tiled kernel needs ne00 % 16 == 0 and 1020/3960 tokens are not) at 72 ms (1,020 tokens) / 760 ms (3,960), 57 % / 63 %
+of encoder time; then the tiled QK^T (12 / 169 ms), softmax (4 / 108 ms), Q8_0 GEMMs (11 / 35 ms), F16 patch
+embedding (29 / 118 ms, 2 dispatches).
+
+Split dispatch (llama.cpp, opt-in `GGML_OPENCL_SPLIT_MS=<ms>`): `kernel_mul_mat_f32_f32`, `kernel_mul_mat_f16_f16`
+and `kernel_mul_mm_f32_f32_l4_lm` are enqueued per (head, block of src1 rows) sized by a throughput estimate
+(GMAC/s 11 / 30 / 70, env-overridable) so each dispatch takes ~the target; kernels unchanged, only offsets and
+ne11/ne12. Built 2026-12-10 into build-android-opencl (server, mtmd-cli, test-backend-ops) and
+build-android-opencl-prof; the previous binaries are kept in ~/llama.cpp/.bin_backup_20261210/. Headset session
+script: `live/run_split_session.sh [verify|main|h1|all]`; `bench/matched_gpu.py` conditions S (split), M/K (CPU
+encoder, -ub 128 / -ub 32). Not yet run (tunnel down).
