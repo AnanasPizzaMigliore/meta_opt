@@ -1,0 +1,73 @@
+clip	rule	answer	decision_ms	examined	vlm_calls	last_frame_idx
+#	r00	matched	start_epoch_ms	1796907585423
+#	r00	matched	0	7385	vlm	7385
+r00	matched	2027-05-02	8145	1	1	0
+#	r01	matched	start_epoch_ms	1796907610625
+#	r01	matched	0	4193	vlm	4193
+r01	matched	2027-05-06	5155	1	1	0
+#	r02	matched	start_epoch_ms	1796907635419
+#	r02	matched	0	29968	vlm	29968
+r02	matched	2026-12-01	30724	1	1	0
+#	r03	matched	start_epoch_ms	1796907666219
+#	r03	matched	0	4332	vlm	4332
+r03	matched	2026-12-08	10888	1	1	0
+#	r04	matched	start_epoch_ms	1796907685420
+#	r04	matched	0	4063	vlm	4063
+r04	matched	2027-03-04	4820	1	1	0
+#	r05	matched	start_epoch_ms	1796907710498
+#	r05	matched	0	7148	vlm	7148
+r05	matched	2028-03-18	7983	1	1	0
+#	r06	matched	start_epoch_ms	1796907735384
+#	r06	matched	0	4208	vlm	4208
+r06	matched	2026-11-25	4929	1	1	0
+#	r07	matched	start_epoch_ms	1796907760496
+#	r07	matched	0	21999	vlm	21999
+r07	matched	2028-07-24	22832	1	1	0
+#	r08	matched	start_epoch_ms	1796907785459
+#	r08	matched	0	4081	vlm	4081
+r08	matched	2026-11-25	4877	1	1	0
+#	r09	matched	start_epoch_ms	1796907810595
+#	r09	matched	0	4464	vlm	4464
+r09	matched	2026-12-08	5396	1	1	0
+#	r10	matched	start_epoch_ms	1796907835520
+#	r10	matched	0	32037	vlm	32037
+r10	matched	2026-12-01	32894	1	1	0
+#	r11	matched	start_epoch_ms	1796907868426
+#	r11	matched	0	3969	vlm	3969
+r11	matched	2026-11-30	12732	1	1	0
+#	r12	matched	start_epoch_ms	1796907885712
+#	r12	matched	0	32294	vlm	32294
+r12	matched	2028-07-24	33343	1	1	0
+#	r13	matched	start_epoch_ms	1796907918789
+#	r13	matched	0	3950	vlm	3950
+r13	matched	2027-01-23	13076	1	1	0
+#	r14	matched	start_epoch_ms	1796907936424
+#	r14	matched	0	32160	vlm	32160
+r14	matched	2026-11-29	33921	1	1	0
+#	r15	matched	start_epoch_ms	1796907970164
+#	r15	matched	0	31945	vlm	31945
+r15	matched	2027-10-??	42446	1	1	0
+#	r16	matched	start_epoch_ms	1796908003364
+#	r16	matched	0	12307	vlm	12307
+r16	matched	2027-09-??	31008	1	1	0
+#	r17	matched	start_epoch_ms	1796908016870
+#	r17	matched	0	3350	vlm	3350
+r17	matched	none	10557	1	1	0
+#	r18	matched	start_epoch_ms	1796908036286
+#	r18	matched	0	31244	vlm	31244
+r18	matched	none	32867	1	1	0
+#	r19	matched	start_epoch_ms	1796908069174
+#	r19	matched	0	32079	vlm	32079
+r19	matched	2028-07-24	41590	1	1	0
+#	r20	matched	start_epoch_ms	1796908102088
+#	r20	matched	0	5857	vlm	5857
+r20	matched	2027-06-??	23282	1	1	0
+#	r21	matched	start_epoch_ms	1796908111151
+#	r21	matched	0	32649	vlm	32649
+r21	matched	2026-12-01	34137	1	1	0
+#	r22	matched	start_epoch_ms	1796908144574
+#	r22	matched	0	19487	vlm	19487
+r22	matched	2027-01-09	29398	1	1	0
+#	r23	matched	start_epoch_ms	1796908165311
+#	r23	matched	0	3999	vlm	3999
+r23	matched	2026-11-30	9647	1	1	0

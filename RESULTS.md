@@ -715,14 +715,44 @@ GEMMs are not split), 11008 -> 2081 ms; total GPU time +1 %; same answers.
 
 | Block | Cond | Tears/min | Stale % | Median read (s) |
 |---|---|---|---|---|
-| 1 | A | 0.8 | 0.0 | - |
-| 2 / 5 / 6 | GD | 33.5 / 33.6 / 32.8 | 32.3 / 32.6 / 32.5 | 4.32 / 4.30 / 4.33 |
-| 3 / 4 / 7 | SD | 15.7 / 17.8 / 18.2 | 36.4 / 36.9 / 36.4 | 4.36 / 4.44 / 4.36 |
-| 8 | A | 0.6 | 0.0 | - |
+| 1 | A | 0.8 | 0.03 | - |
+| 2 / 5 / 6 | GD | 33.7 / 33.8 / 32.8 | 26.24 / 26.21 / 26.13 | 4.13 / 4.15 / 4.15 |
+| 3 / 4 / 7 | SD | 15.6 / 17.9 / 18.1 | 28.70 / 29.08 / 28.67 | 4.15 / 4.20 / 4.15 |
+| 8 | A | 0.6 | 0.02 | - |
 
+(Block numbers from `live/matched_eval.py`; an earlier version of this table, written from a quick inline script, gave
+stale 32-37 % and median reads 4.30-4.44 s and is superseded.)
 Identical answers for all 24 crops in all 6 reader blocks. Tears per read (credited over the read, mean of 3 blocks),
-crop-paired SD - GD, product of 10,000 crop resamples: small crops (<300 tok., 13) 4.1 -> 4.2, +0.1 [-0.5, 0.7];
-large (11) 24.7 -> 10.1, -14.6 [-25.6, -4.2] (-59 %); all 24: 13.5 -> 6.9, -6.6 [-12.6, -1.4] (-49 %). Prompt-phase
-tears/s, large crops 2.44 -> 0.85; Preempt/s unchanged (277 -> 290). So bounding the attention dispatches halves the
-logged tears at no read-time cost, entirely on large crops (dispatches of hundreds of ms); splitting 57 ms dispatches
+crop-paired SD - GD, 10,000 crop resamples: small crops (<300 tok., 13) 4.1 -> 4.2, +0.1 [-0.5, 0.7];
+large (11) 24.7 -> 10.1, -14.6 [-25.7, -4.0] (-59 %); all 24: 13.5 -> 6.9, -6.6 [-12.8, -1.5] (-49 %). Prompt-phase
+tears/s, large crops 2.44 -> 0.85; Preempt/s unchanged (277 -> 290). Stale refreshes per read: all 24 402 -> 455,
++53 [21, 94] (+13 %), large +117 [65, 184] (+16 %), small -0.8 [-4.0, 3.0]; mean read large 12.24 -> 13.15 s, small
+3.01 -> 3.01 s. So bounding the attention dispatches halves the
+logged tears but makes 13 % more refreshes stale and large reads 0.9 s slower (`live/matched_paired.py`), entirely on large crops (dispatches of hundreds of ms); splitting 57 ms dispatches
 of small crops changed nothing.
+
+### Prefill batch size with the encoder on the CPU, beside Quill (H1, 2026-12-10, `data/compositor/matched_ub_quill/`)
+
+`live/run_split_session.sh h1`: order A CD MD KD KD MD CD A; C = encoder on CPU (`--no-mmproj-offload`), default
+prefill batch (-ub 512); M = -ub 128; K = -ub 32; LM on the GPU, BYPASS=0, same 24 crops. All 8 blocks valid; identical
+answers for all 24 crops in all 6 reader blocks.
+
+| Block | Cond | Tears/min | Stale % | Median read (s) |
+|---|---|---|---|---|
+| 1 / 8 | A | 0.6 / 0.6 | 0.03 / 0.02 | - |
+| 2 / 7 | CD (-ub 512) | 12.1 / 10.2 | 12.99 / 13.04 | 6.91 / 6.92 |
+| 3 / 6 | MD (-ub 128) | 9.6 / 10.8 | 14.64 / 14.63 | 7.27 / 7.26 |
+| 4 / 5 | KD (-ub 32) | 5.6 / 5.7 | 25.01 / 24.96 | 9.03 / 9.04 |
+
+Crop-paired, per read (mean of 2 blocks), 10,000 crop resamples:
+- MD - CD: tears small 3.7 -> 2.5, -1.2 [-1.8, -0.6]; large 5.3 -> 5.7, +0.4 [-0.5, 1.5]; all -0.5 [-1.1, 0.2];
+  stale all 180 -> 207, +26 [20, 33] (+15 %); mean read 14.95 -> 15.38 s.
+- KD - CD: tears small -2.1 [-2.9, -1.2] (-57 %); large 5.3 -> 3.1, -2.2 [-2.8, -1.5] (-41 %, 11/11 lower); all
+  4.4 -> 2.3, -2.1 [-2.7, -1.6] (-48 %); stale all 180 -> 399, +219 [166, 273] (+121 %); mean read 14.95 -> 18.02 s.
+- Phase credit (live/matched_phase_tears.py): prompt-phase tears/s, large crops 0.20 (CD) / 0.18 (MD) / 0.08 (KD);
+  Preempt/s ~290 in every cell.
+
+Reading: shorter GPU dispatches (split encoder attention; smaller LM prefill batches) let the compositor in on time
+and halve the logged tears, but the app gets fewer frames (stale up 13 % for the split, 121 % for -ub 32) and reads
+slow. Bounding dispatch length moves the display cost from compositor misses to app frames rather than removing it.
+Paper: new paragraph + Table 5 (tab:split) in Sec. 6, abstract, contribution 1, Sec. 7, limitations (2026-12-10).
