@@ -88,7 +88,7 @@ case $MODE in
   all)    push; verify
           V=$HERE/data/compositor/split_verify
           # pass = the forced-split run fails exactly the tests the unsplit run fails (pre-existing f16 x f32 failures)
-          fails() { grep 'FAIL$' $1 | grep -o 'MUL_MAT(.*)' | sort; }
+          fails() { sed 's/\x1b\[[0-9;]*m//g' $1 | grep 'FAIL$' | grep -o 'MUL_MAT(.*)' | sort; }
           if grep -q "tests passed" $V/tbo_MUL_MAT_split0.0001.log 2>/dev/null && [ "$(fails $V/tbo_MUL_MAT_split0.0001.log)" = "$(fails $V/tbo_MUL_MAT_splitoff.log)" ]; then
             session matched_split_quill A GD SD SD GD GD SD A
           else
