@@ -43,7 +43,7 @@ verify() {
   V=$HERE/data/compositor/split_verify; mkdir -p $V
   echo "$(ts) test-backend-ops MUL_MAT, split off / forced on (GGML_OPENCL_SPLIT_MS=0.0001), tiled F32 on"
   for sm in "" 0.0001; do
-    $A shell "cd $R && GGML_OPENCL_A7X_F32_LM_BYPASS=0 ${sm:+GGML_OPENCL_SPLIT_MS=$sm GGML_OPENCL_SPLIT_LOG=1} LD_LIBRARY_PATH=$R ./test-backend-ops-split -o MUL_MAT -b OpenCL 2>&1" \
+    $A shell "cd $R && GGML_OPENCL_A7X_F32_LM_BYPASS=0 ${sm:+GGML_OPENCL_SPLIT_MS=$sm GGML_OPENCL_SPLIT_LOG=1} LD_LIBRARY_PATH=$R ./test-backend-ops-split -o MUL_MAT -b GPUOpenCL 2>&1" \
       > $V/tbo_MUL_MAT_split${sm:-off}.log
     echo "  split=${sm:-off}: $(grep -c 'OK' $V/tbo_MUL_MAT_split${sm:-off}.log) OK, $(grep -c 'FAIL' $V/tbo_MUL_MAT_split${sm:-off}.log) FAIL, $(grep -c 'ggml_opencl: split' $V/tbo_MUL_MAT_split${sm:-off}.log) split ops; $(grep -m1 'tests passed' $V/tbo_MUL_MAT_split${sm:-off}.log)"
   done
