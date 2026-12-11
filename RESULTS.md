@@ -816,3 +816,6 @@ Discover vs Quill (98 vs 25 tears per large read): longer waits beside Discover 
 start of Quill's first alone block), PLS=0 throughout, battery 30-39 C.
 Paper: `main_v2026-12-11b_replication.tex` (Table 3 = split, pooled; Table 4 = traces, replacing the VrApi
 prompt-second table; Figure 2(b) = alone / original / split; fix map pools both sessions).
+- 2026-12-11: same one-second lag fixed in `live/compositor_split.py` (default `VRAPI_SHIFT=1`). Live-loop Discover
+  cross-check: 73.7-79.0 % of refreshes stale while a read is in flight (was 73.2-78.1 %), in flight 116-141 s per
+  10-min block; the paper's "a fifth of the time ... three quarters stale" stands.

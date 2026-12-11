@@ -18,7 +18,11 @@ def iv(tsv, kind):
         elif len(f) > 6 and f[0] == "#" and f[5] == kind and f[1] in start:
             e = start[f[1]] + float(f[4]); out.append((e - float(f[6]), e))
     return out
-def hit(t, ivs): return any(a < t and t - 1000 < b for a, b in ivs)
+# A VrApi line stamped t reports the second (t-2, t-1] (checked against per-frame compositor traces), so it counts as
+# "in flight" when a read overlaps that second (2026-12-11; before, (t-1, t]: in-flight stale shares change by <= 1.5
+# points on comp_full1/comp_full1b/comp_prio1). VRAPI_SHIFT=0 restores the old window.
+SH = 1000 * float(os.environ.get("VRAPI_SHIFT", "1"))
+def hit(t, ivs): t = t - SH; return any(a < t and t - 1000 < b for a, b in ivs)
 print(f"{'blk':>3} {'c':1} {'stale%':>6} {'tears/min':>9} {'worst':>5} | stale% / tears/s in  VLM-s | OCR-only-s | neither  | appGPU% CPU% | clips reads med-read")
 for row in [l.rstrip('\n').split('\t') for l in open(os.path.join(D, 'blocks.tsv'))][1:]:
     b, c, t0, t1 = int(row[0]), row[1], float(row[2]), float(row[3])
