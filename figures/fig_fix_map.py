@@ -57,8 +57,9 @@ ymax = y - 1.0
 COLS = [("Tears / min", "compositor", True, (4, 250), [5, 20, 100]),
         ("Stale (%)", "app refreshes", False, (-2, 32), [0, 10, 20, 30]),
         ("Read (s)", "reader, median", False, (2.6, 10.2), [3, 6, 9])]
-fig, axs = plt.subplots(1, 3, figsize=(COL_W, 4.1), sharey=True, gridspec_kw={"wspace": 0.14})
-fig.subplots_adjust(left=0.335, right=0.985, top=0.9, bottom=0.135)
+H = 4.75                                      # figure height (in); margins below keep fixed absolute sizes
+fig, axs = plt.subplots(1, 3, figsize=(COL_W, H), sharey=True, gridspec_kw={"wspace": 0.14})
+fig.subplots_adjust(left=0.335, right=0.985, top=1 - 0.41 / H, bottom=0.55 / H)
 for j, (ax, (title, who, logx, xl, ticks)) in enumerate(zip(axs, COLS)):
     if logx:
         ax.set_xscale("log")
@@ -78,8 +79,8 @@ for j, (ax, (title, who, logx, xl, ticks)) in enumerate(zip(axs, COLS)):
         if not small:
             ax.annotate("", xy=(b, yy), xytext=(a, yy),
                         arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4, mutation_scale=7, shrinkA=2.8, shrinkB=2.4))
-        ax.plot([a], [yy], "o", ms=5.0, mfc="white", mec=INK2, mew=0.9, zorder=4)
-        ax.plot([b], [yy], "o", ms=5.0, color=col, mec="white", mew=0.6, zorder=5)
+        ax.plot([a], [yy], "o", ms=5.5, mfc="white", mec=INK2, mew=0.9, zorder=4)
+        ax.plot([b], [yy], "o", ms=5.5, color=col, mec="white", mew=0.6, zorder=5)
         txt = "\u00b10%" if abs(ch) < 0.005 else f"{100 * ch:+.0f}%".replace("-", "\u2212")
         xm = np.sqrt(a * b) if logx else (a + b) / 2          # label centred above the arrow
         ax.text(xm, yy - 0.36, txt, ha="center", va="bottom", fontsize=7, color=INK)
@@ -93,9 +94,9 @@ for ax in axs:
     for g, yy in gy.items():
         if min(yy) > 0:
             ax.axhline(min(yy) - 0.875, color=GRID, lw=0.6, zorder=0)
-h1, = axs[2].plot([], [], "o", ms=4.2, mfc="white", mec=INK2, mew=0.9)
-h2, = axs[2].plot([], [], "o", ms=4.2, color=BLUE, mec="white")
-h3, = axs[2].plot([], [], "o", ms=4.2, color=ORANGE, mec="white")
+h1, = axs[2].plot([], [], "o", ms=5.2, mfc="white", mec=INK2, mew=0.9)
+h2, = axs[2].plot([], [], "o", ms=5.2, color=BLUE, mec="white")
+h3, = axs[2].plot([], [], "o", ms=5.2, color=ORANGE, mec="white")
 fig.legend([h1, h2, h3], ["reference reader", "fix: cost falls", "fix: cost rises"], loc="lower center", ncol=3,
            fontsize=7.2, handletextpad=0.2, columnspacing=0.8, bbox_to_anchor=(0.58, -0.005))
 OUT = "fix_map"

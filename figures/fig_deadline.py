@@ -44,18 +44,26 @@ clips = sorted(set.intersection(*[set(r) for r in R.values()]))
 T = np.arange(0, 45.01, 0.25)
 cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in clips) for t in T])
 
-fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 3.1), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
+plt.rcParams["savefig.bbox"] = "standard"                  # exact column width: text prints at its true size
+fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 3.1), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.34})
+fig.subplots_adjust(left=0.115, right=0.975, top=0.935, bottom=0.115)
 sty = {"Cross-check (VLM+OCR)": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
        "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX),
        "OCR-first (traces)": (INK, (0, (1, 1)), LW_MAIN), "VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX)}
+short = {"Cross-check (VLM+OCR)": "Cross-check"}
+ends = []
 for name, r in R.items():
     col, ls, lw = sty[name]
     y = cum(r, ("correct",)); bad = sum(r[c][0] in ("wrong", "false") for c in clips)
-    ax.step(T, y, where="post", color=col, ls=ls, lw=lw, label=f"{name[0].upper() + name[1:]} ({bad} err.)")
+    ax.step(T, y, where="post", color=col, ls=ls, lw=lw)
+    ends.append((y[-1], short.get(name, name), bad, col, ls, lw))
+from matplotlib.lines import Line2D
+hs = [Line2D([], [], color=col, ls=ls, lw=lw) for _, _, _, col, ls, lw in ends]
+ax.legend(hs, [f"{lab}, {bad} err." for _, lab, bad, *_ in ends], loc="upper left", bbox_to_anchor=(0.0, 1.0),
+          fontsize=7, handlelength=2.0, borderaxespad=0.3, labelspacing=0.3, frameon=True, facecolor="white",
+          edgecolor="none", framealpha=1, borderpad=0.3)
 ax.set_ylabel("Correct dates")
-ax.legend(loc="upper left", fontsize=6.5, ncol=2, handlelength=1.8, borderaxespad=0.2, labelspacing=0.25,
-          columnspacing=0.9)
-ax.set_ylim(0, 80); ax.set_yticks([0, 20, 40, 60])
+ax.set_ylim(0, 60); ax.set_yticks([0, 20, 40, 60])
 panel_title(ax, "a", "Correct dates confirmed by each deadline")
 
 prods = sorted({c.split("_")[0] for c in clips})
@@ -68,13 +76,16 @@ lo, hi = np.percentile(bs, [2.5, 97.5], axis=0)
 bx.fill_between(T, lo, hi, step="post", color=BLUE, alpha=0.18, lw=0)
 bx.step(T, D.sum(0), where="post", color=BLUE, lw=LW_MAIN)
 bx.axhline(0, color=INK2, lw=0.6)
-bx.set_ylabel("Cross-check \u2212\nOCR rep. (clips)")
+bx.set_ylabel("Clips")
+bx.set_yticks([-20, -10, 0, 10]); bx.set_ylim(-21, 13)
+bx.text(44.4, -12.5, "line: difference; band: pointwise 95%", fontsize=6.3, color=INK2, ha="right", va="center")
 bx.set_xlabel("Deadline after the first frame (s)")
-panel_title(bx, "b", "Cross-check minus OCR repeat, pointwise 95% band")
-bx.set_xlim(0, 45)
+panel_title(bx, "b", "Cross-check minus OCR repeat")
+bx.set_xlim(0, 45); bx.set_xticks([0, 10, 20, 30, 40])
 for a_ in (ax, bx):
     a_.axvline(12, color=INK2, lw=0.6, ls=":")
-ax.text(12.4, 1.5, "nominal clip end", fontsize=6, color=INK2, va="bottom")
+    a_.grid(axis="x", visible=False)
+ax.text(12.5, 1.2, "nominal clip end", fontsize=6.3, color=INK2, va="bottom")
 fig.align_ylabels()
 OUT = "deadline3" if THREE else "deadline"
 fig.savefig(ROOT / f"{OUT}.pdf"); fig.savefig(ROOT / f"{OUT}.png", dpi=300)
