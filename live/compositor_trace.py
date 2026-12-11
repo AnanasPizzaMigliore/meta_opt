@@ -75,6 +75,10 @@ for f in sorted(glob.glob(os.path.join(D, "trace_b*_*.pftrace"))):
             scan[(fi, sl)] = ts
     cpu = [x[0] for x in S["SliceCpuStart"]]
     tears = [x[0] for x in S["SliceTear"]]
+    # a SliceTear ends when the late slice's GPU job ends (checked 2026-12-11: median 0 ms, same screen slice in >99 %,
+    # one marker per late slice; it starts 0-4 ms after scanout). Earlier matching at scanout start missed most.
+    tear_end = sorted((x[0] + x[1], x[3]) for x in S["SliceTear"])
+    tear_end_t = [x[0] for x in tear_end]
     reads = [r for r in R if r["block"] == blk]
     late_ts = []
     for k in ("SliceGpu0", "SliceGpu1"):
@@ -85,9 +89,9 @@ for f in sorted(glob.glob(os.path.join(D, "trace_b*_*.pftrace"))):
             j = bisect.bisect_right(cpu, ts) - 1
             wait = (ts - cpu[j]) / 1e6 if j >= 0 and ts - cpu[j] < 20e6 else float("nan")
             margin = (so - (ts + dur)) / 1e6
-            # a SliceTear is emitted at the scanout start of a late slice
-            i = bisect.bisect_left(tears, so - 200_000)
-            marked = i < len(tears) and tears[i] <= so + 200_000
+            e_ = ts + dur
+            i = bisect.bisect_left(tear_end_t, e_ - 200_000)
+            marked = i < len(tear_end_t) and tear_end_t[i] <= e_ + 200_000 and tear_end[i][1] == sl
             check[(margin < 0, marked)] += 1
             if margin < 0:
                 late_ts.append(so)

@@ -819,3 +819,11 @@ prompt-second table; Figure 2(b) = alone / original / split; fix map pools both 
 - 2026-12-11: same one-second lag fixed in `live/compositor_split.py` (default `VRAPI_SHIFT=1`). Live-loop Discover
   cross-check: 73.7-79.0 % of refreshes stale while a read is in flight (was 73.2-78.1 %), in flight 116-141 s per
   10-min block; the paper's "a fifth of the time ... three quarters stale" stands.
+- 2026-12-11 (R35 Codex check): tear-marker matching in `live/compositor_trace.py` fixed. A SliceTear ends when the
+  late slice's GPU job ends (median 0 ms, same screen slice >99 %), starting 0-4 ms after scanout; the old rule
+  (marker at scanout start, +-0.2 ms) matched only ~1/3. With the fix: Discover 5,160 of 5,856 late jobs carry a
+  marker (3 markers on on-time jobs), Quill 1,548 of 1,620. Unmarked late jobs (12 % / 4 %) are all the latest ones:
+  overrun >= ~4.5 ms (p10 4.5-4.7, median 5.8-6.0 ms), while every marked job overran by at most 4.3 ms (half-frame
+  scanout ~6.9 ms). So VrApi tears = late jobs that finish within ~4.4 ms of their scanout start; later ones are not
+  logged as tears (they probably miss the half-frame entirely). Prompt-phase late (marked): Discover GD 2,683 (2,195),
+  GL 2,179 (2,013), CD 389 (368), CL 491 (470); Quill GD 1,069 (1,007), SD 512 (502). Table 4 rates unchanged.
