@@ -827,3 +827,8 @@ prompt-second table; Figure 2(b) = alone / original / split; fix map pools both 
   scanout ~6.9 ms). So VrApi tears = late jobs that finish within ~4.4 ms of their scanout start; later ones are not
   logged as tears (they probably miss the half-frame entirely). Prompt-phase late (marked): Discover GD 2,683 (2,195),
   GL 2,179 (2,013), CD 389 (368), CL 491 (470); Quill GD 1,069 (1,007), SD 512 (502). Table 4 rates unchanged.
+- 2026-12-11 (paper fill, from existing data): split dispatch durations (`data/compositor/split_verify/*_quill.csv.gz`,
+  OpenCL events beside Quill, small p014 and large p034 crop): split attention dispatches median 1.2-1.7 ms, max
+  2.9 ms; share of encoder GPU time in dispatches > 3.5 ms 87-97 % -> 17-18 %; longest remaining = softmax (98.6 ms),
+  quantised products up to 26 ms. Tear bursts (VrApi, per second, reader blocks): Discover repeat GD 81 % of tears in
+  seconds with >= 8 (max 38/s), GL 72 %, CD 11 %; Quill trace session GD 32 % (max 14/s), SD 0 % (max 6/s).

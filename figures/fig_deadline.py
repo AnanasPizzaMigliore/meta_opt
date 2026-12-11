@@ -44,7 +44,7 @@ clips = sorted(set.intersection(*[set(r) for r in R.values()]))
 T = np.arange(0, 45.01, 0.25)
 cum = lambda r, kind: np.array([sum(r[c][0] in kind and r[c][1] <= t for c in clips) for t in T])
 
-fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 2.75), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
+fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 3.1), sharex=True, gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.32})
 sty = {"Cross-check (VLM+OCR)": (BLUE, "-", LW_MAIN), "OCR repeat": (ORANGE, "-", LW_MAIN),
        "tuned OCR only": (INK2, (0, (3, 2)), LW_AUX), "gated VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX),
        "OCR-first (traces)": (INK, (0, (1, 1)), LW_MAIN), "VLM repeat": (AQUA, (0, (5, 1.5, 1, 1.5)), LW_AUX)}

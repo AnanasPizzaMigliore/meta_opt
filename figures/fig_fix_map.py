@@ -37,7 +37,7 @@ FIX = {"GL": ("low priority", INK2, "--"), "CD": ("encoder on CPU", ORANGE, "-")
        "KD": ("32-token batches", AQUA, "-")}   # 3 validated hues + a dashed neutral
 SESS = [("matched_disc,matched_disc2_trace", "Discover", "GD", ["GL", "CD"], "o"), ("matched_toy", "Toybox", "GD", ["GL", "CD"], "s"),
         ("matched_split_quill,matched_split_trace_quill", "Quill", "GD", ["SD"], "D"), ("matched_ub_quill", "Quill, enc. CPU", "CD", ["KD"], "D")]
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(COL_W, 2.95), gridspec_kw={"wspace": 0.42})
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(COL_W, 3.75), gridspec_kw={"wspace": 0.42})
 seen = set()
 for name, app, ref, fixes, mk in SESS:
     v = conds(name)

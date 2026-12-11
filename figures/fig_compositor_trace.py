@@ -27,7 +27,7 @@ reads = [json.loads(l) for l in open(D / "reads.jsonl")]
 r = max((x for x in reads if x["cond"] == "GD"), key=lambda x: (x["prompt_n"], -x["block"]))  # largest crop, first GD block
 a, p, e = r["start_dev_ms"], r["start_dev_ms"] + r["prompt_ms"], r["end_dev_ms"]
 
-fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 2.9), gridspec_kw={"height_ratios": [1.15, 1], "hspace": 0.62})
+fig, (ax, bx) = plt.subplots(2, 1, figsize=(COL_W, 3.2), gridspec_kw={"height_ratios": [1.15, 1], "hspace": 0.62})
 t0 = a - 1500
 sel = [x for x in rows if x["cond"] == "GD" and t0 <= float(x["epoch_ms"]) <= e + 1500]
 t = np.array([(float(x["epoch_ms"]) - a) / 1e3 for x in sel])
