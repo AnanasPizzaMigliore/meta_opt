@@ -1,6 +1,11 @@
 """Crop-paired tears and stale refreshes per read between conditions of one matched session (bench/matched_gpu.py).
 
-  python live/matched_paired.py <session dir> <base cond> <cond> ...
+  python live/matched_paired.py <session dir>[,<session dir>...] <base cond> <cond> ...
+
+Several comma-separated session dirs (same crops) are pooled: each crop is averaged over all their blocks.
+A VrApi line stamped T reports the tears of (T-2, T-1] (checked against per-frame compositor traces,
+live/compositor_trace.py), so it is credited to that second (2026-12-11; before, to (T-1, T]: per-read
+tears change by < 0.5, stale levels by ~10 %, paired differences by < 1 %; set VRAPI_SHIFT=0 for the old crediting).
 
 Per read, VrApi Tear and Stale counts are credited by overlap of each one-second sample with [start, end]; each crop is
 averaged over its blocks per condition; differences are bootstrapped over crops (10,000 resamples, seed 0).
@@ -10,16 +15,18 @@ L = re.compile(r"^\s*(\d+\.\d+).*?FPS=(\d+)/(\d+),.*?Tear=(\d+),.*?Stale=(\d+)")
 def ov(a,b,c,d): return max(0.0, min(b,d)-max(a,c))
 def boot(x,n=10000):
     x=np.asarray(x,float); m=x[np.random.default_rng(0).integers(0,len(x),(n,len(x)))].mean(1); return np.percentile(m,[2.5,97.5])
-D, base, others = sys.argv[1], sys.argv[2], sys.argv[3:]
-S={}
-for l in gzip.open(D+"/vrapi.log.gz","rt",errors="ignore"):
-    m=L.match(l)
-    if m: S[int(round(float(m[1])))]=(int(m[4]),int(m[5]))
-R=[json.loads(l) for l in open(D+"/reads.jsonl")]
-B={int(b.split("\t")[0]) for b in list(open(D+"/blocks.tsv"))[1:] if b.split("\t")[4].strip()=="1"}
+import os
+SH=int(os.environ.get("VRAPI_SHIFT", 1))
+DS, base, others = sys.argv[1].split(","), sys.argv[2], sys.argv[3:]
+S={}; R=[]
+for si,D in enumerate(DS):
+    for l in gzip.open(D+"/vrapi.log.gz","rt",errors="ignore"):
+        m=L.match(l)
+        if m: S[int(round(float(m[1])))-SH]=(int(m[4]),int(m[5]))
+    B={int(b.split("\t")[0]) for b in list(open(D+"/blocks.tsv"))[1:] if b.split("\t")[4].strip()=="1"}
+    R+=[r for r in map(json.loads, open(D+"/reads.jsonl")) if r["block"] in B]
 pc=collections.defaultdict(lambda: collections.defaultdict(list)); sz={}; wall=collections.defaultdict(lambda: collections.defaultdict(list))
 for r in R:
-    if r["block"] not in B: continue
     a=r["start_dev_ms"]/1000; e=r["end_dev_ms"]/1000
     t_=s_=0.0
     for t in range(int(a),int(e)+2):

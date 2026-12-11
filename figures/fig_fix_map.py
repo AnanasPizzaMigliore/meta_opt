@@ -3,7 +3,8 @@
 For each app/session, arrows from the reference reader (encoder on the GPU at default priority; for the prefill-batch
 session, encoder on the CPU with the default 512-token batch) to each fix tested in the same session: low GPU
 priority, encoder on the CPU, split attention dispatches, 32-token prefill batches. x: median read time; y: tears per
-minute (a, log) and stale refreshes (b). Means over a condition's blocks (live/matched_eval.py, per-block lines).
+minute (a, log) and stale refreshes (b). Means over a condition's blocks (live/matched_eval.py, per-block lines); Discover and Quill-split pool the
+two sessions of each (2026-12-10/11).
 
   python figures/fig_fix_map.py
 """
@@ -21,9 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 B = re.compile(r"^\s*(\d+)\s+(\w+)\s+(\d+)\s+([\d.]+)/\s*\S+/\s*\S+\s+\S+/\s*\S+\s+\|\s+([\d.]+)\s+([\d.]+)")
 
 
-def conds(name):
-    out = subprocess.run([sys.executable, str(ROOT / "live/matched_eval.py"), str(ROOT / "data/compositor" / name)],
-                         capture_output=True, text=True).stdout
+def conds(names):   # comma-separated sessions are pooled: mean over all their blocks
+    out = "\n".join(subprocess.run([sys.executable, str(ROOT / "live/matched_eval.py"), str(ROOT / "data/compositor" / n)],
+                                   capture_output=True, text=True).stdout for n in names.split(","))
     acc = {}
     for l in out.splitlines():
         m = B.match(l)
@@ -34,8 +35,8 @@ def conds(name):
 
 FIX = {"GL": ("low priority", INK2, "--"), "CD": ("encoder on CPU", ORANGE, "-"), "SD": ("split dispatches", BLUE, "-"),
        "KD": ("32-token batches", AQUA, "-")}   # 3 validated hues + a dashed neutral
-SESS = [("matched_disc", "Discover", "GD", ["GL", "CD"], "o"), ("matched_toy", "Toybox", "GD", ["GL", "CD"], "s"),
-        ("matched_split_quill", "Quill", "GD", ["SD"], "D"), ("matched_ub_quill", "Quill, enc. CPU", "CD", ["KD"], "D")]
+SESS = [("matched_disc,matched_disc2_trace", "Discover", "GD", ["GL", "CD"], "o"), ("matched_toy", "Toybox", "GD", ["GL", "CD"], "s"),
+        ("matched_split_quill,matched_split_trace_quill", "Quill", "GD", ["SD"], "D"), ("matched_ub_quill", "Quill, enc. CPU", "CD", ["KD"], "D")]
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(COL_W, 2.55), gridspec_kw={"wspace": 0.42})
 seen = set()
 for name, app, ref, fixes, mk in SESS:

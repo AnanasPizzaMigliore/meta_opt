@@ -775,3 +775,44 @@ not in the artifact; `live/compositor_trace.py` derives `compositor_slices.csv.g
 - Reading: the GPU does preempt the 72-760 ms encoder kernels for the compositor, but with up to ~9 ms latency; a
   tear is a half-frame whose compositor job waited past its slack. Figure: figures/fig_compositor_trace.py; summary
   of all fixes: figures/fig_fix_map.py. Paper: Fig. trace + Fig. fixmap, 7 pp (6 + refs) version 2026-12-10j.
+
+## Traced repeat sessions: original vs split beside Quill, and Discover placement/priority (2026-12-11)
+
+`live/run_split_session.sh tomorrow`: `matched_split_trace_quill` (A GD SD SD GD GD SD A) and `matched_disc2_trace`
+(A GD CD GL CL CL GL CD GD A, `llama-server-opencl-prio`, as `matched_disc`), every block traced with
+`live/trace_compositor.cfg`; all 18 blocks valid, answers identical to the first GD block on every crop, no
+keep-front interventions. Analysis: `<OUT>/<name>_analysis.txt` (matched_eval + matched_paired + compositor_trace).
+
+**Replication.** Discover per-block ranges (session 1 -> 2): GD stale 26.2-26.8 -> 26.2-26.3 %, tears/min 116-117 ->
+114-117; CD 10.1-10.7 -> 10.2 %, 18.5-20.8 -> 18.7-21.1; GL 1.6-2.0 -> 1.6 %, 99-101 -> 102-105; CL 0.6-1.2 -> 0.5 %,
+21.0 -> 24.3-25.2 (CL median read 8.4-8.6 -> 7.2-7.3 s). Quill split, large-crop tears/read paired: -14.5
+[-25.5, -4.1] (session 1) and -15.7 [-27.4, -4.4] (session 2); pooled -15.1 [-26.5, -4.3]; stale/read pooled +55
+[23, 95].
+
+**VrApi crediting fixed.** A VrApi line stamped T reports (T-2, T-1] (from the trace alignment); `matched_paired.py`
+credited it to (T-1, T]. Fixed (default `VRAPI_SHIFT=1`; sessions can now be pooled with comma-separated dirs).
+Per-read tears change by < 0.5, stale levels by ~10 %, paired differences by < 1 %. The paper's earlier "decode logs
+0.6-2.3 tears a second" came from this one-second lag (prompt tears credited to the decode that follows): the traces
+show **no late compositor job during decode** in any condition beside either app (0 of 55,819).
+
+**Traces (prompt-phase jobs; late = finished after scanout began).** Trace vs VrApi tears: Discover 5,294 vs 5,308
+(r = 0.92, equal in 87 % of s), Quill 1,541 vs 1,549 (r = 0.91, 92 %).
+
+| app | reader | late /1k | wait p99 | max | late wait median (ms) |
+|---|---|---|---|---|---|
+| Discover | alone | 0.4 | 1.1 | 1.8 | 1.0 |
+| | GD | 59.4 | 11.0 | 12.7 | 7.6 |
+| | GL | 38.8 | 10.6 | 12.8 | 8.1 |
+| | CD | 3.9 | 3.5 | 10.7 | 3.7 |
+| | CL | 4.7 | 3.8 | 10.5 | 4.3 |
+| Quill | alone | 0.1 | 0.9 | 1.2 | 0.8 |
+| | GD | 17.8 | 5.4 | 10.6 | 4.4 |
+| | SD | 7.9 | 4.1 | 8.8 | 2.5 |
+
+98 % of late prompt-phase jobs waited longer than 99 % of alone jobs (both apps); 11 % (Discover) / 2 % (Quill) ran
+longer. Low priority: a third fewer late jobs per prompt second, but a longer prompt phase (tears barely fall).
+Discover vs Quill (98 vs 25 tears per large read): longer waits beside Discover (p99 11.0 vs 5.4 ms); cause unknown
+(GPU 456 vs 545 MHz). Clocks: GPU 456 MHz (Discover) / 545 MHz (Quill) in every reader block (11 s at 492 MHz at the
+start of Quill's first alone block), PLS=0 throughout, battery 30-39 C.
+Paper: `main_v2026-12-11b_replication.tex` (Table 3 = split, pooled; Table 4 = traces, replacing the VrApi
+prompt-second table; Figure 2(b) = alone / original / split; fix map pools both sessions).
