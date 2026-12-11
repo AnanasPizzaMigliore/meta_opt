@@ -1,3 +1,8 @@
+> **Current paper mapping (NOSSDAV draft, 2026-12-11, main_v2026-12-11n):** Table 1 runtime changes, Table 2 matched
+> placement/priority (Discover, Toybox), Table 3 split / prefill batch (Quill), Table 4 compositor traces, Table 5 heavy
+> app (Quill, full loop), Table 6 accuracy (offline + real time); Fig 2 traces, Fig 3 deadlines, Fig 4 fix map. Older
+> table/section numbers below are historical. Visual tokens = prompt_n - 197 (text overhead; was 187, fixed R37).
+
 # Results not shown in the paper
 
 The paper shows the main results; this file collects the remaining tables and numbers.

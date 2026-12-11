@@ -46,7 +46,7 @@ ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.99), ncol=2, fontsize=6.5, h
 ax.set_xlim(-1.5, (e - a) / 1e3 + 1.5)
 ax.set_yticks([0, 5, 10])
 ax.set_ylim(0, 13)
-ax.set_xlabel(f"Time from the read's start (s); crop of {r["prompt_n"] - 187:,} visual tokens", labelpad=1)
+ax.set_xlabel(f"Time from the read's start (s); crop of {r["prompt_n"] - 197:,} visual tokens", labelpad=1)
 ax.set_ylabel("Wait (ms)")
 panel_title(ax, "a", "One read, original GPU encoder")
 ax.grid(axis="x", visible=False)
@@ -71,7 +71,7 @@ bx.set_yticks([1, 1e-2, 1e-4]); bx.set_yticklabels(["100%", "1%", "0.01%"]); bx.
 bx.legend(loc="upper right", fontsize=6.5, handlelength=1.6, borderaxespad=0.1, labelspacing=0.25)
 panel_title(bx, "b", "All jobs: Quill alone, and prompt phases of reads")
 bx.grid(axis="x", visible=False)
-print(f"read: {r['image']} tokens {r['prompt_n'] - 187}, prompt {r['prompt_ms'] / 1e3:.2f} s, wall {r['wall_s']:.2f} s, "
+print(f"read: {r['image']} tokens {r['prompt_n'] - 197}, prompt {r['prompt_ms'] / 1e3:.2f} s, wall {r['wall_s']:.2f} s, "
       f"late slices in window {late.sum()}")
 OUT = "compositor_trace"
 fig.savefig(ROOT / f"figures/{OUT}.pdf"); fig.savefig(ROOT / f"figures/{OUT}.png", dpi=300)

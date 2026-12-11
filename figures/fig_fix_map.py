@@ -36,7 +36,7 @@ def conds(names):   # comma-separated sessions are pooled: mean over all their b
 
 
 GROUPS = [("Discover", "matched_disc,matched_disc2_trace", "GD", [("GL", "low priority"), ("CD", "encoder on CPU")]),
-          ("Toybox", "matched_toy", "GD", [("GL", "low priority"), ("CD", "encoder on CPU")]),
+          ("Toybox, no objects", "matched_toy", "GD", [("GL", "low priority"), ("CD", "encoder on CPU")]),
           ("Quill", "matched_split_quill,matched_split_trace_quill", "GD", [("SD", "split dispatches")]),
           ("Quill, CPU encoder", "matched_ub_quill", "CD", [("KD", "32-token prefill")])]
 rows = []                                     # (group, label, ref values, fix values)
@@ -57,7 +57,7 @@ ymax = y - 1.0
 COLS = [("Tears / min", "compositor", True, (4, 250), [5, 20, 100]),
         ("Stale (%)", "app refreshes", False, (-2, 32), [0, 10, 20, 30]),
         ("Read (s)", "reader, median", False, (2.6, 10.2), [3, 6, 9])]
-H = 4.75                                      # figure height (in); margins below keep fixed absolute sizes
+H = 4.1                                      # figure height (in); margins below keep fixed absolute sizes
 fig, axs = plt.subplots(1, 3, figsize=(COL_W, H), sharey=True, gridspec_kw={"wspace": 0.14})
 fig.subplots_adjust(left=0.335, right=0.985, top=1 - 0.41 / H, bottom=0.55 / H)
 for j, (ax, (title, who, logx, xl, ticks)) in enumerate(zip(axs, COLS)):
@@ -97,8 +97,9 @@ for ax in axs:
 h1, = axs[2].plot([], [], "o", ms=5.2, mfc="white", mec=INK2, mew=0.9)
 h2, = axs[2].plot([], [], "o", ms=5.2, color=BLUE, mec="white")
 h3, = axs[2].plot([], [], "o", ms=5.2, color=ORANGE, mec="white")
-fig.legend([h1, h2, h3], ["reference reader", "fix: cost falls", "fix: cost rises"], loc="lower center", ncol=3,
-           fontsize=7.2, handletextpad=0.2, columnspacing=0.8, bbox_to_anchor=(0.58, -0.005))
+h4, = axs[2].plot([], [], "o", ms=5.2, color=INK2, mec="white")
+fig.legend([h1, h2, h3, h4], ["reference", "cost falls", "cost rises", "within 5%"], loc="lower center", ncol=4,
+           fontsize=7.2, handletextpad=0.2, columnspacing=0.8, bbox_to_anchor=(0.5, -0.005))
 OUT = "fix_map"
 plt.rcParams["savefig.bbox"] = "standard"   # exact column width, so text keeps its 6-7 pt size in the paper
 fig.savefig(ROOT / f"figures/{OUT}.pdf", bbox_inches=None); fig.savefig(ROOT / f"figures/{OUT}.png", dpi=300, bbox_inches=None)

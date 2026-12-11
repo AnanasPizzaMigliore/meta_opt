@@ -1,4 +1,4 @@
-"""Figure: correct dates by deadline in the real-time headset replay (Table 4 runs, 148 clips), and the paired
+"""Figure: correct dates by deadline in the real-time headset replay (Table 6 real-time runs, 148 clips), and the paired
 difference cross-check minus two-frame OCR repeat with a 95% product-level bootstrap band (37 products).
 Data: data/real/live2/live2_{xcheck_opt,ocronly,gated_opt,ocrfirst_from_xcheck_opt}.tsv; outcomes as policies/live_eval.py. Times: when the
 loop acts on an answer (VLM decisions: after the localisation in progress, policies/live_eval.act_times).

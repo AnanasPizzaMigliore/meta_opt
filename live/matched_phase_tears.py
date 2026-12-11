@@ -17,7 +17,7 @@ import gzip, json, os, re, sys, collections
 import numpy as np
 
 L = re.compile(r"^\s*(\d+\.\d+).*?FPS=(\d+)/(\d+),.*?Tear=(\d+),.*?Stale=(\d+),.*?Preempt=(\d+)")
-SMALL = 300                       # visual tokens; prompt_n - 187 text tokens (as matched_stage_tears.py)
+SMALL = 300                       # visual tokens; prompt_n - 197 text tokens (as matched_stage_tears.py)
 
 
 def overlap(a, b, c, d):
@@ -53,7 +53,7 @@ for D in sys.argv[1:]:
         if r["block"] not in blocks:
             continue
         a = r["start_dev_ms"] / 1000; p = a + r["prompt_ms"] / 1000; e = r["end_dev_ms"] / 1000
-        sz = "small" if r["prompt_n"] - 187 < SMALL else "large"
+        sz = "small" if r["prompt_n"] - 197 < SMALL else "large"
         reads_by_block[r["block"]].append((a, e))
         tr = 0.0
         for t in range(int(a), int(e) + 2):

@@ -23,7 +23,7 @@ for D in sys.argv[1:]:
         # VrApi line at time t summarises (t-1, t]; take whole seconds inside [a, b]
         secs = [t for t in range(int(np.ceil(a)) + 1, int(np.floor(b)) + 1) if t in S]
         p = per[(r["cond"], r["image"])]; p[0] += sum(S[t] for t in secs); p[1] += len(secs)
-        tok[r["image"]] = r["prompt_n"] - 187
+        tok[r["image"]] = r["prompt_n"] - 197
     print(f"== {os.path.basename(D.rstrip('/'))}: tears per second wholly inside the prompt phase (encoder + prefill)")
     bins = [(0, 300, "<300 vis. tok"), (300, 2000, ">=300")]
     for c in ("GD", "GL", "CD", "CL"):

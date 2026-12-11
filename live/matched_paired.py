@@ -31,7 +31,7 @@ for r in R:
     t_=s_=0.0
     for t in range(int(a),int(e)+2):
         if t in S: w=ov(t-1,t,a,e); t_+=S[t][0]*w; s_+=S[t][1]*w
-    pc[r["cond"]][r["image"]].append((t_,s_)); sz[r["image"]]="small" if r["prompt_n"]-187<300 else "large"
+    pc[r["cond"]][r["image"]].append((t_,s_)); sz[r["image"]]="small" if r["prompt_n"]-197<300 else "large"
     wall[r["cond"]][r["image"]].append(r["wall_s"])
 for o in others:
   for group in ("small","large","all"):
