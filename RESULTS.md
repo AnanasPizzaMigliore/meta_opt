@@ -837,3 +837,11 @@ prompt-second table; Figure 2(b) = alone / original / split; fix map pools both 
   2.9 ms; share of encoder GPU time in dispatches > 3.5 ms 87-97 % -> 17-18 %; longest remaining = softmax (98.6 ms),
   quantised products up to 26 ms. Tear bursts (VrApi, per second, reader blocks): Discover repeat GD 81 % of tears in
   seconds with >= 8 (max 38/s), GL 72 %, CD 11 %; Quill trace session GD 32 % (max 14/s), SD 0 % (max 6/s).
+- 2026-12-12 (R38, from existing traces; `live/compositor_wait_split.py <raw pftrace dir> <data dir>` ...,
+  output `data/compositor/*/compositor_wait_split.csv.gz`): the compositor's wait (CpuStart -> GPU job start) split
+  at the end of its `Flush` slice on the `OVR::TimeWarp` thread. CPU part (CpuStart -> Flush end) p99 in the prompt
+  phase: Quill 0.81 (GD), 0.79 (SD) vs 0.65 ms alone; Discover 1.14-1.50 vs 0.99 ms alone. Queue part (Flush end ->
+  GPU start) p99: Quill 0.33 alone -> 5.23 GD, 3.78 SD; Discover 0.23 alone -> 10.68 GD, 10.18 GL, 2.97 CD, 3.27 CL.
+  Late jobs: queue part a median 95 % of the wait (GPU encoder, both apps), 90 % (split), 88-90 % (CPU encoder);
+  no late job while decoding. Marker reconciliation (`compositor_slices.csv.gz`): Discover 5,160 late & marked,
+  3 on-time & marked, 696 late & unmarked; Quill 1,548 late & marked, 72 late & unmarked.

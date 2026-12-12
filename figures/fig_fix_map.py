@@ -57,7 +57,7 @@ ymax = y - 1.0
 COLS = [("Tears / min", "compositor", True, (4, 250), [5, 20, 100]),
         ("Stale (%)", "app refreshes", False, (-2, 32), [0, 10, 20, 30]),
         ("Read (s)", "reader, median", False, (2.6, 10.2), [3, 6, 9])]
-H = 4.1                                      # figure height (in); margins below keep fixed absolute sizes
+H = 3.8                                      # figure height (in); margins below keep fixed absolute sizes
 fig, axs = plt.subplots(1, 3, figsize=(COL_W, H), sharey=True, gridspec_kw={"wspace": 0.14})
 fig.subplots_adjust(left=0.335, right=0.985, top=1 - 0.41 / H, bottom=0.55 / H)
 for j, (ax, (title, who, logx, xl, ticks)) in enumerate(zip(axs, COLS)):
