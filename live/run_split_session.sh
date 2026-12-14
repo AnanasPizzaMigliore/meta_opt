@@ -135,6 +135,22 @@ case $MODE in
             session matched_disc2_trace A GD CD GL CL CL GL CD GD A
           [ "${TOMORROW_LOW:-0}" = 1 ] && TRACE_CFG=$HERE/live/trace_compositor.cfg \
             session matched_split_trace_low_quill A GL SL SL GL GL SL A ;;
+  # 2026-12-14 (after R39): dispatch-target sweep beside Quill, default priority, untraced (Wi-Fi adb).
+  # Kernel profile of the 1 and 5 ms targets first (the off and 2.5 ms profiles exist), then
+  # G (original), F (1 ms), S (2.5 ms), W (5 ms), mirrored.
+  sweep)  V=$HERE/data/compositor/split_verify; quill_front
+          $A push $HERE/bench/prompt.txt $K/prompt.txt > /dev/null
+          for c in p014_a_rot0/x2/f024.jpg p034_b_rot0/x2/f012.jpg; do $A push $LOC/$c $K/$(echo $c | tr '/' '_') > /dev/null; done
+          for n in p014_a_rot0_x2_f024 p034_b_rot0_x2_f012; do for sm in 1.0 5.0; do
+            tag=${n}_E_split${sm}_quill
+            [ -s $V/$tag.csv.gz ] && continue
+            $A shell "cd $K && rm -f cl_profiling.csv cl_trace.json && GGML_OPENCL_A7X_F32_LM_BYPASS=0 GGML_OPENCL_SPLIT_MS=$sm GGML_OPENCL_SPLIT_LOG=1 LD_LIBRARY_PATH=$R taskset 3c ./llama-mtmd-cli-split \
+              -m $R/qwen35_groupA_a3_Q4_0_tv.gguf --mmproj $R/qwen35_groupA_a3_mmproj_Q8_0.gguf -t 4 -c 4096 --image-max-tokens 1024 \
+              --image-min-tokens 64 --image $n.jpg -p \"\$(cat prompt.txt)\" -n 24 --temp 0 -ngl 0 --no-op-offload > $tag.log 2>&1"
+            $A pull $K/cl_profiling.csv $V/$tag.csv > /dev/null; $A pull $K/$tag.log $V/$tag.log > /dev/null; gzip -f $V/$tag.csv
+            echo "$(ts) $tag: answer: $(grep -m1 -o 'The expiration date[^.]*' $V/$tag.log)"
+          done; done
+          session matched_splitsweep_quill A GD FD SD WD WD SD FD GD A ;;
   all)    push; verify
           V=$HERE/data/compositor/split_verify
           # pass = the forced-split run fails exactly the tests the unsplit run fails (pre-existing f16 x f32 failures)

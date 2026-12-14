@@ -857,3 +857,10 @@ prompt-second table; Figure 2(b) = alone / original / split; fix map pools both 
   scores it as dated. Headset-read rules of Table 6: no correct / wrong / false count changes (cross-check, OCR repeat,
   gated VLM repeat abstain; single VLM read answers "no date"); only "VLM first date" (not in the paper) turns one
   false date into a wrong one. Real time: every rule abstains on p020_c.
+- 2026-12-14 split-target sweep beside Quill, default priority (`run_split_session.sh sweep`, untraced, session
+  matched_splitsweep_quill, A GD FD SD WD WD SD FD GD A; F/S/W = 1/2.5/5 ms; all 10 blocks valid, answers identical):
+  tears/min GD 34.5-35.3, F 17.3-19.3, S 17.0-17.9, W 17.4-18.1; stale % 26.0-26.3, 32.7-33.0, 28.7-28.9, 27.8-27.9.
+  Paired vs GD (24 crops): tears/read -6.6 [-12.9,-1.3] (1 ms), -6.9 [-13.0,-1.8] (2.5), -6.9 [-12.7,-2.1] (5);
+  stale/read +29 % [+66,+192 abs], +13 %, +8 % [+7.5,+75 abs]; mean read +19 %, +6 %, +2 %. F vs S/W tears/read
+  -0.3 [-1.1,+0.5]: no gain below 5 ms. Kernel profiles (split_verify/*split{1.0,5.0}*): dispatches small/large crop
+  1 ms 1,505/17,061 (GPU total +2.5/+3.8 %), 5 ms 751/3,509; time in dispatches > 3.5 ms 16-18 % (1 ms), 33-46 % (5 ms).

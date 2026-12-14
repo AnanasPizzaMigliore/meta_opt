@@ -1,0 +1,60 @@
+0.04.440.284 I cmn          init: llama threadpool init, n_threads = 4
+0.04.775.285 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.04.775.305 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.04.775.306 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.05.961.109 W warmup: *****************************************************************
+0.05.961.132 W warmup: WARNING: flash attention not supported by OpenCL, memory usage will increase
+0.05.961.133 W warmup: op params: 
+0.05.961.137 W warmup:    dst: type = f32, ne = [64 12 4096 1], nb = [4 256 3072 12582912]
+0.05.961.139 W warmup:   src0: type = f32, ne = [64 4096 12 1], nb = [4 3072 256 12582912]
+0.05.961.144 W warmup:   src1: type = f16, ne = [64 4096 12 1], nb = [2 128 524288 6291456]
+0.05.961.146 W warmup:   src2: type = f16, ne = [64 4096 12 1], nb = [2 128 524288 6291456]
+0.05.961.147 W warmup: please report this on github as an issue
+0.05.961.148 W warmup: *****************************************************************
+0.06.031.227 W warmup: *****************************************************************
+0.06.031.241 W warmup: WARNING: the CLIP graph uses unsupported operators by the backend
+0.06.031.242 W warmup:          the performance will be suboptimal                      
+0.06.031.244 W warmup:          list of unsupported ops (backend=OpenCL):
+0.06.031.247 W warmup:         SOFT_MAX: type = f32, ne = [4096 4096 12 1]
+0.06.031.249 W warmup:             CONT: type = f32, ne = [4096 64 12 1]
+0.06.031.251 W warmup:          PERMUTE: type = f32, ne = [64 4096 12 1]
+0.06.031.252 W warmup:             ROPE: type = f32, ne = [64 12 4096 1]
+0.06.031.257 W warmup:             VIEW: type = f32, ne = [64 12 4096 1]
+0.06.031.258 W warmup:             VIEW: type = f32, ne = [64 12 4096 1]
+0.06.031.260 W warmup:          MUL_MAT: type = f32, ne = [2304 4096 1 1]
+0.06.031.261 W warmup:              MUL: type = f32, ne = [768 4096 1 1]
+0.06.031.262 W warmup:              ADD: type = f32, ne = [768 4096 1 1]
+0.06.031.263 W warmup:          MUL_MAT: type = f32, ne = [768 4096 1 1]
+0.06.031.264 W warmup:              ADD: type = f32, ne = [3072 4096 1 1]
+0.06.031.264 W warmup:              ADD: type = f32, ne = [768 4096 1 1]
+0.06.031.265 W warmup: flash attention is disabled
+0.06.031.266 W warmup: please report this on github as an issue
+0.06.031.267 W warmup: ref: https://github.com/ggml-org/llama.cpp/pull/16837#issuecomment-3461676118
+0.06.031.267 W warmup: *****************************************************************
+0.06.046.224 I mtmd_cli_context: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.06.046.239 I main: loading model: /data/local/tmp/edb/qwen35_groupA_a3_Q4_0_tv.gguf
+0.06.046.335 W WARN: This is an experimental CLI for testing multimodal capability.
+0.06.046.341 W       For normal use cases, please use the standard llama-cli
+0.06.158.762 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)
+0.07.713.060 I mtmd batch encoding done in 1555 ms
+0.07.715.396 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 255 new tokens
+0.07.715.715 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 255 new tokens
+0.09.861.396 W find_slot: non-consecutive token position 209 after 4 for sequence 0 with 189 new tokens
+0.09.861.653 W find_slot: non-consecutive token position 209 after 4 for sequence 0 with 189 new tokens
+
+<think>
+
+The expiration date on the package reads 2027-05-02.
+{"year
+

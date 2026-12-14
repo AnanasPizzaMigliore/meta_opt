@@ -50,6 +50,9 @@ CONF = {  # same model, head, prompt order and stop rule; only encoder placement
     # 2026-12-10 additions (need MATCHED_BIN=llama-server-opencl-split, built with GGML_OPENCL_SPLIT_MS support):
     # S = GPU encoder, its long attention matmuls enqueued as ~SPLIT_MS ms dispatches (same kernels, same results)
     "S": (sb.TV, eb.BYPASS + " GGML_OPENCL_SPLIT_MS=" + SPLIT_MS, ""),
+    # 2026-12-14 dispatch-target sweep: F / W = the same split with ~1 ms / ~5 ms dispatches
+    "F": (sb.TV, eb.BYPASS + " GGML_OPENCL_SPLIT_MS=1.0", ""),
+    "W": (sb.TV, eb.BYPASS + " GGML_OPENCL_SPLIT_MS=5.0", ""),
     # M / K = CPU encoder, language-model prefill in 128- / 32-token batches (bounds each LM kernel)
     "M": (sb.TV, eb.BYPASS, "--no-mmproj-offload -ub 128"),
     "K": (sb.TV, eb.BYPASS, "--no-mmproj-offload -ub 32"),
