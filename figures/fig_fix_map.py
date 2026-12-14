@@ -2,7 +2,8 @@
 
 Trade-off grid: one row per fix tested (grouped by app/session), one column per cost: tears per minute (compositor,
 log), stale refreshes (app) and median read time (reader). In each cell, the reference reader of the same session
-(hollow; encoder on the GPU at default priority, or on the CPU with 512-token batches for the batch session) and the
+(hollow; encoder on the GPU at default priority, at low priority for the low-priority split session (2026-12-14), or
+on the CPU with 512-token batches for the batch session) and the
 fix (filled), joined by an arrow; blue = the cost falls, orange = it rises, grey = within 5 %; percent change
 labelled. Means over a condition's blocks (live/matched_eval.py, per-block lines); Discover and Quill-split pool the
 two sessions of each (2026-12-10/11). Earlier arrow-map version: fig_fix_map_v1_arrows.py.
@@ -38,6 +39,7 @@ def conds(names):   # comma-separated sessions are pooled: mean over all their b
 GROUPS = [("Discover", "matched_disc,matched_disc2_trace", "GD", [("GL", "low priority"), ("CD", "encoder on CPU")]),
           ("Toybox, no objects", "matched_toy", "GD", [("GL", "low priority"), ("CD", "encoder on CPU")]),
           ("Quill", "matched_split_quill,matched_split_trace_quill", "GD", [("SD", "split dispatches")]),
+          ("Quill, low priority", "matched_split_trace_low_quill", "GL", [("SL", "split dispatches")]),
           ("Quill, CPU encoder", "matched_ub_quill", "CD", [("KD", "32-token prefill")])]
 rows = []                                     # (group, label, ref values, fix values)
 for g, sess, ref, fixes in GROUPS:
@@ -56,8 +58,8 @@ ymax = y - 1.0
 
 COLS = [("Tears / min", "compositor", True, (4, 250), [5, 20, 100]),
         ("Stale (%)", "app refreshes", False, (-2, 32), [0, 10, 20, 30]),
-        ("Read (s)", "reader, median", False, (2.6, 10.2), [3, 6, 9])]
-H = 3.8                                      # figure height (in); margins below keep fixed absolute sizes
+        ("Read (s)", "reader, median", True, (2.6, 26), [3, 6, 10, 20])]
+H = 4.0                                      # figure height (in); margins below keep fixed absolute sizes
 fig, axs = plt.subplots(1, 3, figsize=(COL_W, H), sharey=True, gridspec_kw={"wspace": 0.14})
 fig.subplots_adjust(left=0.335, right=0.985, top=1 - 0.41 / H, bottom=0.55 / H)
 for j, (ax, (title, who, logx, xl, ticks)) in enumerate(zip(axs, COLS)):
@@ -76,7 +78,9 @@ for j, (ax, (title, who, logx, xl, ticks)) in enumerate(zip(axs, COLS)):
         ch = (b - a) / a
         small = abs(ch) < 0.05
         col = INK2 if small else (BLUE if b < a else ORANGE)
-        if not small:
+        span = np.log(xl[1] / xl[0]) if logx else xl[1] - xl[0]
+        gap = abs(np.log(b / a)) / span if logx else abs(b - a) / span    # arrow only if the dots do not overlap
+        if not small and gap > 0.06:
             ax.annotate("", xy=(b, yy), xytext=(a, yy),
                         arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4, mutation_scale=7, shrinkA=2.8, shrinkB=2.4))
         ax.plot([a], [yy], "o", ms=5.5, mfc="white", mec=INK2, mew=0.9, zorder=4)

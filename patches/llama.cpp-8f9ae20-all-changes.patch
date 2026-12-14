@@ -1,0 +1,396 @@
+diff --git a/ggml/src/ggml-opencl/ggml-opencl.cpp b/ggml/src/ggml-opencl/ggml-opencl.cpp
+index 4f1f937bb..eb0d08402 100644
+--- a/ggml/src/ggml-opencl/ggml-opencl.cpp
++++ b/ggml/src/ggml-opencl/ggml-opencl.cpp
+@@ -32,6 +32,7 @@ typedef const void * (*get_adreno_bin_kernel_func_t)(
+ );
+ 
+ #include <CL/cl.h>
++#include <CL/cl_ext.h>
+ 
+ #include <inttypes.h>
+ #include <string.h>
+@@ -6452,8 +6453,26 @@ static std::vector<ggml_backend_device> ggml_opencl_probe_devices(ggml_backend_r
+     cl_context            shared_context;
+     cl_context_properties properties[] = { (intptr_t) CL_CONTEXT_PLATFORM, (intptr_t) default_device->platform->id, 0 };
+ 
+-    CL_CHECK(
+-        (shared_context = clCreateContext(properties, device_ids.size(), device_ids.data(), NULL, NULL, &err), err));
++    // GGML_OPENCL_CONTEXT_PRIORITY=low|normal|high: Qualcomm's cl_qcom_priority_hint (a context property), which
++    // Adreno drivers use to schedule this context's GPU work relative to other contexts, e.g. an XR app's rendering.
++    shared_context = nullptr;
++    if (const char * cp = getenv("GGML_OPENCL_CONTEXT_PRIORITY")) {
++        const cl_context_properties CTX_PRIORITY_HINT_QCOM = 0x40C9, HINT_HIGH = 0x40CA, HINT_NORMAL = 0x40CB, HINT_LOW = 0x40CC;
++        char ext[16384] = {0};
++        clGetDeviceInfo(device_ids[0], CL_DEVICE_EXTENSIONS, sizeof(ext) - 1, ext, NULL);
++        GGML_LOG_WARN("ggml_opencl: cl_qcom_priority_hint %s; cl_khr_priority_hints %s\n",
++                      strstr(ext, "cl_qcom_priority_hint") ? "listed" : "not listed", strstr(ext, "cl_khr_priority_hints") ? "listed" : "not listed");
++        cl_context_properties hint = !strcmp(cp, "low") ? HINT_LOW : !strcmp(cp, "high") ? HINT_HIGH : HINT_NORMAL;
++        cl_context_properties pp[] = { (intptr_t) CL_CONTEXT_PLATFORM, (intptr_t) default_device->platform->id,
++                                       CTX_PRIORITY_HINT_QCOM, hint, 0 };
++        shared_context = clCreateContext(pp, device_ids.size(), device_ids.data(), NULL, NULL, &err);
++        GGML_LOG_WARN("ggml_opencl: context priority %s: %s (err %d)\n", cp, err == CL_SUCCESS ? "set" : "refused", err);
++        if (err != CL_SUCCESS) shared_context = nullptr;
++    }
++    if (!shared_context) {
++        CL_CHECK(
++            (shared_context = clCreateContext(properties, device_ids.size(), device_ids.data(), NULL, NULL, &err), err));
++    }
+ 
+     for (auto dev = candidate_devices, dev_end = candidate_devices + n_candidate_devices; dev != dev_end; dev++) {
+         GGML_LOG_INFO("\nggml_opencl: device: '%s (%s)'\n", dev->name, dev->version);
+@@ -6841,7 +6860,22 @@ static ggml_backend_opencl_context * ggml_cl_init(ggml_backend_dev_t dev) {
+ #ifdef GGML_OPENCL_PROFILING
+     command_queue_props |= CL_QUEUE_PROFILING_ENABLE;
+ #endif
+-    CL_CHECK((backend_ctx->queue = clCreateCommandQueue(context, device, command_queue_props, &err), err));
++    // GGML_OPENCL_QUEUE_PRIORITY=low|med|high: create the queue with cl_khr_priority_hints, so that other GPU work
++    // (e.g. an XR app's rendering) can be scheduled ahead of inference. Falls back to a default queue if refused.
++    const char * prio_env = getenv("GGML_OPENCL_QUEUE_PRIORITY");
++    backend_ctx->queue = nullptr;
++    if (prio_env) {
++        cl_queue_priority_khr prio = !strcmp(prio_env, "low") ? CL_QUEUE_PRIORITY_LOW_KHR :
++                                     !strcmp(prio_env, "high") ? CL_QUEUE_PRIORITY_HIGH_KHR : CL_QUEUE_PRIORITY_MED_KHR;
++        cl_queue_properties qp[] = {CL_QUEUE_PROPERTIES, (cl_queue_properties) command_queue_props,
++                                    CL_QUEUE_PRIORITY_KHR, (cl_queue_properties) prio, 0};
++        backend_ctx->queue = clCreateCommandQueueWithProperties(context, device, qp, &err);
++        GGML_LOG_WARN("ggml_opencl: queue priority %s: %s (err %d)\n", prio_env, err == CL_SUCCESS ? "set" : "refused", err);
++        if (err != CL_SUCCESS) backend_ctx->queue = nullptr;
++    }
++    if (!backend_ctx->queue) {
++        CL_CHECK((backend_ctx->queue = clCreateCommandQueue(context, device, command_queue_props, &err), err));
++    }
+ 
+     // delay kernel loading until the first buffer is created
+     // load_cl_kernels(backend_ctx.get());
+@@ -23384,6 +23418,89 @@ static cl_mem ggml_cl_img_pool_get_or_create(
+     return img;
+ }
+ 
++// ---------------------------------------------------------------------------------------
++// Split long F32/F16 matmul dispatches (opt-in, GGML_OPENCL_SPLIT_MS=<target ms>).
++//
++// The vision encoder's attention matmuls run as one NDRange each: on the Quest 3S
++// (Adreno 740) the attention x V product of a 1,020-token crop is one ~72 ms dispatch,
++// 760 ms at 3,960 tokens. A compositor that shares the GPU may not be able to run in
++// between. With GGML_OPENCL_SPLIT_MS set, these matmuls are enqueued as one dispatch per
++// (head, block of src1 rows), each sized from a throughput estimate so it takes about the
++// target time. The kernels are unchanged; only buffer offsets and ne11/ne12 change, so
++// every output element is computed by the same code from the same inputs.
++// Throughputs (GMAC/s) were calibrated from idle profiles and can be overridden:
++// GGML_OPENCL_SPLIT_GMACS_MV32 (11), _MV16 (30), _MM32 (70).
++// GGML_OPENCL_SPLIT_LOG=1 prints one line per split op.
++// ---------------------------------------------------------------------------------------
++static double ggml_cl_split_env(const char * name, double def) {
++    const char * e = getenv(name);
++    return (e && e[0]) ? atof(e) : def;
++}
++static double ggml_cl_split_target_ms() {
++    static const double v = ggml_cl_split_env("GGML_OPENCL_SPLIT_MS", 0.0);
++    return v;
++}
++static bool ggml_cl_split_log() {
++    static const bool v = ggml_cl_split_env("GGML_OPENCL_SPLIT_LOG", 0.0) != 0.0;
++    return v;
++}
++
++// rows of src1 per dispatch so that one dispatch is about target_ms; a multiple of `align`
++static int ggml_cl_split_rows(double macs_per_row, double gmacs, int align, int ne11) {
++    const double budget = ggml_cl_split_target_ms() * 1e-3 * gmacs * 1e9;
++    int64_t rows = (int64_t)(budget / (macs_per_row > 1 ? macs_per_row : 1));
++    rows = (rows / align) * align;
++    if (rows < align) rows = align;
++    if (rows > ne11)  rows = ne11;
++    return (int) rows;
++}
++
++// mul_mv-style kernels (kernel_mul_mat_f32_f32 / kernel_mul_mat_f16_f16): all args are
++// already set; we override offsets (1,3,5), ne11 (14), ne12 (15), r2 (22), r3 (23).
++// Returns true if it dispatched.
++static bool ggml_cl_mul_mv_split(ggml_backend_opencl_context * backend_ctx, cl_kernel kernel, ggml_tensor * dst,
++        double gmacs, int nrows, int nth0, int nth1,
++        cl_ulong offset0, cl_ulong offset1, cl_ulong offsetd,
++        int ne00, int ne01, cl_ulong nb02, cl_ulong nb03,
++        int ne11, int ne12, int ne13, cl_ulong nb11, cl_ulong nb12, cl_ulong nb13,
++        int ne0, int ne1, int r2, int r3) {
++    const double target = ggml_cl_split_target_ms();
++    if (target <= 0) return false;
++    const double macs_per_row = (double) ne00 * ne01;
++    const double est_ms = macs_per_row * ne11 * ne12 * ne13 / (gmacs * 1e9) * 1e3;
++    if (est_ms <= target) return false;
++    const int rows = ggml_cl_split_rows(macs_per_row, gmacs, nrows, ne11);
++    const int one = 1;
++    int n_disp = 0;
++    for (int i13 = 0; i13 < ne13; ++i13) {
++        for (int i12 = 0; i12 < ne12; ++i12) {
++            const cl_ulong o0 = offset0 + (cl_ulong)(i12/r2)*nb02 + (cl_ulong)(i13/r3)*nb03;
++            const cl_ulong im = (cl_ulong) i13*ne12 + i12;
++            for (int r = 0; r < ne11; r += rows) {
++                const int n = std::min(rows, ne11 - r);
++                const cl_ulong o1 = offset1 + (cl_ulong) r*nb11 + (cl_ulong) i12*nb12 + (cl_ulong) i13*nb13;
++                const cl_ulong od = offsetd + (im*(cl_ulong)ne1*ne0 + (cl_ulong) r*ne0)*sizeof(float);
++                CL_CHECK(clSetKernelArg(kernel,  1, sizeof(cl_ulong), &o0));
++                CL_CHECK(clSetKernelArg(kernel,  3, sizeof(cl_ulong), &o1));
++                CL_CHECK(clSetKernelArg(kernel,  5, sizeof(cl_ulong), &od));
++                CL_CHECK(clSetKernelArg(kernel, 14, sizeof(int),      &n));
++                CL_CHECK(clSetKernelArg(kernel, 15, sizeof(int),      &one));
++                CL_CHECK(clSetKernelArg(kernel, 22, sizeof(int),      &one));
++                CL_CHECK(clSetKernelArg(kernel, 23, sizeof(int),      &one));
++                size_t gws[] = {(size_t) ne01*nth0, (size_t)((n + nrows - 1)/nrows)*nth1, 1};
++                size_t lws[] = {(size_t) nth0, (size_t) nth1, 1};
++                backend_ctx->enqueue_ndrange_kernel(kernel, 3, gws, lws, dst);
++                ++n_disp;
++            }
++        }
++    }
++    if (ggml_cl_split_log()) {
++        GGML_LOG_INFO("ggml_opencl: split %s (mv %dx%dx%d, est %.1f ms) into %d dispatches of <= %d rows\n",
++            dst->name, ne01, ne11, ne12*ne13, est_ms, n_disp, rows);
++    }
++    return true;
++}
++
+ static void ggml_cl_mul_mat(ggml_backend_t backend, const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst) {
+     GGML_ASSERT(src0);
+     GGML_ASSERT(src0->extra);
+@@ -23961,6 +24078,47 @@ static void ggml_cl_mul_mat(ggml_backend_t backend, const ggml_tensor * src0, co
+                 CL_CHECK(clSetKernelArg(kernel, 17, sizeof(int),      &r2));
+                 CL_CHECK(clSetKernelArg(kernel, 18, sizeof(int),      &r3));
+ 
++                // Opt-in split into (head, 64-column block) dispatches; see ggml_cl_mul_mv_split.
++                if (ggml_cl_split_target_ms() > 0) {
++                    static const double gmacs = ggml_cl_split_env("GGML_OPENCL_SPLIT_GMACS_MM32", 70.0);
++                    const double macs_per_col = (double) ne00 * ne01;
++                    const double est_ms = macs_per_col * ne11 * ne12 * ne13 / (gmacs * 1e9) * 1e3;
++                    if (est_ms > ggml_cl_split_target_ms()) {
++                        const int cols = ggml_cl_split_rows(macs_per_col, gmacs, 64, ne11);
++                        const int one = 1;
++                        int n_disp = 0;
++                        for (int i13 = 0; i13 < ne13; ++i13) {
++                            for (int i12 = 0; i12 < ne12; ++i12) {
++                                const cl_ulong ba = (cl_ulong)(i13/r3)*ne02 + (cl_ulong)(i12/r2);
++                                const cl_ulong bb = (cl_ulong) i13*ne12 + i12;
++                                const cl_ulong o0 = offset0_cont + ba*(cl_ulong)batch_stride_a*sizeof(float);
++                                for (int c = 0; c < ne11; c += cols) {
++                                    const int n = std::min(cols, ne11 - c);
++                                    const cl_ulong o1 = offset1_cont + (bb*(cl_ulong)batch_stride_b + (cl_ulong)c*ne10)*sizeof(float);
++                                    const cl_ulong od = offsetd + (bb*(cl_ulong)batch_stride_d + (cl_ulong)c*ne01)*sizeof(float);
++                                    CL_CHECK(clSetKernelArg(kernel,  1, sizeof(cl_ulong), &o0));
++                                    CL_CHECK(clSetKernelArg(kernel,  3, sizeof(cl_ulong), &o1));
++                                    CL_CHECK(clSetKernelArg(kernel,  5, sizeof(cl_ulong), &od));
++                                    CL_CHECK(clSetKernelArg(kernel,  8, sizeof(int),      &one));
++                                    CL_CHECK(clSetKernelArg(kernel,  9, sizeof(int),      &n));
++                                    CL_CHECK(clSetKernelArg(kernel, 10, sizeof(int),      &one));
++                                    CL_CHECK(clSetKernelArg(kernel, 17, sizeof(int),      &one));
++                                    CL_CHECK(clSetKernelArg(kernel, 18, sizeof(int),      &one));
++                                    size_t gws[] = {(size_t)(CEIL_DIV(ne01, 64)*nth0), (size_t)(CEIL_DIV(n, 64)), 1};
++                                    size_t lws[] = {(size_t)nth0, 1, 1};
++                                    backend_ctx->enqueue_ndrange_kernel(kernel, 3, gws, lws, dst);
++                                    ++n_disp;
++                                }
++                            }
++                        }
++                        if (ggml_cl_split_log()) {
++                            GGML_LOG_INFO("ggml_opencl: split %s (mm %dx%dx%d, est %.1f ms) into %d dispatches of <= %d cols\n",
++                                dst->name, ne01, ne11, ne12*ne13, est_ms, n_disp, cols);
++                        }
++                        return;
++                    }
++                }
++
+                 // 64 is block tile size BM and BN - change here when BM and BN in the kernel are changed.
+                 size_t global_work_size[] = {(size_t)(CEIL_DIV(ne01, 64)*nth0), (size_t)(CEIL_DIV(ne11, 64)), (size_t)ne12*ne13};
+                 size_t local_work_size[] = {(size_t)nth0, 1, 1};
+@@ -25630,6 +25788,16 @@ static void ggml_cl_mul_mat(ggml_backend_t backend, const ggml_tensor * src0, co
+ 
+             backend_ctx->enqueue_ndrange_kernel(kernel, 3, global_work_size, local_work_size, dst);
+         } else {
++            if (kernel == backend_ctx->kernel_mul_mat_f32_f32 || kernel == backend_ctx->kernel_mul_mat_f16_f16) {
++                static const double g32 = ggml_cl_split_env("GGML_OPENCL_SPLIT_GMACS_MV32", 11.0);
++                static const double g16 = ggml_cl_split_env("GGML_OPENCL_SPLIT_GMACS_MV16", 30.0);
++                if (ggml_cl_mul_mv_split(backend_ctx, kernel, dst,
++                        kernel == backend_ctx->kernel_mul_mat_f32_f32 ? g32 : g16, nrows, nth0, nth1,
++                        offset0, offset1, offsetd, ne00, ne01, nb02, nb03,
++                        ne11, ne12, ne13, nb11, nb12, nb13, ne0, ne1, r2, r3)) {
++                    return;
++                }
++            }
+             int64_t ny = (ne11 + nrows - 1)/nrows;
+ 
+             size_t global_work_size[] = {(size_t)ne01*nth0, (size_t)ny*nth1, (size_t)ne12*ne13};
+diff --git a/src/llama-arch.cpp b/src/llama-arch.cpp
+index 850737eca..163214ac8 100644
+--- a/src/llama-arch.cpp
++++ b/src/llama-arch.cpp
+@@ -446,6 +446,8 @@ static const std::map<llm_tensor, const char *> LLM_TENSOR_NAMES = {
+     { LLM_TENSOR_OUTPUT_NORM,                            "output_norm" },
+     { LLM_TENSOR_OUTPUT_NORM_LFM2,                       "token_embd_norm" }, // fix for wrong tensor name
+     { LLM_TENSOR_OUTPUT,                                 "output" },
++    { LLM_TENSOR_OUTPUT_SUB,                             "output_sub" },
++    { LLM_TENSOR_OUTPUT_SUB_MAP,                         "output_sub_map" },
+     { LLM_TENSOR_ROPE_FREQS,                             "rope_freqs" },
+     { LLM_TENSOR_HRM_Z_L_INIT,                           "hrm.z_l_init" },
+     { LLM_TENSOR_ATTN_NORM,                              "blk.%d.attn_norm" },
+@@ -753,6 +755,8 @@ static const std::map<llm_tensor, llm_tensor_info> LLM_TENSOR_INFOS = {
+     {LLM_TENSOR_HRM_Z_L_INIT,               {LLM_TENSOR_LAYER_REPEATING, GGML_OP_ADD}},
+     {LLM_TENSOR_TOKEN_EMBD_NORM,            {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},  // do the norms on the first layer (not the input layer)
+     {LLM_TENSOR_OUTPUT,                     {LLM_TENSOR_LAYER_OUTPUT,    GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_OUTPUT_SUB,                 {LLM_TENSOR_LAYER_OUTPUT,    GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_OUTPUT_SUB_MAP,             {LLM_TENSOR_LAYER_OUTPUT,    GGML_OP_GET_ROWS}},
+     {LLM_TENSOR_CLS,                        {LLM_TENSOR_LAYER_OUTPUT,    GGML_OP_MUL_MAT}},
+     {LLM_TENSOR_CLS_OUT,                    {LLM_TENSOR_LAYER_OUTPUT,    GGML_OP_MUL_MAT}},
+     {LLM_TENSOR_CLS_NORM,                   {LLM_TENSOR_LAYER_OUTPUT,    GGML_OP_MUL}},
+diff --git a/src/llama-arch.h b/src/llama-arch.h
+index 24068fb7a..f7ec3724f 100644
+--- a/src/llama-arch.h
++++ b/src/llama-arch.h
+@@ -454,6 +454,8 @@ enum llm_tensor {
+     LLM_TENSOR_DENSE_2_OUT,
+     LLM_TENSOR_DENSE_3_OUT,
+     LLM_TENSOR_OUTPUT,
++    LLM_TENSOR_OUTPUT_SUB,      // task-vocabulary LM head: rows of the output matrix + bias (-inf pad row)
++    LLM_TENSOR_OUTPUT_SUB_MAP,  // I32 [n_vocab]: full-vocab id -> row of OUTPUT_SUB (pad row if absent)
+     LLM_TENSOR_OUTPUT_NORM,
+     LLM_TENSOR_OUTPUT_NORM_LFM2, // fix for wrong tensor name
+     LLM_TENSOR_ROPE_FREQS,
+diff --git a/src/llama-model.h b/src/llama-model.h
+index 2243377cc..4c1052cc8 100644
+--- a/src/llama-model.h
++++ b/src/llama-model.h
+@@ -658,6 +658,10 @@ struct llama_model {
+     struct ggml_tensor * output_res_score = nullptr; // kimi-k3: final cross-layer residual mix
+     struct ggml_tensor * output_norm_b   = nullptr;
+     struct ggml_tensor * output          = nullptr;
++    // optional task-vocabulary LM head (see llm_graph_context::build_lm_head_sub)
++    struct ggml_tensor * output_sub      = nullptr;
++    struct ggml_tensor * output_sub_b    = nullptr;
++    struct ggml_tensor * output_sub_map  = nullptr;
+     struct ggml_tensor * output_b        = nullptr;
+     struct ggml_tensor * output_norm_enc = nullptr;
+ 
+diff --git a/src/models/qwen35.cpp b/src/models/qwen35.cpp
+index ab98744a5..294071596 100644
+--- a/src/models/qwen35.cpp
++++ b/src/models/qwen35.cpp
+@@ -30,6 +30,24 @@ void llama_model_qwen35::load_arch_hparams(llama_model_loader & ml) {
+     }
+ }
+ 
++// Task-vocabulary LM head. When the GGUF carries output_sub (rows of the output matrix for the
++// tokens a task can emit, plus one zero pad row) only those rows are multiplied; every other
++// token gets the pad row's bias (-inf). The result is scattered back to the full vocabulary with
++// get_rows, so samplers and speculative decoding see ordinary [n_vocab, n_out] logits.
++// Disable with LLAMA_FULL_VOCAB=1.
++static bool qwen35_use_lm_head_sub(const llama_model & model) {
++    static const bool off = getenv("LLAMA_FULL_VOCAB") && atoi(getenv("LLAMA_FULL_VOCAB")) != 0;
++    return model.output_sub && !off;
++}
++
++static ggml_tensor * qwen35_lm_head_sub(ggml_context * ctx0, const llama_model & model, ggml_tensor * cur) {
++    ggml_tensor * l = ggml_mul_mat(ctx0, model.output_sub, cur);   // [n_sub, n_out]
++    l = ggml_add(ctx0, l, model.output_sub_b);                      // pad row -> -inf
++    l = ggml_cont(ctx0, ggml_transpose(ctx0, l));                   // [n_out, n_sub]
++    l = ggml_get_rows(ctx0, l, model.output_sub_map);               // [n_out, n_vocab]
++    return ggml_cont(ctx0, ggml_transpose(ctx0, l));                // [n_vocab, n_out]
++}
++
+ void llama_model_qwen35::load_arch_tensors(llama_model_loader & ml) {
+     LLAMA_LOAD_LOCALS;
+ 
+@@ -52,6 +70,14 @@ void llama_model_qwen35::load_arch_tensors(llama_model_loader & ml) {
+         output = create_tensor(tn(LLM_TENSOR_TOKEN_EMBD, "weight"), { n_embd, n_vocab }, TENSOR_DUPLICATED);
+     }
+ 
++    // optional task-vocabulary LM head
++    if (const ggml_tensor * meta = ml.get_tensor_meta(tn(LLM_TENSOR_OUTPUT_SUB, "weight").str().c_str())) {
++        const int64_t n_sub = meta->ne[1];
++        output_sub     = create_tensor(tn(LLM_TENSOR_OUTPUT_SUB,     "weight"), { n_embd, n_sub }, 0);
++        output_sub_b   = create_tensor(tn(LLM_TENSOR_OUTPUT_SUB,     "bias"),   { n_sub },         0);
++        output_sub_map = create_tensor(tn(LLM_TENSOR_OUTPUT_SUB_MAP, "weight"), { n_vocab },       0);
++    }
++
+     auto load_block_trunk = [&](int il, int flags) {
+         auto & layer = layers[il];
+ 
+@@ -230,7 +256,8 @@ llama_model_qwen35::graph::graph(const llama_model & model, const llm_graph_para
+     }
+ 
+     // LM head
+-    cur = build_lora_mm(model.output, cur, model.output_s);
++    cur = qwen35_use_lm_head_sub(model) ? qwen35_lm_head_sub(ctx0, model, cur)
++                                        : build_lora_mm(model.output, cur, model.output_s);
+ 
+     cb(cur, "result_output", -1);
+     res->t_logits = cur;
+@@ -651,7 +678,8 @@ llama_model_qwen35::graph_mtp::graph_mtp(const llama_model & model, const llm_gr
+     ggml_tensor * head_w = layer.nextn.shared_head_head ? layer.nextn.shared_head_head : model.output;
+     ggml_tensor * head_s = layer.nextn.shared_head_head ? layer.nextn.shared_head_head_s : model.output_s;
+     GGML_ASSERT(head_w && "QWEN35 MTP: missing LM head (nextn.shared_head_head or model.output)");
+-    cur = build_lora_mm(head_w, cur, head_s);
++    cur = (!layer.nextn.shared_head_head && qwen35_use_lm_head_sub(model)) ? qwen35_lm_head_sub(ctx0, model, cur)
++                                                                           : build_lora_mm(head_w, cur, head_s);
+     cb(cur, "result_output", -1);
+ 
+     res->t_logits = cur;
+diff --git a/tools/mtmd/clip.cpp b/tools/mtmd/clip.cpp
+index 50fb6c408..6068450c6 100644
+--- a/tools/mtmd/clip.cpp
++++ b/tools/mtmd/clip.cpp
+@@ -775,8 +775,17 @@ ggml_tensor * clip_graph::build_attn(
+     if (flash_attn_type == CLIP_FLASH_ATTN_TYPE_ENABLED) {
+         ggml_tensor * v = ggml_permute(ctx0, v_cur, 0, 2, 1, 3);
+ 
+-        k = ggml_cast(ctx0, k, GGML_TYPE_F16);
+-        v = ggml_cast(ctx0, v, GGML_TYPE_F16);
++        // MTMD_FA_F32_KV=1 keeps K/V in F32: the OpenCL backend only runs uniform-type flash attention
++        // on Adreno 7xx (its mixed f32-Q/f16-KV program crashes that compiler), so this moves the ViT
++        // attention onto the GPU instead of falling back to the CPU.
++        static const bool fa_f32_kv = getenv("MTMD_FA_F32_KV") && atoi(getenv("MTMD_FA_F32_KV")) != 0;
++        if (!fa_f32_kv) {
++            k = ggml_cast(ctx0, k, GGML_TYPE_F16);
++            v = ggml_cast(ctx0, v, GGML_TYPE_F16);
++        } else {
++            k = ggml_cont(ctx0, k);
++            v = ggml_cont(ctx0, v);
++        }
+         if (kq_mask) {
+             kq_mask = ggml_cast(ctx0, kq_mask, GGML_TYPE_F16);
+         }
+@@ -791,7 +800,13 @@ ggml_tensor * clip_graph::build_attn(
+ 
+     } else {
+         ggml_tensor * v = ggml_permute(ctx0, v_cur, 1, 2, 0, 3);
+-        v = ggml_cont(ctx0, v);
++        // MTMD_ATTN_F16=1: K and V^T in F16 for the two attention matmuls (halves their memory traffic;
++        // on OpenCL this selects the f16 x f32 tiled GEMM)
++        static const bool attn_f16 = getenv("MTMD_ATTN_F16") && atoi(getenv("MTMD_ATTN_F16")) != 0;
++        v = attn_f16 ? ggml_cast(ctx0, v, GGML_TYPE_F16) : ggml_cont(ctx0, v);
++        if (attn_f16) {
++            k = ggml_cast(ctx0, k, GGML_TYPE_F16);
++        }
+ 
+         ggml_tensor * kq = ggml_mul_mat(ctx0, k, q);
+         // F32 may not needed for vision encoders?
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index 13be63acd..47440f991 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -3739,6 +3739,18 @@ private:
+                             break;
+                         }
+ 
++                        // checkpoint the state right before a media chunk: lets a fixed text prefix placed
++                        // before the image (e.g. task instructions) be restored on the next request for models
++                        // whose memory cannot be rolled back (recurrent / hybrid), instead of re-processing it
++                        if (do_checkpoint && cur_token_idx > 0 &&
++                                (slot.prompt.checkpoints.empty() || slot.prompt.checkpoints.back().n_tokens < cur_token_idx)) {
++                            const auto pos_min = llama_memory_seq_pos_min(llama_get_memory(ctx_tgt), slot.id);
++                            const auto pos_max = llama_memory_seq_pos_max(llama_get_memory(ctx_tgt), slot.id);
++                            if (pos_min >= 0) {
++                                create_checkpoint(slot, 0, pos_min, pos_max);
++                            }
++                        }
++
+                         // process the mtmd chunk
+                         // note: it submits its own decode, potentially be async
+                         //       so the timing is queued and flushed on the next sync
