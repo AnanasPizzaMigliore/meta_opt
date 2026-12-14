@@ -11,6 +11,7 @@ in Table 3 (to time exactly the outcomes reported there) and from the headset's 
 Table 2: the rows "VLM repeat" ... "OCR cross-check" (decisions from server reads); "Strict" = C/W when a day added
 to a month-year date counts as wrong. Tuned OCR only: ocr_conf_eval.py.
 """
+import os
 import collections
 import json
 import re
@@ -184,6 +185,8 @@ def main():
                     x["v"] = x[src]
                 a, n, rd = f(fr)
                 truth = None if c == "c" else tuple(re_.TRUTH[p])
+                if os.environ.get("RELABEL_P020C") and (p, c) == ("p020", "c"):   # sensitivity: this side prints the date
+                    truth = tuple(re_.TRUTH[p])
                 o = re_.outcome(a, truth)
                 cnt[o] += 1
                 cs[strict(o, a, truth)] += 1

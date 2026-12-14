@@ -853,3 +853,7 @@ prompt-second table; Figure 2(b) = alone / original / split; fix map pools both 
   Traces, prompt phase: late/1k GL 7.29, SL 2.97; wait p99 5.12 / 2.89 ms, max 10.46 / 8.77; late median 5.41 / 3.25 ms;
   0 late while decoding. VrApi vs trace tears 2,366 vs 2,356 (80 % of seconds equal). Wait split: CPU p99 <= 0.72 ms;
   queue share of a late job's wait 95 % (GL), 86 % (SL). In paper Table 3 (middle block) and Table 4 (Quill low rows).
+- 2026-12-14 mislabelled no-date side p020_c (prints the product's date): `RELABEL_P020C=1 python policies/replay_time.py`
+  scores it as dated. Headset-read rules of Table 6: no correct / wrong / false count changes (cross-check, OCR repeat,
+  gated VLM repeat abstain; single VLM read answers "no date"); only "VLM first date" (not in the paper) turns one
+  false date into a wrong one. Real time: every rule abstains on p020_c.
