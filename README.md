@@ -37,6 +37,9 @@ python live/matched_eval.py data/compositor/matched_split_trace_low_quill
 python live/matched_eval.py data/compositor/matched_ub_quill
 python live/matched_paired.py data/compositor/matched_split_trace_quill GD SD
 python live/matched_paired.py data/compositor/matched_split_trace_low_quill GL SL
+# Sec. 5 split-target sweep (F/S/W = 1/2.5/5 ms dispatches, default priority)
+python live/matched_eval.py data/compositor/matched_splitsweep_quill
+python live/matched_paired.py data/compositor/matched_splitsweep_quill GD FD   # likewise GD SD, GD WD, FD WD
 
 # Table 4 and Figure 2 (per-frame compositor traces), from the per-slice CSVs
 python live/trace_table.py
@@ -72,7 +75,7 @@ Figures are written to `figures/` (`fig_deadline.py`: `deadline3.pdf` in the rep
 |---|---|---|
 | Table 1 | `bench/table1.py`, `bench/table1_energy.py` | `data/measurements/latency_r{1,2,3}.jsonl`, `energy_battery.jsonl` |
 | Table 2 | `live/matched_eval.py`, `live/matched_paired.py` (driver: `bench/matched_gpu.py`, `live/run_split_session.sh`) | `data/compositor/matched_{disc,disc2_trace,toy}/` (blocks, per-read times and answers, VrApi log) |
-| Table 3 | as Table 2 | `data/compositor/matched_{split_quill,split_trace_quill,split_trace_low_quill,ub_quill}/` |
+| Table 3 | as Table 2 | `data/compositor/matched_{split_quill,split_trace_quill,split_trace_low_quill,ub_quill,splitsweep_quill}/` |
 | Table 4, Figure 2 | `live/trace_table.py`, `figures/fig_compositor_trace.py` (CSVs written by `live/compositor_trace.py` from the traces) | `data/compositor/{matched_disc2_trace,matched_split_trace_quill,matched_split_trace_low_quill}/compositor_slices.csv.gz`, `compositor_wait_split.csv.gz` |
 | Table 5 | `live/compositor_split.py`, `policies/live_eval.py` (session: `live/run_matched_live.sh`) | `data/compositor/matched_e2e_quill/` |
 | Table 6, Figure 3 | `policies/replay_time.py`, `policies/real_eval.py`, `policies/live_eval.py`, `policies/live_deadline.py`, `figures/fig_deadline.py` | `data/real/clips/`, `data/real/truth.json`, `data/measurements/replay_*.tsv`, `data/real/live2/live2_*.tsv` |
