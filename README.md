@@ -95,7 +95,7 @@ Figures are written to `figures/` (`fig_deadline.py`: `deadline3.pdf` in the rep
 | `policies/` | Localisation of real clips, VLM reads, the stopping rules (`reading_policy.py`, fixed before the held-out products were evaluated), offline evaluation and timing, live-run evaluation. |
 | `simulation/` | Simulated headset frames, OCR-only baseline, voting policies (paper Sec. 6.1, "In simulation"). |
 | `figures/` | Figures 2-4 and the shared plot style (`style.py`; Linux Biolinum if TinyTeX is installed, else the default font). |
-| `data/measurements/` | Raw headset measurements: latency (3 rounds), energy on battery, deployed accuracy on 544 crops, VLM replay reads, localisation timings (PP-OCRv5 and v6), the frame list, and saved outputs of the evaluation scripts. |
+| `data/measurements/` | Raw headset measurements: latency (3 rounds), energy on battery, deployed accuracy on 544 crops, the task-head identity check (`taskhead_identity/`: full vs restricted head, identical raw output on all 545 photos), VLM replay reads, localisation timings (PP-OCRv5 and v6), the frame list, and saved outputs of the evaluation scripts. |
 | `data/real/` | Ground truth for the 40 recorded products (`truth.json`, dates as printed, day first); per clip the localisation output (`meta.json`) and the VLM reads at the 1024- and 384-token caps (`clips/`, `clips_ppocrv6/`); live runs (`live2/`). |
 | `data/compositor/` | Reading-beside-rendering sessions: `blocks.tsv` (block order, start/end on the headset clock), the reader's output per block, and the per-second VrApi compositor log (`vrapi.log.gz`). |
 

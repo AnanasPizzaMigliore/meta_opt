@@ -1,0 +1,4907 @@
+{
+  "0003.jpg": {
+    "filename": "0003.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-24.\n{\"year\": 2026, \"month\": 6, \"day\": 24}",
+    "latency_s": 8.371,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 24
+  },
+  "0004.jpg": {
+    "filename": "0004.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-17.\n{\"year\": 2026, \"month\": 5, \"day\": 17}",
+    "latency_s": 8.794,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 17
+  },
+  "0005.jpg": {
+    "filename": "0005.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-03.\n{\"year\": 2026, \"month\": 5, \"day\": 3}",
+    "latency_s": 8.405,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 3
+  },
+  "0006.jpg": {
+    "filename": "0006.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-22.\n{\"year\": 2026, \"month\": 4, \"day\": 22}",
+    "latency_s": 8.36,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 22
+  },
+  "0007.jpg": {
+    "filename": "0007.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-22.\n{\"year\": 2026, \"month\": 4, \"day\": 22}",
+    "latency_s": 8.716,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 22
+  },
+  "0008.jpg": {
+    "filename": "0008.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.876,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0013.jpg": {
+    "filename": "0013.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-27.\n{\"year\": 2026, \"month\": 11, \"day\": 27}",
+    "latency_s": 8.451,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 27
+  },
+  "0015.jpg": {
+    "filename": "0015.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-??.\n{\"year\": 2027, \"month\": 5, \"day\": null}",
+    "latency_s": 8.443,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 5,
+    "day": null
+  },
+  "0016.jpg": {
+    "filename": "0016.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-??.\n{\"year\": 2026, \"month\": 12, \"day\": null}",
+    "latency_s": 8.483,
+    "gen_tokens": 41,
+    "year": 2026,
+    "month": 12,
+    "day": null
+  },
+  "0018.jpg": {
+    "filename": "0018.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.565,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0022.jpg": {
+    "filename": "0022.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.238,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "0023.jpg": {
+    "filename": "0023.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-25.\n{\"year\": 2026, \"month\": 8, \"day\": 25}",
+    "latency_s": 8.479,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 25
+  },
+  "0028.jpg": {
+    "filename": "0028.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-30.\n{\"year\": 2026, \"month\": 9, \"day\": 30}",
+    "latency_s": 8.421,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 30
+  },
+  "0031.jpg": {
+    "filename": "0031.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-06.\n{\"year\": 2026, \"month\": 5, \"day\": 6}",
+    "latency_s": 8.422,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 6
+  },
+  "0032.jpg": {
+    "filename": "0032.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-07.\n{\"year\": 2027, \"month\": 5, \"day\": 7}",
+    "latency_s": 8.439,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 5,
+    "day": 7
+  },
+  "0037.jpg": {
+    "filename": "0037.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-??.\n{\"year\": 2027, \"month\": 5, \"day\": null}",
+    "latency_s": 8.299,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 5,
+    "day": null
+  },
+  "0045.jpg": {
+    "filename": "0045.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-??.\n{\"year\": 2027, \"month\": 10, \"day\": null}",
+    "latency_s": 8.329,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 10,
+    "day": null
+  },
+  "0046.jpg": {
+    "filename": "0046.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.303,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0047.jpg": {
+    "filename": "0047.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-21.\n{\"year\": 2026, \"month\": 5, \"day\": 21}",
+    "latency_s": 8.325,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 21
+  },
+  "0048.jpg": {
+    "filename": "0048.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-15.\n{\"year\": 2026, \"month\": 8, \"day\": 15}",
+    "latency_s": 8.477,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 15
+  },
+  "0050.jpg": {
+    "filename": "0050.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-08.\n{\"year\": 2027, \"month\": 1, \"day\": 8}",
+    "latency_s": 8.511,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 1,
+    "day": 8
+  },
+  "0051.jpg": {
+    "filename": "0051.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-11.\n{\"year\": 2026, \"month\": 5, \"day\": 11}",
+    "latency_s": 8.422,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 11
+  },
+  "0056.jpg": {
+    "filename": "0056.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-??.\n{\"year\": 2027, \"month\": 10, \"day\": null}",
+    "latency_s": 8.381,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 10,
+    "day": null
+  },
+  "0062.jpg": {
+    "filename": "0062.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-28.\n{\"year\": 2026, \"month\": 9, \"day\": 28}",
+    "latency_s": 8.454,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 28
+  },
+  "0069.jpg": {
+    "filename": "0069.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-12.\n{\"year\": 2026, \"month\": 5, \"day\": 12}",
+    "latency_s": 8.495,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 12
+  },
+  "0070.jpg": {
+    "filename": "0070.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-22.\n{\"year\": 2026, \"month\": 7, \"day\": 22}",
+    "latency_s": 8.667,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 22
+  },
+  "0072.jpg": {
+    "filename": "0072.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-02.\n{\"year\": 2026, \"month\": 7, \"day\": 2}",
+    "latency_s": 8.474,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 2
+  },
+  "0079.jpg": {
+    "filename": "0079.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-15.\n{\"year\": 2026, \"month\": 11, \"day\": 15}",
+    "latency_s": 8.483,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 15
+  },
+  "0080.jpg": {
+    "filename": "0080.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.304,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "0081.jpg": {
+    "filename": "0081.jpg",
+    "raw_response": "The expiration date on the package reads 2027-11-??.\n{\"year\": 2027, \"month\": 11, \"day\": null}",
+    "latency_s": 8.563,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 11,
+    "day": null
+  },
+  "0083.jpg": {
+    "filename": "0083.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.626,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "0084.jpg": {
+    "filename": "0084.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-12.\n{\"year\": 2027, \"month\": 2, \"day\": 12}",
+    "latency_s": 8.43,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 12
+  },
+  "0086.jpg": {
+    "filename": "0086.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.266,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0088.jpg": {
+    "filename": "0088.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-31.\n{\"year\": 2027, \"month\": 1, \"day\": 31}",
+    "latency_s": 8.521,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 31
+  },
+  "0090.jpg": {
+    "filename": "0090.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-02.\n{\"year\": 2026, \"month\": 6, \"day\": 2}",
+    "latency_s": 8.424,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 2
+  },
+  "0097.jpg": {
+    "filename": "0097.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-16.\n{\"year\": 2027, \"month\": 3, \"day\": 16}",
+    "latency_s": 8.375,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 16
+  },
+  "0098.jpg": {
+    "filename": "0098.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-??.\n{\"year\": 2027, \"month\": 1, \"day\": null}",
+    "latency_s": 8.343,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 1,
+    "day": null
+  },
+  "0102.jpg": {
+    "filename": "0102.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-??.\n{\"year\": 2027, \"month\": 8, \"day\": null}",
+    "latency_s": 8.318,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 8,
+    "day": null
+  },
+  "0113.jpg": {
+    "filename": "0113.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-18.\n{\"year\": 2026, \"month\": 8, \"day\": 18}",
+    "latency_s": 8.182,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 18
+  },
+  "0117.jpg": {
+    "filename": "0117.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-09.\n{\"year\": 2026, \"month\": 12, \"day\": 9}",
+    "latency_s": 8.333,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 12,
+    "day": 9
+  },
+  "0126.jpg": {
+    "filename": "0126.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.524,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0129.jpg": {
+    "filename": "0129.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.306,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "0131.jpg": {
+    "filename": "0131.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.779,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0132.jpg": {
+    "filename": "0132.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-13.\n{\"year\": 2026, \"month\": 10, \"day\": 13}",
+    "latency_s": 8.425,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 13
+  },
+  "0133.jpg": {
+    "filename": "0133.jpg",
+    "raw_response": "The expiration date on the package reads 2028-10-??.\n{\"year\": 2028, \"month\": 10, \"day\": null}",
+    "latency_s": 8.315,
+    "gen_tokens": 41,
+    "year": 2028,
+    "month": 10,
+    "day": null
+  },
+  "0135.jpg": {
+    "filename": "0135.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.24,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "0142.jpg": {
+    "filename": "0142.jpg",
+    "raw_response": "The expiration date on the package reads 2027-11-??.\n{\"year\": 2027, \"month\": 11, \"day\": null}",
+    "latency_s": 8.416,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 11,
+    "day": null
+  },
+  "0143.jpg": {
+    "filename": "0143.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-28.\n{\"year\": 2026, \"month\": 8, \"day\": 28}",
+    "latency_s": 8.487,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 28
+  },
+  "0144.jpg": {
+    "filename": "0144.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.234,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "0145.jpg": {
+    "filename": "0145.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-14.\n{\"year\": 2026, \"month\": 5, \"day\": 14}",
+    "latency_s": 8.61,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 14
+  },
+  "0153.jpg": {
+    "filename": "0153.jpg",
+    "raw_response": "The expiration date on the package reads 2028-02-21.\n{\"year\": 2028, \"month\": 2, \"day\": 21}",
+    "latency_s": 8.481,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 2,
+    "day": 21
+  },
+  "0160.jpg": {
+    "filename": "0160.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-??.\n{\"year\": 2026, \"month\": 5, \"day\": null}",
+    "latency_s": 8.29,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 5,
+    "day": null
+  },
+  "0161.jpg": {
+    "filename": "0161.jpg",
+    "raw_response": "The expiration date on the package reads ????-??-20-05.\n{\"year\": null, \"month\": null, \"day\": 20, \"day\": 5}",
+    "latency_s": 8.637,
+    "gen_tokens": 43,
+    "year": null,
+    "month": null,
+    "day": 5
+  },
+  "0173.jpg": {
+    "filename": "0173.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-11.\n{\"year\": 2026, \"month\": 10, \"day\": 11}",
+    "latency_s": 8.539,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 11
+  },
+  "0175.jpg": {
+    "filename": "0175.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-28.\n{\"year\": 2026, \"month\": 9, \"day\": 28}",
+    "latency_s": 8.39,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 28
+  },
+  "0184.jpg": {
+    "filename": "0184.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.257,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0185.jpg": {
+    "filename": "0185.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.601,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0187.jpg": {
+    "filename": "0187.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.359,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "0191.jpg": {
+    "filename": "0191.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-19.\n{\"year\": 2026, \"month\": 9, \"day\": 19}",
+    "latency_s": 8.525,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 19
+  },
+  "0192.jpg": {
+    "filename": "0192.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-??.\n{\"year\": 2027, \"month\": 12, \"day\": null}",
+    "latency_s": 8.355,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 12,
+    "day": null
+  },
+  "0195.jpg": {
+    "filename": "0195.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.061,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0202.jpg": {
+    "filename": "0202.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-01.\n{\"year\": 2027, \"month\": 12, \"day\": 1}",
+    "latency_s": 8.263,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 12,
+    "day": 1
+  },
+  "0213.jpg": {
+    "filename": "0213.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-15.\n{\"year\": 2026, \"month\": 12, \"day\": 15}",
+    "latency_s": 8.415,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 15
+  },
+  "0218.jpg": {
+    "filename": "0218.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-04.\n{\"year\": 2027, \"month\": 3, \"day\": 4}",
+    "latency_s": 8.374,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 3,
+    "day": 4
+  },
+  "0219.jpg": {
+    "filename": "0219.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.295,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0220.jpg": {
+    "filename": "0220.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-06.\n{\"year\": 2027, \"month\": 5, \"day\": 6}",
+    "latency_s": 8.246,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 5,
+    "day": 6
+  },
+  "0226.jpg": {
+    "filename": "0226.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.316,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "0228.jpg": {
+    "filename": "0228.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-03.\n{\"year\": 2026, \"month\": 9, \"day\": 3}",
+    "latency_s": 8.374,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 3
+  },
+  "0230.jpg": {
+    "filename": "0230.jpg",
+    "raw_response": "The expiration date on the package reads 2028-02-25.\n{\"year\": 2028, \"month\": 2, \"day\": 25}",
+    "latency_s": 8.355,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 2,
+    "day": 25
+  },
+  "0231.jpg": {
+    "filename": "0231.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-10.\n{\"year\": 2026, \"month\": 10, \"day\": 10}",
+    "latency_s": 8.576,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 10
+  },
+  "0233.jpg": {
+    "filename": "0233.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.404,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0235.jpg": {
+    "filename": "0235.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-27.\n{\"year\": 2027, \"month\": 12, \"day\": 27}",
+    "latency_s": 8.409,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 12,
+    "day": 27
+  },
+  "0238.jpg": {
+    "filename": "0238.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-30.\n{\"year\": 2027, \"month\": 9, \"day\": 30}",
+    "latency_s": 8.549,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 9,
+    "day": 30
+  },
+  "0239.jpg": {
+    "filename": "0239.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-08.\n{\"year\": 2026, \"month\": 5, \"day\": 8}",
+    "latency_s": 8.293,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 8
+  },
+  "0242.jpg": {
+    "filename": "0242.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-17.\n{\"year\": 2027, \"month\": 2, \"day\": 17}",
+    "latency_s": 8.462,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 17
+  },
+  "0243.jpg": {
+    "filename": "0243.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.514,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "0248.jpg": {
+    "filename": "0248.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-08.\n{\"year\": 2027, \"month\": 1, \"day\": 8}",
+    "latency_s": 8.481,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 1,
+    "day": 8
+  },
+  "0249.jpg": {
+    "filename": "0249.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.574,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0252.jpg": {
+    "filename": "0252.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-27.\n{\"year\": 2026, \"month\": 9, \"day\": 27}",
+    "latency_s": 8.484,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 27
+  },
+  "0255.jpg": {
+    "filename": "0255.jpg",
+    "raw_response": "The expiration date on the package reads 2028-04-23.\n{\"year\": 2028, \"month\": 4, \"day\": 23}",
+    "latency_s": 8.297,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 4,
+    "day": 23
+  },
+  "0256.jpg": {
+    "filename": "0256.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-24.\n{\"year\": 2027, \"month\": 2, \"day\": 24}",
+    "latency_s": 8.779,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 24
+  },
+  "0258.jpg": {
+    "filename": "0258.jpg",
+    "raw_response": "The expiration date on the package reads 2029-12-31.\n{\"year\": 2029, \"month\": 12, \"day\": 31}",
+    "latency_s": 8.473,
+    "gen_tokens": 44,
+    "year": 2029,
+    "month": 12,
+    "day": 31
+  },
+  "0269.jpg": {
+    "filename": "0269.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-09.\n{\"year\": 2026, \"month\": 6, \"day\": 9}",
+    "latency_s": 8.308,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 9
+  },
+  "0272.jpg": {
+    "filename": "0272.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.61,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "0274.jpg": {
+    "filename": "0274.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.94,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0275.jpg": {
+    "filename": "0275.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-??.\n{\"year\": 2027, \"month\": 8, \"day\": null}",
+    "latency_s": 8.29,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 8,
+    "day": null
+  },
+  "0282.jpg": {
+    "filename": "0282.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.046,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0283.jpg": {
+    "filename": "0283.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.028,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0284.jpg": {
+    "filename": "0284.jpg",
+    "raw_response": "The expiration date on the package reads 2028-12-??.\n{\"year\": 2028, \"month\": 12, \"day\": null}",
+    "latency_s": 8.149,
+    "gen_tokens": 41,
+    "year": 2028,
+    "month": 12,
+    "day": null
+  },
+  "0285.jpg": {
+    "filename": "0285.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-??.\n{\"year\": 2027, \"month\": 5, \"day\": null}",
+    "latency_s": 8.293,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 5,
+    "day": null
+  },
+  "0287.jpg": {
+    "filename": "0287.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-22.\n{\"year\": 2027, \"month\": 7, \"day\": 22}",
+    "latency_s": 8.323,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 7,
+    "day": 22
+  },
+  "0289.jpg": {
+    "filename": "0289.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-??.\n{\"year\": 2027, \"month\": 12, \"day\": null}",
+    "latency_s": 8.423,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 12,
+    "day": null
+  },
+  "0294.jpg": {
+    "filename": "0294.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-03.\n{\"year\": 2026, \"month\": 7, \"day\": 3}",
+    "latency_s": 8.469,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 3
+  },
+  "0296.jpg": {
+    "filename": "0296.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-30.\n{\"year\": 2026, \"month\": 5, \"day\": 30}",
+    "latency_s": 8.448,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 30
+  },
+  "0299.jpg": {
+    "filename": "0299.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-03.\n{\"year\": 2026, \"month\": 7, \"day\": 3}",
+    "latency_s": 8.345,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 3
+  },
+  "0312.jpg": {
+    "filename": "0312.jpg",
+    "raw_response": "The expiration date on the package reads 2029-02-??.\n{\"year\": 2029, \"month\": 2, \"day\": null}",
+    "latency_s": 8.516,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 2,
+    "day": null
+  },
+  "0314.jpg": {
+    "filename": "0314.jpg",
+    "raw_response": "The expiration date on the package reads 2029-01-??.\n{\"year\": 2029, \"month\": 1, \"day\": null}",
+    "latency_s": 8.395,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 1,
+    "day": null
+  },
+  "0315.jpg": {
+    "filename": "0315.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.04,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0316.jpg": {
+    "filename": "0316.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-14.\n{\"year\": 2026, \"month\": 5, \"day\": 14}",
+    "latency_s": 8.334,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 14
+  },
+  "0317.jpg": {
+    "filename": "0317.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-28.\n{\"year\": 2027, \"month\": 8, \"day\": 28}",
+    "latency_s": 8.41,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 8,
+    "day": 28
+  },
+  "0320.jpg": {
+    "filename": "0320.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-06.\n{\"year\": 2026, \"month\": 5, \"day\": 6}",
+    "latency_s": 8.309,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 6
+  },
+  "0321.jpg": {
+    "filename": "0321.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-27.\n{\"year\": 2027, \"month\": 4, \"day\": 27}",
+    "latency_s": 8.489,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 27
+  },
+  "0322.jpg": {
+    "filename": "0322.jpg",
+    "raw_response": "The expiration date on the package reads ????-05-12.\n{\"year\": null, \"month\": 5, \"day\": 12}",
+    "latency_s": 8.225,
+    "gen_tokens": 36,
+    "year": null,
+    "month": 5,
+    "day": 12
+  },
+  "0332.jpg": {
+    "filename": "0332.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-11.\n{\"year\": 2027, \"month\": 1, \"day\": 11}",
+    "latency_s": 8.363,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 11
+  },
+  "0333.jpg": {
+    "filename": "0333.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-25.\n{\"year\": 2027, \"month\": 4, \"day\": 25}",
+    "latency_s": 8.477,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 25
+  },
+  "0336.jpg": {
+    "filename": "0336.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-28.\n{\"year\": 2026, \"month\": 9, \"day\": 28}",
+    "latency_s": 8.334,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 28
+  },
+  "0338.jpg": {
+    "filename": "0338.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-15.\n{\"year\": 2026, \"month\": 6, \"day\": 15}",
+    "latency_s": 8.484,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 15
+  },
+  "0345.jpg": {
+    "filename": "0345.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.021,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0346.jpg": {
+    "filename": "0346.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-16.\n{\"year\": 2026, \"month\": 7, \"day\": 16}",
+    "latency_s": 8.453,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 16
+  },
+  "0348.jpg": {
+    "filename": "0348.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-19.\n{\"year\": 2026, \"month\": 5, \"day\": 19}",
+    "latency_s": 8.438,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 19
+  },
+  "0352.jpg": {
+    "filename": "0352.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-17.\n{\"year\": 2026, \"month\": 12, \"day\": 17}",
+    "latency_s": 8.392,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 17
+  },
+  "0355.jpg": {
+    "filename": "0355.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-22.\n{\"year\": 2026, \"month\": 8, \"day\": 22}",
+    "latency_s": 8.334,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 22
+  },
+  "0360.jpg": {
+    "filename": "0360.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-??.\n{\"year\": 2026, \"month\": 10, \"day\": null}",
+    "latency_s": 8.491,
+    "gen_tokens": 41,
+    "year": 2026,
+    "month": 10,
+    "day": null
+  },
+  "0363.jpg": {
+    "filename": "0363.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-13.\n{\"year\": 2026, \"month\": 8, \"day\": 13}",
+    "latency_s": 8.483,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 13
+  },
+  "0375.jpg": {
+    "filename": "0375.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.867,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0383.jpg": {
+    "filename": "0383.jpg",
+    "raw_response": "The expiration date on the package reads 2029-04-??.\n{\"year\": 2029, \"month\": 4, \"day\": null}",
+    "latency_s": 8.347,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 4,
+    "day": null
+  },
+  "0386.jpg": {
+    "filename": "0386.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-09.\n{\"year\": 2026, \"month\": 5, \"day\": 9}",
+    "latency_s": 8.269,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 9
+  },
+  "0387.jpg": {
+    "filename": "0387.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.202,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0390.jpg": {
+    "filename": "0390.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.969,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0406.jpg": {
+    "filename": "0406.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-29.\n{\"year\": 2026, \"month\": 4, \"day\": 29}",
+    "latency_s": 8.534,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 29
+  },
+  "0412.jpg": {
+    "filename": "0412.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-28.\n{\"year\": 2026, \"month\": 4, \"day\": 28}",
+    "latency_s": 8.566,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 28
+  },
+  "0413.jpg": {
+    "filename": "0413.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-28.\n{\"year\": 2026, \"month\": 4, \"day\": 28}",
+    "latency_s": 8.593,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 28
+  },
+  "0414.jpg": {
+    "filename": "0414.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.841,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0415.jpg": {
+    "filename": "0415.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-29.\n{\"year\": 2026, \"month\": 4, \"day\": 29}",
+    "latency_s": 8.218,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 29
+  },
+  "0417.jpg": {
+    "filename": "0417.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-28.\n{\"year\": 2026, \"month\": 8, \"day\": 28}",
+    "latency_s": 8.327,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 28
+  },
+  "0420.jpg": {
+    "filename": "0420.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.254,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0431.jpg": {
+    "filename": "0431.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-29.\n{\"year\": 2026, \"month\": 4, \"day\": 29}",
+    "latency_s": 8.292,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 29
+  },
+  "0435.jpg": {
+    "filename": "0435.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.85,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0436.jpg": {
+    "filename": "0436.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-29.\n{\"year\": 2026, \"month\": 4, \"day\": 29}",
+    "latency_s": 8.442,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 29
+  },
+  "0437.jpg": {
+    "filename": "0437.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.981,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0442.jpg": {
+    "filename": "0442.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-29.\n{\"year\": 2026, \"month\": 9, \"day\": 29}",
+    "latency_s": 8.442,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 29
+  },
+  "0448.jpg": {
+    "filename": "0448.jpg",
+    "raw_response": "The expiration date on the package reads ????-05-06.\n{\"year\": null, \"month\": 5, \"day\": 6}",
+    "latency_s": 8.3,
+    "gen_tokens": 35,
+    "year": null,
+    "month": 5,
+    "day": 6
+  },
+  "0451.jpg": {
+    "filename": "0451.jpg",
+    "raw_response": "The expiration date on the package reads ????-05-04.\n{\"year\": null, \"month\": 5, \"day\": 4}",
+    "latency_s": 8.165,
+    "gen_tokens": 35,
+    "year": null,
+    "month": 5,
+    "day": 4
+  },
+  "0456.jpg": {
+    "filename": "0456.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-28.\n{\"year\": 2026, \"month\": 4, \"day\": 28}",
+    "latency_s": 8.576,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 28
+  },
+  "0457.jpg": {
+    "filename": "0457.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.36,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0458.jpg": {
+    "filename": "0458.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.998,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0460.jpg": {
+    "filename": "0460.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.007,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0463.jpg": {
+    "filename": "0463.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.292,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0464.jpg": {
+    "filename": "0464.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-11.\n{\"year\": 2026, \"month\": 5, \"day\": 11}",
+    "latency_s": 8.371,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 11
+  },
+  "0472.jpg": {
+    "filename": "0472.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-17.\n{\"year\": 2026, \"month\": 5, \"day\": 17}",
+    "latency_s": 8.609,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 17
+  },
+  "0474.jpg": {
+    "filename": "0474.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-16.\n{\"year\": 2026, \"month\": 6, \"day\": 16}",
+    "latency_s": 8.519,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 16
+  },
+  "0476.jpg": {
+    "filename": "0476.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-20.\n{\"year\": 2026, \"month\": 5, \"day\": 20}",
+    "latency_s": 8.452,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 20
+  },
+  "0481.jpg": {
+    "filename": "0481.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-23.\n{\"year\": 2026, \"month\": 5, \"day\": 23}",
+    "latency_s": 8.507,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 23
+  },
+  "0485.jpg": {
+    "filename": "0485.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-24.\n{\"year\": 2026, \"month\": 4, \"day\": 24}",
+    "latency_s": 8.578,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 24
+  },
+  "0486.jpg": {
+    "filename": "0486.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-28.\n{\"year\": 2026, \"month\": 4, \"day\": 28}",
+    "latency_s": 8.48,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 28
+  },
+  "0495.jpg": {
+    "filename": "0495.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-10.\n{\"year\": 2026, \"month\": 8, \"day\": 10}",
+    "latency_s": 8.434,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 10
+  },
+  "0497.jpg": {
+    "filename": "0497.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-07.\n{\"year\": 2026, \"month\": 6, \"day\": 7}",
+    "latency_s": 8.332,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 7
+  },
+  "0498.jpg": {
+    "filename": "0498.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-21.\n{\"year\": 2026, \"month\": 9, \"day\": 21}",
+    "latency_s": 8.483,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 21
+  },
+  "0504.jpg": {
+    "filename": "0504.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-22.\n{\"year\": 2026, \"month\": 4, \"day\": 22}",
+    "latency_s": 8.377,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 22
+  },
+  "0506.jpg": {
+    "filename": "0506.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-15.\n{\"year\": 2026, \"month\": 9, \"day\": 15}",
+    "latency_s": 8.478,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 15
+  },
+  "0508.jpg": {
+    "filename": "0508.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-02.\n{\"year\": 2026, \"month\": 10, \"day\": 2}",
+    "latency_s": 8.433,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 10,
+    "day": 2
+  },
+  "0509.jpg": {
+    "filename": "0509.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-04.\n{\"year\": 2026, \"month\": 9, \"day\": 4}",
+    "latency_s": 8.296,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 4
+  },
+  "0510.jpg": {
+    "filename": "0510.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-30.\n{\"year\": 2026, \"month\": 12, \"day\": 30}",
+    "latency_s": 8.298,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 30
+  },
+  "0517.jpg": {
+    "filename": "0517.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-05.\n{\"year\": 2026, \"month\": 5, \"day\": 5}",
+    "latency_s": 8.47,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 5
+  },
+  "0518.jpg": {
+    "filename": "0518.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-16.\n{\"year\": 2026, \"month\": 5, \"day\": 16}",
+    "latency_s": 8.54,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 16
+  },
+  "0521.jpg": {
+    "filename": "0521.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-21.\n{\"year\": 2026, \"month\": 6, \"day\": 21}",
+    "latency_s": 8.352,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 21
+  },
+  "0522.jpg": {
+    "filename": "0522.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-18.\n{\"year\": 2026, \"month\": 7, \"day\": 18}",
+    "latency_s": 8.478,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 18
+  },
+  "0530.jpg": {
+    "filename": "0530.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-22.\n{\"year\": 2027, \"month\": 1, \"day\": 22}",
+    "latency_s": 8.412,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 22
+  },
+  "0531.jpg": {
+    "filename": "0531.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-17.\n{\"year\": 2026, \"month\": 6, \"day\": 17}",
+    "latency_s": 8.6,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 17
+  },
+  "0535.jpg": {
+    "filename": "0535.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.326,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0536.jpg": {
+    "filename": "0536.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-26.\n{\"year\": 2026, \"month\": 11, \"day\": 26}",
+    "latency_s": 8.385,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 26
+  },
+  "0537.jpg": {
+    "filename": "0537.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-07.\n{\"year\": 2027, \"month\": 2, \"day\": 7}",
+    "latency_s": 8.394,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 2,
+    "day": 7
+  },
+  "0539.jpg": {
+    "filename": "0539.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-19.\n{\"year\": 2026, \"month\": 9, \"day\": 19}",
+    "latency_s": 8.398,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 19
+  },
+  "0540.jpg": {
+    "filename": "0540.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-20.\n{\"year\": 2026, \"month\": 8, \"day\": 20}",
+    "latency_s": 8.525,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 20
+  },
+  "0548.jpg": {
+    "filename": "0548.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-26.\n{\"year\": 2026, \"month\": 5, \"day\": 26}",
+    "latency_s": 8.384,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 26
+  },
+  "0549.jpg": {
+    "filename": "0549.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-22.\n{\"year\": 2026, \"month\": 5, \"day\": 22}",
+    "latency_s": 8.487,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 22
+  },
+  "0550.jpg": {
+    "filename": "0550.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-16.\n{\"year\": 2026, \"month\": 5, \"day\": 16}",
+    "latency_s": 8.236,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 16
+  },
+  "0554.jpg": {
+    "filename": "0554.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-25.\n{\"year\": 2026, \"month\": 5, \"day\": 25}",
+    "latency_s": 8.437,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 25
+  },
+  "0555.jpg": {
+    "filename": "0555.jpg",
+    "raw_response": "The expiration date on the package reads ????-05-14.\n{\"year\": null, \"month\": 5, \"day\": 14}",
+    "latency_s": 8.166,
+    "gen_tokens": 36,
+    "year": null,
+    "month": 5,
+    "day": 14
+  },
+  "0556.jpg": {
+    "filename": "0556.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-22.\n{\"year\": 2026, \"month\": 5, \"day\": 22}",
+    "latency_s": 8.43,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 22
+  },
+  "0557.jpg": {
+    "filename": "0557.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-17.\n{\"year\": 2027, \"month\": 5, \"day\": 17}",
+    "latency_s": 8.377,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 17
+  },
+  "0559.jpg": {
+    "filename": "0559.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-20.\n{\"year\": 2026, \"month\": 5, \"day\": 20}",
+    "latency_s": 8.347,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 20
+  },
+  "0569.jpg": {
+    "filename": "0569.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-10.\n{\"year\": 2026, \"month\": 6, \"day\": 10}",
+    "latency_s": 8.488,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 10
+  },
+  "0575.jpg": {
+    "filename": "0575.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-8.\n{\"year\": 2027, \"month\": 12, \"day\": 8}",
+    "latency_s": 8.322,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 12,
+    "day": 8
+  },
+  "0577.jpg": {
+    "filename": "0577.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-14.\n{\"year\": 2027, \"month\": 3, \"day\": 14}",
+    "latency_s": 8.373,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 14
+  },
+  "0585.jpg": {
+    "filename": "0585.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-31.\n{\"year\": 2027, \"month\": 10, \"day\": 31}",
+    "latency_s": 8.339,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 10,
+    "day": 31
+  },
+  "0589.jpg": {
+    "filename": "0589.jpg",
+    "raw_response": "The expiration date on the package reads 2026-03-??.\n{\"year\": 2026, \"month\": 3, \"day\": null}",
+    "latency_s": 8.314,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 3,
+    "day": null
+  },
+  "0590.jpg": {
+    "filename": "0590.jpg",
+    "raw_response": "The expiration date on the package reads 2029-01-10.\n{\"year\": 2029, \"month\": 1, \"day\": 10}",
+    "latency_s": 8.369,
+    "gen_tokens": 43,
+    "year": 2029,
+    "month": 1,
+    "day": 10
+  },
+  "0592.jpg": {
+    "filename": "0592.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-24.\n{\"year\": 2027, \"month\": 4, \"day\": 24}",
+    "latency_s": 8.449,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 24
+  },
+  "0594.jpg": {
+    "filename": "0594.jpg",
+    "raw_response": "The expiration date on the package reads 2029-02-09.\n{\"year\": 2029, \"month\": 2, \"day\": 9}",
+    "latency_s": 8.479,
+    "gen_tokens": 42,
+    "year": 2029,
+    "month": 2,
+    "day": 9
+  },
+  "0599.jpg": {
+    "filename": "0599.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.388,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0600.jpg": {
+    "filename": "0600.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-11.\n{\"year\": 2026, \"month\": 11, \"day\": 11}",
+    "latency_s": 8.446,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 11
+  },
+  "0606.jpg": {
+    "filename": "0606.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-21.\n{\"year\": 2026, \"month\": 12, \"day\": 21}",
+    "latency_s": 8.54,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 21
+  },
+  "0613.jpg": {
+    "filename": "0613.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-09.\n{\"year\": 2026, \"month\": 11, \"day\": 9}",
+    "latency_s": 8.346,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 11,
+    "day": 9
+  },
+  "0615.jpg": {
+    "filename": "0615.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-18.\n{\"year\": 2027, \"month\": 2, \"day\": 18}",
+    "latency_s": 8.397,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 18
+  },
+  "0623.jpg": {
+    "filename": "0623.jpg",
+    "raw_response": "The expiration date on the package reads 2028-06-??.\n{\"year\": 2028, \"month\": 6, \"day\": null}",
+    "latency_s": 8.361,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 6,
+    "day": null
+  },
+  "0629.jpg": {
+    "filename": "0629.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-31.\n{\"year\": 2027, \"month\": 1, \"day\": 31}",
+    "latency_s": 8.384,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 31
+  },
+  "0630.jpg": {
+    "filename": "0630.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-11.\n{\"year\": 2027, \"month\": 3, \"day\": 11}",
+    "latency_s": 8.374,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 11
+  },
+  "0635.jpg": {
+    "filename": "0635.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-05.\n{\"year\": 2027, \"month\": 7, \"day\": 5}",
+    "latency_s": 8.253,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 7,
+    "day": 5
+  },
+  "0636.jpg": {
+    "filename": "0636.jpg",
+    "raw_response": "The expiration date on the package reads 2026-02-26.\n{\"year\": 2026, \"month\": 2, \"day\": 26}",
+    "latency_s": 8.511,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 2,
+    "day": 26
+  },
+  "0639.jpg": {
+    "filename": "0639.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-04.\n{\"year\": 2027, \"month\": 9, \"day\": 4}",
+    "latency_s": 8.533,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 9,
+    "day": 4
+  },
+  "0640.jpg": {
+    "filename": "0640.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.434,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0650.jpg": {
+    "filename": "0650.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.364,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0652.jpg": {
+    "filename": "0652.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.025,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0656.jpg": {
+    "filename": "0656.jpg",
+    "raw_response": "The expiration date on the package reads 2028-01-??.\n{\"year\": 2028, \"month\": 1, \"day\": null}",
+    "latency_s": 8.303,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 1,
+    "day": null
+  },
+  "0657.jpg": {
+    "filename": "0657.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-02.\n{\"year\": 2026, \"month\": 5, \"day\": 2}",
+    "latency_s": 8.382,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 2
+  },
+  "0667.jpg": {
+    "filename": "0667.jpg",
+    "raw_response": "The expiration date on the package reads 2027-11-18.\n{\"year\": 2027, \"month\": 11, \"day\": 18}",
+    "latency_s": 8.586,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 11,
+    "day": 18
+  },
+  "0669.jpg": {
+    "filename": "0669.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-01.\n{\"year\": 2027, \"month\": 2, \"day\": 1}",
+    "latency_s": 8.503,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 2,
+    "day": 1
+  },
+  "0678.jpg": {
+    "filename": "0678.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-02.\n{\"year\": 2027, \"month\": 1, \"day\": 2}",
+    "latency_s": 8.357,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 1,
+    "day": 2
+  },
+  "0684.jpg": {
+    "filename": "0684.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-01.\n{\"year\": 2027, \"month\": 10, \"day\": 1}",
+    "latency_s": 8.506,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 10,
+    "day": 1
+  },
+  "0687.jpg": {
+    "filename": "0687.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-30.\n{\"year\": 2026, \"month\": 10, \"day\": 30}",
+    "latency_s": 8.672,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 30
+  },
+  "0693.jpg": {
+    "filename": "0693.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.241,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "0698.jpg": {
+    "filename": "0698.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.419,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "0703.jpg": {
+    "filename": "0703.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-27.\n{\"year\": 2027, \"month\": 5, \"day\": 27}",
+    "latency_s": 8.446,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 27
+  },
+  "0707.jpg": {
+    "filename": "0707.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.494,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0711.jpg": {
+    "filename": "0711.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-27.\n{\"year\": 2026, \"month\": 7, \"day\": 27}",
+    "latency_s": 8.365,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 27
+  },
+  "0713.jpg": {
+    "filename": "0713.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-09.\n{\"year\": 2027, \"month\": 2, \"day\": 9}",
+    "latency_s": 8.642,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 2,
+    "day": 9
+  },
+  "0716.jpg": {
+    "filename": "0716.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-06.\n{\"year\": 2027, \"month\": 9, \"day\": 6}",
+    "latency_s": 8.461,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 9,
+    "day": 6
+  },
+  "0719.jpg": {
+    "filename": "0719.jpg",
+    "raw_response": "The expiration date on the package reads 2029-02-??.\n{\"year\": 2029, \"month\": 2, \"day\": null}",
+    "latency_s": 8.598,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 2,
+    "day": null
+  },
+  "0722.jpg": {
+    "filename": "0722.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.202,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "0723.jpg": {
+    "filename": "0723.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.383,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "0724.jpg": {
+    "filename": "0724.jpg",
+    "raw_response": "The expiration date on the package reads 2029-04-??.\n{\"year\": 2029, \"month\": 4, \"day\": null}",
+    "latency_s": 8.398,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 4,
+    "day": null
+  },
+  "0726.jpg": {
+    "filename": "0726.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.286,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0729.jpg": {
+    "filename": "0729.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-30.\n{\"year\": 2026, \"month\": 8, \"day\": 30}",
+    "latency_s": 8.351,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 30
+  },
+  "0732.jpg": {
+    "filename": "0732.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-10.\n{\"year\": 2027, \"month\": 2, \"day\": 10}",
+    "latency_s": 8.364,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 10
+  },
+  "0737.jpg": {
+    "filename": "0737.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-18.\n{\"year\": 2026, \"month\": 6, \"day\": 18}",
+    "latency_s": 8.36,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 18
+  },
+  "0747.jpg": {
+    "filename": "0747.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-05.\n{\"year\": 2026, \"month\": 5, \"day\": 5}",
+    "latency_s": 8.415,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 5,
+    "day": 5
+  },
+  "0749.jpg": {
+    "filename": "0749.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-16.\n{\"year\": 2026, \"month\": 7, \"day\": 16}",
+    "latency_s": 8.35,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 16
+  },
+  "0760.jpg": {
+    "filename": "0760.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-12.\n{\"year\": 2027, \"month\": 2, \"day\": 12}",
+    "latency_s": 8.295,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 12
+  },
+  "0762.jpg": {
+    "filename": "0762.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-19.\n{\"year\": 2026, \"month\": 9, \"day\": 19}",
+    "latency_s": 8.506,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 19
+  },
+  "0763.jpg": {
+    "filename": "0763.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-16.\n{\"year\": 2026, \"month\": 7, \"day\": 16}",
+    "latency_s": 8.476,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 16
+  },
+  "0765.jpg": {
+    "filename": "0765.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-25.\n{\"year\": 2026, \"month\": 7, \"day\": 25}",
+    "latency_s": 8.317,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 25
+  },
+  "0770.jpg": {
+    "filename": "0770.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-06.\n{\"year\": 2026, \"month\": 9, \"day\": 6}",
+    "latency_s": 8.556,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 6
+  },
+  "0773.jpg": {
+    "filename": "0773.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-08.\n{\"year\": 2026, \"month\": 6, \"day\": 8}",
+    "latency_s": 8.401,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 8
+  },
+  "0775.jpg": {
+    "filename": "0775.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-26.\n{\"year\": 2026, \"month\": 9, \"day\": 26}",
+    "latency_s": 8.558,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 26
+  },
+  "0778.jpg": {
+    "filename": "0778.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-19.\n{\"year\": 2026, \"month\": 5, \"day\": 19}",
+    "latency_s": 8.432,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 19
+  },
+  "0780.jpg": {
+    "filename": "0780.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-31.\n{\"year\": 2026, \"month\": 8, \"day\": 31}",
+    "latency_s": 8.384,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 31
+  },
+  "0783.jpg": {
+    "filename": "0783.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-19.\n{\"year\": 2026, \"month\": 7, \"day\": 19}",
+    "latency_s": 8.467,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 19
+  },
+  "0785.jpg": {
+    "filename": "0785.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-29.\n{\"year\": 2026, \"month\": 11, \"day\": 29}",
+    "latency_s": 8.617,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 29
+  },
+  "0786.jpg": {
+    "filename": "0786.jpg",
+    "raw_response": "The expiration date on the package reads 2028-10-17.\n{\"year\": 2028, \"month\": 10, \"day\": 17}",
+    "latency_s": 8.567,
+    "gen_tokens": 44,
+    "year": 2028,
+    "month": 10,
+    "day": 17
+  },
+  "0788.jpg": {
+    "filename": "0788.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.741,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "0793.jpg": {
+    "filename": "0793.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-06.\n{\"year\": 2026, \"month\": 6, \"day\": 6}",
+    "latency_s": 8.465,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 6
+  },
+  "0800.jpg": {
+    "filename": "0800.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.262,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "0801.jpg": {
+    "filename": "0801.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-12.\n{\"year\": 2026, \"month\": 9, \"day\": 12}",
+    "latency_s": 8.353,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 12
+  },
+  "0803.jpg": {
+    "filename": "0803.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-14.\n{\"year\": 2026, \"month\": 10, \"day\": 14}",
+    "latency_s": 8.427,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 14
+  },
+  "0812.jpg": {
+    "filename": "0812.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-08.\n{\"year\": 2026, \"month\": 7, \"day\": 8}",
+    "latency_s": 8.488,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 8
+  },
+  "0813.jpg": {
+    "filename": "0813.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-31.\n{\"year\": 2026, \"month\": 5, \"day\": 31}",
+    "latency_s": 8.407,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 31
+  },
+  "0814.jpg": {
+    "filename": "0814.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-18.\n{\"year\": 2026, \"month\": 7, \"day\": 18}",
+    "latency_s": 8.539,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 18
+  },
+  "0815.jpg": {
+    "filename": "0815.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-10.\n{\"year\": 2026, \"month\": 6, \"day\": 10}",
+    "latency_s": 8.42,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 10
+  },
+  "0817.jpg": {
+    "filename": "0817.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-13.\n{\"year\": 2026, \"month\": 7, \"day\": 13}",
+    "latency_s": 8.421,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 13
+  },
+  "0821.jpg": {
+    "filename": "0821.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-10.\n{\"year\": 2026, \"month\": 8, \"day\": 10}",
+    "latency_s": 8.512,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 10
+  },
+  "0823.jpg": {
+    "filename": "0823.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-17.\n{\"year\": 2026, \"month\": 10, \"day\": 17}",
+    "latency_s": 8.407,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 17
+  },
+  "0825.jpg": {
+    "filename": "0825.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-06.\n{\"year\": 2026, \"month\": 7, \"day\": 6}",
+    "latency_s": 8.464,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 6
+  },
+  "0833.jpg": {
+    "filename": "0833.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-18.\n{\"year\": 2027, \"month\": 7, \"day\": 18}",
+    "latency_s": 10.082,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 7,
+    "day": 18
+  },
+  "0835.jpg": {
+    "filename": "0835.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-15.\n{\"year\": 2027, \"month\": 9, \"day\": 15}",
+    "latency_s": 11.267,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 9,
+    "day": 15
+  },
+  "0837.jpg": {
+    "filename": "0837.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-14.\n{\"year\": 2027, \"month\": 3, \"day\": 14}",
+    "latency_s": 15.684,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 14
+  },
+  "0839.jpg": {
+    "filename": "0839.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-01.\n{\"year\": 2027, \"month\": 7, \"day\": 1}",
+    "latency_s": 8.647,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 7,
+    "day": 1
+  },
+  "0845.jpg": {
+    "filename": "0845.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-16.\n{\"year\": 2026, \"month\": 10, \"day\": 16}",
+    "latency_s": 8.43,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 16
+  },
+  "0848.jpg": {
+    "filename": "0848.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-10.\n{\"year\": 2027, \"month\": 8, \"day\": 10}",
+    "latency_s": 8.634,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 8,
+    "day": 10
+  },
+  "0849.jpg": {
+    "filename": "0849.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-13.\n{\"year\": 2027, \"month\": 1, \"day\": 13}",
+    "latency_s": 9.165,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 13
+  },
+  "0850.jpg": {
+    "filename": "0850.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-09.\n{\"year\": 2026, \"month\": 6, \"day\": 9}",
+    "latency_s": 8.454,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 9
+  },
+  "0852.jpg": {
+    "filename": "0852.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-??.\n{\"year\": 2027, \"month\": 5, \"day\": null}",
+    "latency_s": 8.38,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 5,
+    "day": null
+  },
+  "0860.jpg": {
+    "filename": "0860.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-14.\n{\"year\": 2026, \"month\": 9, \"day\": 14}",
+    "latency_s": 8.399,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 14
+  },
+  "0861.jpg": {
+    "filename": "0861.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.522,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0863.jpg": {
+    "filename": "0863.jpg",
+    "raw_response": "The expiration date on the package reads 2028-04-??.\n{\"year\": 2028, \"month\": 4, \"day\": null}",
+    "latency_s": 8.177,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 4,
+    "day": null
+  },
+  "0864.jpg": {
+    "filename": "0864.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-29.\n{\"year\": 2027, \"month\": 9, \"day\": 29}",
+    "latency_s": 8.412,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 9,
+    "day": 29
+  },
+  "0871.jpg": {
+    "filename": "0871.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-08.\n{\"year\": 2027, \"month\": 2, \"day\": 8}",
+    "latency_s": 8.376,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 2,
+    "day": 8
+  },
+  "0876.jpg": {
+    "filename": "0876.jpg",
+    "raw_response": "The expiration date on the package reads 2028-03-??.\n{\"year\": 2028, \"month\": 3, \"day\": null}",
+    "latency_s": 8.339,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 3,
+    "day": null
+  },
+  "0882.jpg": {
+    "filename": "0882.jpg",
+    "raw_response": "The expiration date on the package reads 2027-06-??.\n{\"year\": 2027, \"month\": 6, \"day\": null}",
+    "latency_s": 8.388,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 6,
+    "day": null
+  },
+  "0883.jpg": {
+    "filename": "0883.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.276,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0885.jpg": {
+    "filename": "0885.jpg",
+    "raw_response": "The expiration date on the package reads 2028-01-??.\n{\"year\": 2028, \"month\": 1, \"day\": null}",
+    "latency_s": 8.347,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 1,
+    "day": null
+  },
+  "0887.jpg": {
+    "filename": "0887.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.547,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "0888.jpg": {
+    "filename": "0888.jpg",
+    "raw_response": "The expiration date on the package reads 2027-06-??.\n{\"year\": 2027, \"month\": 6, \"day\": null}",
+    "latency_s": 8.348,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 6,
+    "day": null
+  },
+  "0889.jpg": {
+    "filename": "0889.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.243,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "0894.jpg": {
+    "filename": "0894.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-??.\n{\"year\": 2026, \"month\": 11, \"day\": null}",
+    "latency_s": 8.36,
+    "gen_tokens": 41,
+    "year": 2026,
+    "month": 11,
+    "day": null
+  },
+  "0895.jpg": {
+    "filename": "0895.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.906,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "0896.jpg": {
+    "filename": "0896.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-31.\n{\"year\": 2027, \"month\": 1, \"day\": 31}",
+    "latency_s": 8.298,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 31
+  },
+  "0897.jpg": {
+    "filename": "0897.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-28.\n{\"year\": 2026, \"month\": 10, \"day\": 28}",
+    "latency_s": 8.447,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 28
+  },
+  "0901.jpg": {
+    "filename": "0901.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-13.\n{\"year\": 2027, \"month\": 4, \"day\": 13}",
+    "latency_s": 8.387,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 13
+  },
+  "0903.jpg": {
+    "filename": "0903.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-30.\n{\"year\": 2026, \"month\": 9, \"day\": 30}",
+    "latency_s": 8.429,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 30
+  },
+  "0904.jpg": {
+    "filename": "0904.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-27.\n{\"year\": 2027, \"month\": 3, \"day\": 27}",
+    "latency_s": 8.494,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 27
+  },
+  "0908.jpg": {
+    "filename": "0908.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-18.\n{\"year\": 2026, \"month\": 10, \"day\": 18}",
+    "latency_s": 8.31,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 18
+  },
+  "0909.jpg": {
+    "filename": "0909.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-12.\n{\"year\": 2027, \"month\": 2, \"day\": 12}",
+    "latency_s": 8.907,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 12
+  },
+  "0911.jpg": {
+    "filename": "0911.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.397,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0915.jpg": {
+    "filename": "0915.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-05.\n{\"year\": 2027, \"month\": 3, \"day\": 5}",
+    "latency_s": 8.151,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 3,
+    "day": 5
+  },
+  "0923.jpg": {
+    "filename": "0923.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-01.\n{\"year\": 2027, \"month\": 3, \"day\": 1}",
+    "latency_s": 8.58,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 3,
+    "day": 1
+  },
+  "0927.jpg": {
+    "filename": "0927.jpg",
+    "raw_response": "The expiration date on the package reads 2027-06-??.\n{\"year\": 2027, \"month\": 6, \"day\": null}",
+    "latency_s": 8.334,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 6,
+    "day": null
+  },
+  "0930.jpg": {
+    "filename": "0930.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-01.\n{\"year\": 2026, \"month\": 8, \"day\": 1}",
+    "latency_s": 8.444,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 8,
+    "day": 1
+  },
+  "0933.jpg": {
+    "filename": "0933.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.394,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "0937.jpg": {
+    "filename": "0937.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-06.\n{\"year\": 2026, \"month\": 7, \"day\": 6}",
+    "latency_s": 8.5,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 6
+  },
+  "0941.jpg": {
+    "filename": "0941.jpg",
+    "raw_response": "The expiration date on the package reads 2028-10-10.\n{\"year\": 2028, \"month\": 10, \"day\": 10}",
+    "latency_s": 8.691,
+    "gen_tokens": 44,
+    "year": 2028,
+    "month": 10,
+    "day": 10
+  },
+  "0942.jpg": {
+    "filename": "0942.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-20.\n{\"year\": 2026, \"month\": 6, \"day\": 20}",
+    "latency_s": 8.357,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 20
+  },
+  "0944.jpg": {
+    "filename": "0944.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-30.\n{\"year\": 2026, \"month\": 10, \"day\": 30}",
+    "latency_s": 8.421,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 30
+  },
+  "0946.jpg": {
+    "filename": "0946.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-21.\n{\"year\": 2026, \"month\": 6, \"day\": 21}",
+    "latency_s": 8.581,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 21
+  },
+  "0948.jpg": {
+    "filename": "0948.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-25.\n{\"year\": 2027, \"month\": 3, \"day\": 25}",
+    "latency_s": 8.435,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 25
+  },
+  "0955.jpg": {
+    "filename": "0955.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.268,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0956.jpg": {
+    "filename": "0956.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-23.\n{\"year\": 2026, \"month\": 11, \"day\": 23}",
+    "latency_s": 8.465,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 23
+  },
+  "0957.jpg": {
+    "filename": "0957.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-18.\n{\"year\": 2026, \"month\": 9, \"day\": 18}",
+    "latency_s": 8.239,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 18
+  },
+  "0959.jpg": {
+    "filename": "0959.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-22.\n{\"year\": 2027, \"month\": 3, \"day\": 22}",
+    "latency_s": 8.463,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 22
+  },
+  "0963.jpg": {
+    "filename": "0963.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-29.\n{\"year\": 2026, \"month\": 11, \"day\": 29}",
+    "latency_s": 8.379,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 29
+  },
+  "0969.jpg": {
+    "filename": "0969.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-20.\n{\"year\": 2026, \"month\": 9, \"day\": 20}",
+    "latency_s": 8.601,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 20
+  },
+  "0972.jpg": {
+    "filename": "0972.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-??.\n{\"year\": 2027, \"month\": 8, \"day\": null}",
+    "latency_s": 8.271,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 8,
+    "day": null
+  },
+  "0981.jpg": {
+    "filename": "0981.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.525,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "0983.jpg": {
+    "filename": "0983.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-16.\n{\"year\": 2026, \"month\": 4, \"day\": 16}",
+    "latency_s": 8.422,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 16
+  },
+  "0984.jpg": {
+    "filename": "0984.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-28.\n{\"year\": 2026, \"month\": 5, \"day\": 28}",
+    "latency_s": 8.637,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 28
+  },
+  "0987.jpg": {
+    "filename": "0987.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-??.\n{\"year\": 2026, \"month\": 5, \"day\": null}",
+    "latency_s": 8.262,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 5,
+    "day": null
+  },
+  "0989.jpg": {
+    "filename": "0989.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-19.\n{\"year\": 2026, \"month\": 9, \"day\": 19}",
+    "latency_s": 8.314,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 19
+  },
+  "1001.jpg": {
+    "filename": "1001.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.026,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "1004.jpg": {
+    "filename": "1004.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-21.\n{\"year\": 2026, \"month\": 5, \"day\": 21}",
+    "latency_s": 8.346,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 21
+  },
+  "1005.jpg": {
+    "filename": "1005.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-20.\n{\"year\": 2026, \"month\": 5, \"day\": 20}",
+    "latency_s": 8.519,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 20
+  },
+  "1006.jpg": {
+    "filename": "1006.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-17.\n{\"year\": 2026, \"month\": 5, \"day\": 17}",
+    "latency_s": 8.442,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 17
+  },
+  "1007.jpg": {
+    "filename": "1007.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-15.\n{\"year\": 2026, \"month\": 5, \"day\": 15}",
+    "latency_s": 8.709,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 15
+  },
+  "1009.jpg": {
+    "filename": "1009.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-16.\n{\"year\": 2026, \"month\": 5, \"day\": 16}",
+    "latency_s": 8.466,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 16
+  },
+  "1012.jpg": {
+    "filename": "1012.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-19.\n{\"year\": 2026, \"month\": 5, \"day\": 19}",
+    "latency_s": 8.987,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 19
+  },
+  "1013.jpg": {
+    "filename": "1013.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-17.\n{\"year\": 2026, \"month\": 5, \"day\": 17}",
+    "latency_s": 8.588,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 17
+  },
+  "1014.jpg": {
+    "filename": "1014.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-25.\n{\"year\": 2026, \"month\": 5, \"day\": 25}",
+    "latency_s": 9.179,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 25
+  },
+  "1029.jpg": {
+    "filename": "1029.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-27.\n{\"year\": 2026, \"month\": 5, \"day\": 27}",
+    "latency_s": 9.308,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 27
+  },
+  "1031.jpg": {
+    "filename": "1031.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-23.\n{\"year\": 2026, \"month\": 5, \"day\": 23}",
+    "latency_s": 9.293,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 23
+  },
+  "1033.jpg": {
+    "filename": "1033.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-23.\n{\"year\": 2026, \"month\": 5, \"day\": 23}",
+    "latency_s": 8.963,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 23
+  },
+  "1039.jpg": {
+    "filename": "1039.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-21.\n{\"year\": 2026, \"month\": 5, \"day\": 21}",
+    "latency_s": 8.438,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 21
+  },
+  "1044.jpg": {
+    "filename": "1044.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-31.\n{\"year\": 2027, \"month\": 5, \"day\": 31}",
+    "latency_s": 8.658,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 31
+  },
+  "1053.jpg": {
+    "filename": "1053.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-27.\n{\"year\": 2027, \"month\": 8, \"day\": 27}",
+    "latency_s": 8.657,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 8,
+    "day": 27
+  },
+  "1055.jpg": {
+    "filename": "1055.jpg",
+    "raw_response": "The expiration date on the package reads 2028-04-??.\n{\"year\": 2028, \"month\": 4, \"day\": null}",
+    "latency_s": 8.338,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 4,
+    "day": null
+  },
+  "1057.jpg": {
+    "filename": "1057.jpg",
+    "raw_response": "The expiration date on the package reads 2029-01-??.\n{\"year\": 2029, \"month\": 1, \"day\": null}",
+    "latency_s": 8.349,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 1,
+    "day": null
+  },
+  "1063.jpg": {
+    "filename": "1063.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-??.\n{\"year\": 2027, \"month\": 12, \"day\": null}",
+    "latency_s": 8.389,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 12,
+    "day": null
+  },
+  "1065.jpg": {
+    "filename": "1065.jpg",
+    "raw_response": "The expiration date on the package reads 2029-02-??.\n{\"year\": 2029, \"month\": 2, \"day\": null}",
+    "latency_s": 8.856,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 2,
+    "day": null
+  },
+  "1066.jpg": {
+    "filename": "1066.jpg",
+    "raw_response": "The expiration date on the package reads 2028-03-??.\n{\"year\": 2028, \"month\": 3, \"day\": null}",
+    "latency_s": 8.672,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 3,
+    "day": null
+  },
+  "1072.jpg": {
+    "filename": "1072.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-16.\n{\"year\": 2027, \"month\": 10, \"day\": 16}",
+    "latency_s": 8.465,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 10,
+    "day": 16
+  },
+  "1077.jpg": {
+    "filename": "1077.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-18.\n{\"year\": 2027, \"month\": 2, \"day\": 18}",
+    "latency_s": 8.549,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 18
+  },
+  "1079.jpg": {
+    "filename": "1079.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.144,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "1080.jpg": {
+    "filename": "1080.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.597,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "1083.jpg": {
+    "filename": "1083.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-04.\n{\"year\": 2026, \"month\": 11, \"day\": 4}",
+    "latency_s": 8.653,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 11,
+    "day": 4
+  },
+  "1084.jpg": {
+    "filename": "1084.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-19.\n{\"year\": 2027, \"month\": 3, \"day\": 19}",
+    "latency_s": 8.53,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 19
+  },
+  "1086.jpg": {
+    "filename": "1086.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-22.\n{\"year\": 2026, \"month\": 12, \"day\": 22}",
+    "latency_s": 8.627,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 22
+  },
+  "1091.jpg": {
+    "filename": "1091.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-01.\n{\"year\": 2026, \"month\": 9, \"day\": 1}",
+    "latency_s": 8.779,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 1
+  },
+  "1099.jpg": {
+    "filename": "1099.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-19.\n{\"year\": 2027, \"month\": 5, \"day\": 19}",
+    "latency_s": 8.75,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 19
+  },
+  "1101.jpg": {
+    "filename": "1101.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-04.\n{\"year\": 2027, \"month\": 5, \"day\": 4}",
+    "latency_s": 8.479,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 5,
+    "day": 4
+  },
+  "1111.jpg": {
+    "filename": "1111.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.478,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1115.jpg": {
+    "filename": "1115.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-29.\n{\"year\": 2026, \"month\": 4, \"day\": 29}",
+    "latency_s": 8.594,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 29
+  },
+  "1123.jpg": {
+    "filename": "1123.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-13.\n{\"year\": 2026, \"month\": 9, \"day\": 13}",
+    "latency_s": 8.463,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 13
+  },
+  "1125.jpg": {
+    "filename": "1125.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-06.\n{\"year\": 2026, \"month\": 9, \"day\": 6}",
+    "latency_s": 8.648,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 6
+  },
+  "1128.jpg": {
+    "filename": "1128.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-13.\n{\"year\": 2026, \"month\": 8, \"day\": 13}",
+    "latency_s": 8.605,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 13
+  },
+  "1135.jpg": {
+    "filename": "1135.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-20.\n{\"year\": 2026, \"month\": 9, \"day\": 20}",
+    "latency_s": 8.995,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 20
+  },
+  "1138.jpg": {
+    "filename": "1138.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-11.\n{\"year\": 2026, \"month\": 9, \"day\": 11}",
+    "latency_s": 8.756,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 11
+  },
+  "1140.jpg": {
+    "filename": "1140.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-09.\n{\"year\": 2026, \"month\": 7, \"day\": 9}",
+    "latency_s": 8.541,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 9
+  },
+  "1142.jpg": {
+    "filename": "1142.jpg",
+    "raw_response": "The expiration date on the package reads 2026-02-17.\n{\"year\": 2026, \"month\": 2, \"day\": 17}",
+    "latency_s": 8.745,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 2,
+    "day": 17
+  },
+  "1145.jpg": {
+    "filename": "1145.jpg",
+    "raw_response": "The expiration date on the package reads 2028-03-24.\n{\"year\": 2028, \"month\": 3, \"day\": 24}",
+    "latency_s": 8.57,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 3,
+    "day": 24
+  },
+  "1146.jpg": {
+    "filename": "1146.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.446,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "1147.jpg": {
+    "filename": "1147.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-31.\n{\"year\": 2026, \"month\": 10, \"day\": 31}",
+    "latency_s": 8.49,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 31
+  },
+  "1151.jpg": {
+    "filename": "1151.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-25.\n{\"year\": 2026, \"month\": 11, \"day\": 25}",
+    "latency_s": 8.638,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 25
+  },
+  "1153.jpg": {
+    "filename": "1153.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-14.\n{\"year\": 2027, \"month\": 2, \"day\": 14}",
+    "latency_s": 8.548,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 14
+  },
+  "1155.jpg": {
+    "filename": "1155.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-??.\n{\"year\": 2027, \"month\": 5, \"day\": null}",
+    "latency_s": 8.546,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 5,
+    "day": null
+  },
+  "1156.jpg": {
+    "filename": "1156.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.05,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "1157.jpg": {
+    "filename": "1157.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-13.\n{\"year\": 2027, \"month\": 9, \"day\": 13}",
+    "latency_s": 8.624,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 9,
+    "day": 13
+  },
+  "1162.jpg": {
+    "filename": "1162.jpg",
+    "raw_response": "The expiration date on the package reads 2029-11-??.\n{\"year\": 2029, \"month\": 11, \"day\": null}",
+    "latency_s": 8.671,
+    "gen_tokens": 41,
+    "year": 2029,
+    "month": 11,
+    "day": null
+  },
+  "1168.jpg": {
+    "filename": "1168.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-23.\n{\"year\": 2026, \"month\": 12, \"day\": 23}",
+    "latency_s": 8.612,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 23
+  },
+  "1176.jpg": {
+    "filename": "1176.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-06.\n{\"year\": 2026, \"month\": 9, \"day\": 6}",
+    "latency_s": 8.492,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 6
+  },
+  "1177.jpg": {
+    "filename": "1177.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.642,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1179.jpg": {
+    "filename": "1179.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-29.\n{\"year\": 2026, \"month\": 9, \"day\": 29}",
+    "latency_s": 8.433,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 29
+  },
+  "1190.jpg": {
+    "filename": "1190.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-10.\n{\"year\": 2026, \"month\": 8, \"day\": 10}",
+    "latency_s": 8.809,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 10
+  },
+  "1192.jpg": {
+    "filename": "1192.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.556,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "1195.jpg": {
+    "filename": "1195.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-07.\n{\"year\": 2026, \"month\": 9, \"day\": 7}",
+    "latency_s": 8.536,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 9,
+    "day": 7
+  },
+  "1196.jpg": {
+    "filename": "1196.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-17.\n{\"year\": 2026, \"month\": 9, \"day\": 17}",
+    "latency_s": 8.773,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 17
+  },
+  "1198.jpg": {
+    "filename": "1198.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-26.\n{\"year\": 2026, \"month\": 8, \"day\": 26}",
+    "latency_s": 8.649,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 26
+  },
+  "1204.jpg": {
+    "filename": "1204.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-??.\n{\"year\": 2027, \"month\": 8, \"day\": null}",
+    "latency_s": 8.47,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 8,
+    "day": null
+  },
+  "1208.jpg": {
+    "filename": "1208.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.65,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1218.jpg": {
+    "filename": "1218.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-09.\n{\"year\": 2026, \"month\": 11, \"day\": 9}",
+    "latency_s": 8.671,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 11,
+    "day": 9
+  },
+  "1222.jpg": {
+    "filename": "1222.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.566,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1223.jpg": {
+    "filename": "1223.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.584,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1224.jpg": {
+    "filename": "1224.jpg",
+    "raw_response": "The expiration date on the package reads 2026-02-14.\n{\"year\": 2026, \"month\": 2, \"day\": 14}",
+    "latency_s": 8.662,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 2,
+    "day": 14
+  },
+  "1225.jpg": {
+    "filename": "1225.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.504,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1226.jpg": {
+    "filename": "1226.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-15.\n{\"year\": 2027, \"month\": 2, \"day\": 15}",
+    "latency_s": 8.607,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 15
+  },
+  "1227.jpg": {
+    "filename": "1227.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-19.\n{\"year\": 2026, \"month\": 5, \"day\": 19}",
+    "latency_s": 8.622,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 19
+  },
+  "1228.jpg": {
+    "filename": "1228.jpg",
+    "raw_response": "The expiration date on the package reads 2029-02-07.\n{\"year\": 2029, \"month\": 2, \"day\": 7}",
+    "latency_s": 8.6,
+    "gen_tokens": 42,
+    "year": 2029,
+    "month": 2,
+    "day": 7
+  },
+  "1235.jpg": {
+    "filename": "1235.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-07.\n{\"year\": 2026, \"month\": 6, \"day\": 7}",
+    "latency_s": 8.522,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 7
+  },
+  "1236.jpg": {
+    "filename": "1236.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-21.\n{\"year\": 2027, \"month\": 4, \"day\": 21}",
+    "latency_s": 8.518,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 21
+  },
+  "1238.jpg": {
+    "filename": "1238.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.459,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1239.jpg": {
+    "filename": "1239.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-25.\n{\"year\": 2027, \"month\": 2, \"day\": 25}",
+    "latency_s": 8.755,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 25
+  },
+  "1248.jpg": {
+    "filename": "1248.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-??.\n{\"year\": 2027, \"month\": 5, \"day\": null}",
+    "latency_s": 8.503,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 5,
+    "day": null
+  },
+  "1252.jpg": {
+    "filename": "1252.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-24.\n{\"year\": 2027, \"month\": 5, \"day\": 24}",
+    "latency_s": 8.583,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 24
+  },
+  "1257.jpg": {
+    "filename": "1257.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-31.\n{\"year\": 2027, \"month\": 5, \"day\": 31}",
+    "latency_s": 8.529,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 31
+  },
+  "1262.jpg": {
+    "filename": "1262.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.538,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1266.jpg": {
+    "filename": "1266.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-23.\n{\"year\": 2027, \"month\": 4, \"day\": 23}",
+    "latency_s": 8.821,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 23
+  },
+  "1267.jpg": {
+    "filename": "1267.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.435,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1268.jpg": {
+    "filename": "1268.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-16.\n{\"year\": 2026, \"month\": 6, \"day\": 16}",
+    "latency_s": 8.54,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 16
+  },
+  "1269.jpg": {
+    "filename": "1269.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-03.\n{\"year\": 2026, \"month\": 8, \"day\": 3}",
+    "latency_s": 8.862,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 8,
+    "day": 3
+  },
+  "1271.jpg": {
+    "filename": "1271.jpg",
+    "raw_response": "The expiration date on the package reads 2028-11-27.\n{\"year\": 2028, \"month\": 11, \"day\": 27}",
+    "latency_s": 8.628,
+    "gen_tokens": 44,
+    "year": 2028,
+    "month": 11,
+    "day": 27
+  },
+  "1272.jpg": {
+    "filename": "1272.jpg",
+    "raw_response": "The expiration date on the package reads 2028-01-??.\n{\"year\": 2028, \"month\": 1, \"day\": null}",
+    "latency_s": 8.426,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 1,
+    "day": null
+  },
+  "1275.jpg": {
+    "filename": "1275.jpg",
+    "raw_response": "The expiration date on the package reads 2028-06-26.\n{\"year\": 2028, \"month\": 6, \"day\": 26}",
+    "latency_s": 8.501,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 6,
+    "day": 26
+  },
+  "1277.jpg": {
+    "filename": "1277.jpg",
+    "raw_response": "The expiration date on the package reads 2029-03-??.\n{\"year\": 2029, \"month\": 3, \"day\": null}",
+    "latency_s": 8.552,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 3,
+    "day": null
+  },
+  "1280.jpg": {
+    "filename": "1280.jpg",
+    "raw_response": "The expiration date on the package reads 2028-02-??.\n{\"year\": 2028, \"month\": 2, \"day\": null}",
+    "latency_s": 8.481,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 2,
+    "day": null
+  },
+  "1281.jpg": {
+    "filename": "1281.jpg",
+    "raw_response": "The expiration date on the package reads 2029-03-??.\n{\"year\": 2029, \"month\": 3, \"day\": null}",
+    "latency_s": 8.587,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 3,
+    "day": null
+  },
+  "1282.jpg": {
+    "filename": "1282.jpg",
+    "raw_response": "The expiration date on the package reads 2026-03-??.\n{\"year\": 2026, \"month\": 3, \"day\": null}",
+    "latency_s": 8.594,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 3,
+    "day": null
+  },
+  "1288.jpg": {
+    "filename": "1288.jpg",
+    "raw_response": "The expiration date on the package reads 2028-10-??.\n{\"year\": 2028, \"month\": 10, \"day\": null}",
+    "latency_s": 8.546,
+    "gen_tokens": 41,
+    "year": 2028,
+    "month": 10,
+    "day": null
+  },
+  "1294.jpg": {
+    "filename": "1294.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.453,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "1297.jpg": {
+    "filename": "1297.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-01.\n{\"year\": 2027, \"month\": 12, \"day\": 1}",
+    "latency_s": 8.491,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 12,
+    "day": 1
+  },
+  "1299.jpg": {
+    "filename": "1299.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-28.\n{\"year\": 2027, \"month\": 8, \"day\": 28}",
+    "latency_s": 8.679,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 8,
+    "day": 28
+  },
+  "1300.jpg": {
+    "filename": "1300.jpg",
+    "raw_response": "The expiration date on the package reads 2028-02-25.\n{\"year\": 2028, \"month\": 2, \"day\": 25}",
+    "latency_s": 8.596,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 2,
+    "day": 25
+  },
+  "1301.jpg": {
+    "filename": "1301.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-08.\n{\"year\": 2026, \"month\": 4, \"day\": 8}",
+    "latency_s": 8.466,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 4,
+    "day": 8
+  },
+  "1302.jpg": {
+    "filename": "1302.jpg",
+    "raw_response": "The expiration date on the package reads 2026-01-??.\n{\"year\": 2026, \"month\": 1, \"day\": null}",
+    "latency_s": 8.304,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 1,
+    "day": null
+  },
+  "1303.jpg": {
+    "filename": "1303.jpg",
+    "raw_response": "The expiration date on the package reads 2026-03-??.\n{\"year\": 2026, \"month\": 3, \"day\": null}",
+    "latency_s": 8.301,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 3,
+    "day": null
+  },
+  "1304.jpg": {
+    "filename": "1304.jpg",
+    "raw_response": "The expiration date on the package reads 2028-??-??.\n{\"year\": 2028, \"month\": null, \"day\": null}",
+    "latency_s": 8.281,
+    "gen_tokens": 38,
+    "year": 2028,
+    "month": null,
+    "day": null
+  },
+  "1309.jpg": {
+    "filename": "1309.jpg",
+    "raw_response": "The expiration date on the package reads 2028-01-??.\n{\"year\": 2028, \"month\": 1, \"day\": null}",
+    "latency_s": 8.331,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 1,
+    "day": null
+  },
+  "1310.jpg": {
+    "filename": "1310.jpg",
+    "raw_response": "The expiration date on the package reads 2026-01-??.\n{\"year\": 2026, \"month\": 1, \"day\": null}",
+    "latency_s": 8.11,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 1,
+    "day": null
+  },
+  "1311.jpg": {
+    "filename": "1311.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-??.\n{\"year\": 2027, \"month\": 8, \"day\": null}",
+    "latency_s": 8.404,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 8,
+    "day": null
+  },
+  "1313.jpg": {
+    "filename": "1313.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-18.\n{\"year\": 2026, \"month\": 5, \"day\": 18}",
+    "latency_s": 8.683,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 18
+  },
+  "1318.jpg": {
+    "filename": "1318.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-24.\n{\"year\": 2027, \"month\": 10, \"day\": 24}",
+    "latency_s": 8.419,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 10,
+    "day": 24
+  },
+  "1322.jpg": {
+    "filename": "1322.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.323,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1323.jpg": {
+    "filename": "1323.jpg",
+    "raw_response": "The expiration date on the package reads 2029-02-??.\n{\"year\": 2029, \"month\": 2, \"day\": null}",
+    "latency_s": 8.445,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 2,
+    "day": null
+  },
+  "1326.jpg": {
+    "filename": "1326.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-18.\n{\"year\": 2026, \"month\": 5, \"day\": 18}",
+    "latency_s": 8.476,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 18
+  },
+  "1328.jpg": {
+    "filename": "1328.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.349,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1331.jpg": {
+    "filename": "1331.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.343,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1333.jpg": {
+    "filename": "1333.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-01.\n{\"year\": 2027, \"month\": 8, \"day\": 1}",
+    "latency_s": 8.392,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 8,
+    "day": 1
+  },
+  "1334.jpg": {
+    "filename": "1334.jpg",
+    "raw_response": "The expiration date on the package reads 2028-02-??.\n{\"year\": 2028, \"month\": 2, \"day\": null}",
+    "latency_s": 8.595,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 2,
+    "day": null
+  },
+  "1341.jpg": {
+    "filename": "1341.jpg",
+    "raw_response": "The expiration date on the package reads 2027-11-21.\n{\"year\": 2027, \"month\": 11, \"day\": 21}",
+    "latency_s": 8.521,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 11,
+    "day": 21
+  },
+  "1350.jpg": {
+    "filename": "1350.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-26.\n{\"year\": 2027, \"month\": 9, \"day\": 26}",
+    "latency_s": 8.459,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 9,
+    "day": 26
+  },
+  "1354.jpg": {
+    "filename": "1354.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-??.\n{\"year\": 2027, \"month\": 12, \"day\": null}",
+    "latency_s": 8.423,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 12,
+    "day": null
+  },
+  "1359.jpg": {
+    "filename": "1359.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-??.\n{\"year\": 2026, \"month\": 6, \"day\": null}",
+    "latency_s": 8.329,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 6,
+    "day": null
+  },
+  "1364.jpg": {
+    "filename": "1364.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.246,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1370.jpg": {
+    "filename": "1370.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-20.\n{\"year\": 2026, \"month\": 4, \"day\": 20}",
+    "latency_s": 8.527,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 20
+  },
+  "1375.jpg": {
+    "filename": "1375.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-19.\n{\"year\": 2026, \"month\": 7, \"day\": 19}",
+    "latency_s": 8.252,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 19
+  },
+  "1376.jpg": {
+    "filename": "1376.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-25.\n{\"year\": 2026, \"month\": 8, \"day\": 25}",
+    "latency_s": 8.428,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 25
+  },
+  "1377.jpg": {
+    "filename": "1377.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-19.\n{\"year\": 2026, \"month\": 6, \"day\": 19}",
+    "latency_s": 8.331,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 19
+  },
+  "1378.jpg": {
+    "filename": "1378.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.536,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1381.jpg": {
+    "filename": "1381.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-10.\n{\"year\": 2026, \"month\": 8, \"day\": 10}",
+    "latency_s": 8.416,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 10
+  },
+  "1385.jpg": {
+    "filename": "1385.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-25.\n{\"year\": 2026, \"month\": 5, \"day\": 25}",
+    "latency_s": 8.487,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 25
+  },
+  "1388.jpg": {
+    "filename": "1388.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-03.\n{\"year\": 2026, \"month\": 6, \"day\": 3}",
+    "latency_s": 8.382,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 3
+  },
+  "1392.jpg": {
+    "filename": "1392.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.02,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "1393.jpg": {
+    "filename": "1393.jpg",
+    "raw_response": "The expiration date on the package reads ????-06-07.\n{\"year\": null, \"month\": 6, \"day\": 7}",
+    "latency_s": 8.096,
+    "gen_tokens": 35,
+    "year": null,
+    "month": 6,
+    "day": 7
+  },
+  "1395.jpg": {
+    "filename": "1395.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-11.\n{\"year\": 2026, \"month\": 6, \"day\": 11}",
+    "latency_s": 8.439,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 11
+  },
+  "1397.jpg": {
+    "filename": "1397.jpg",
+    "raw_response": "The expiration date on the package reads 2027-06-16.\n{\"year\": 2027, \"month\": 6, \"day\": 16}",
+    "latency_s": 8.355,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 6,
+    "day": 16
+  },
+  "1398.jpg": {
+    "filename": "1398.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-08.\n{\"year\": 2026, \"month\": 6, \"day\": 8}",
+    "latency_s": 8.391,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 8
+  },
+  "1401.jpg": {
+    "filename": "1401.jpg",
+    "raw_response": "The expiration date on the package reads ????-05-14.\n{\"year\": null, \"month\": 5, \"day\": 14}",
+    "latency_s": 8.35,
+    "gen_tokens": 36,
+    "year": null,
+    "month": 5,
+    "day": 14
+  },
+  "1402.jpg": {
+    "filename": "1402.jpg",
+    "raw_response": "The expiration date on the package reads ????-06-08.\n{\"year\": null, \"month\": 6, \"day\": 8}",
+    "latency_s": 8.155,
+    "gen_tokens": 35,
+    "year": null,
+    "month": 6,
+    "day": 8
+  },
+  "1404.jpg": {
+    "filename": "1404.jpg",
+    "raw_response": "The expiration date on the package reads ????-06-01.\n{\"year\": null, \"month\": 6, \"day\": 1}",
+    "latency_s": 8.121,
+    "gen_tokens": 35,
+    "year": null,
+    "month": 6,
+    "day": 1
+  },
+  "1410.jpg": {
+    "filename": "1410.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.389,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1411.jpg": {
+    "filename": "1411.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.341,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "1415.jpg": {
+    "filename": "1415.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-29.\n{\"year\": 2027, \"month\": 5, \"day\": 29}",
+    "latency_s": 8.437,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 5,
+    "day": 29
+  },
+  "1417.jpg": {
+    "filename": "1417.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-24.\n{\"year\": 2026, \"month\": 5, \"day\": 24}",
+    "latency_s": 8.429,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 24
+  },
+  "1423.jpg": {
+    "filename": "1423.jpg",
+    "raw_response": "The expiration date on the package reads ????-06-02.\n{\"year\": null, \"month\": 6, \"day\": 2}",
+    "latency_s": 8.109,
+    "gen_tokens": 35,
+    "year": null,
+    "month": 6,
+    "day": 2
+  },
+  "1426.jpg": {
+    "filename": "1426.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-19.\n{\"year\": 2026, \"month\": 6, \"day\": 19}",
+    "latency_s": 8.426,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 19
+  },
+  "1430.jpg": {
+    "filename": "1430.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-02.\n{\"year\": 2026, \"month\": 6, \"day\": 2}",
+    "latency_s": 8.302,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 2
+  },
+  "1435.jpg": {
+    "filename": "1435.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-03.\n{\"year\": 2026, \"month\": 6, \"day\": 3}",
+    "latency_s": 8.359,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 3
+  },
+  "1436.jpg": {
+    "filename": "1436.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-29.\n{\"year\": 2026, \"month\": 8, \"day\": 29}",
+    "latency_s": 8.243,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 29
+  },
+  "1439.jpg": {
+    "filename": "1439.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.535,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1448.jpg": {
+    "filename": "1448.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-13.\n{\"year\": 2027, \"month\": 3, \"day\": 13}",
+    "latency_s": 8.409,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 13
+  },
+  "1449.jpg": {
+    "filename": "1449.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-09.\n{\"year\": 2026, \"month\": 11, \"day\": 9}",
+    "latency_s": 8.459,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 11,
+    "day": 9
+  },
+  "1454.jpg": {
+    "filename": "1454.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-19.\n{\"year\": 2026, \"month\": 6, \"day\": 19}",
+    "latency_s": 8.423,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 19
+  },
+  "1456.jpg": {
+    "filename": "1456.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-03.\n{\"year\": 2026, \"month\": 7, \"day\": 3}",
+    "latency_s": 8.408,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 3
+  },
+  "1460.jpg": {
+    "filename": "1460.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-180.\n{\"year\": 2026, \"month\": 8, \"day\": 180}",
+    "latency_s": 8.783,
+    "gen_tokens": 45,
+    "year": 2026,
+    "month": 8,
+    "day": 180
+  },
+  "1463.jpg": {
+    "filename": "1463.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-19.\n{\"year\": 2026, \"month\": 8, \"day\": 19}",
+    "latency_s": 8.398,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 19
+  },
+  "1464.jpg": {
+    "filename": "1464.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-02.\n{\"year\": 2026, \"month\": 8, \"day\": 2}",
+    "latency_s": 8.508,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 8,
+    "day": 2
+  },
+  "1470.jpg": {
+    "filename": "1470.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-24.\n{\"year\": 2026, \"month\": 5, \"day\": 24}",
+    "latency_s": 8.392,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 24
+  },
+  "1471.jpg": {
+    "filename": "1471.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-03.\n{\"year\": 2026, \"month\": 8, \"day\": 3}",
+    "latency_s": 8.345,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 8,
+    "day": 3
+  },
+  "1472.jpg": {
+    "filename": "1472.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-29.\n{\"year\": 2026, \"month\": 7, \"day\": 29}",
+    "latency_s": 8.419,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 29
+  },
+  "1473.jpg": {
+    "filename": "1473.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-10.\n{\"year\": 2026, \"month\": 6, \"day\": 10}",
+    "latency_s": 8.557,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 10
+  },
+  "1474.jpg": {
+    "filename": "1474.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-27.\n{\"year\": 2026, \"month\": 7, \"day\": 27}",
+    "latency_s": 8.454,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 27
+  },
+  "1486.jpg": {
+    "filename": "1486.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-06.\n{\"year\": 2027, \"month\": 4, \"day\": 6}",
+    "latency_s": 8.268,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 4,
+    "day": 6
+  },
+  "1487.jpg": {
+    "filename": "1487.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.363,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1490.jpg": {
+    "filename": "1490.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-25.\n{\"year\": 2026, \"month\": 8, \"day\": 25}",
+    "latency_s": 8.629,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 25
+  },
+  "1491.jpg": {
+    "filename": "1491.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.481,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1492.jpg": {
+    "filename": "1492.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-15.\n{\"year\": 2026, \"month\": 8, \"day\": 15}",
+    "latency_s": 8.38,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 8,
+    "day": 15
+  },
+  "1493.jpg": {
+    "filename": "1493.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-16.\n{\"year\": 2026, \"month\": 6, \"day\": 16}",
+    "latency_s": 8.344,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 16
+  },
+  "1494.jpg": {
+    "filename": "1494.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 7.783,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "1496.jpg": {
+    "filename": "1496.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-??.\n{\"year\": 2027, \"month\": 3, \"day\": null}",
+    "latency_s": 8.272,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 3,
+    "day": null
+  },
+  "1502.jpg": {
+    "filename": "1502.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-10.\n{\"year\": 2026, \"month\": 10, \"day\": 10}",
+    "latency_s": 8.437,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 10
+  },
+  "1503.jpg": {
+    "filename": "1503.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-17.\n{\"year\": 2026, \"month\": 6, \"day\": 17}",
+    "latency_s": 8.477,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 17
+  },
+  "1507.jpg": {
+    "filename": "1507.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-15.\n{\"year\": 2027, \"month\": 1, \"day\": 15}",
+    "latency_s": 8.536,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 15
+  },
+  "1508.jpg": {
+    "filename": "1508.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-19.\n{\"year\": 2026, \"month\": 9, \"day\": 19}",
+    "latency_s": 8.406,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 19
+  },
+  "1509.jpg": {
+    "filename": "1509.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-07.\n{\"year\": 2026, \"month\": 7, \"day\": 7}",
+    "latency_s": 8.486,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 7,
+    "day": 7
+  },
+  "1510.jpg": {
+    "filename": "1510.jpg",
+    "raw_response": "No expiration date is visible on this package.\n{\"year\": null, \"month\": null, \"day\": null}",
+    "latency_s": 8.0,
+    "gen_tokens": 26,
+    "year": null,
+    "month": null,
+    "day": null
+  },
+  "1511.jpg": {
+    "filename": "1511.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-09.\n{\"year\": 2026, \"month\": 6, \"day\": 9}",
+    "latency_s": 8.34,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 9
+  },
+  "1516.jpg": {
+    "filename": "1516.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-06.\n{\"year\": 2026, \"month\": 6, \"day\": 6}",
+    "latency_s": 8.49,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 6,
+    "day": 6
+  },
+  "1518.jpg": {
+    "filename": "1518.jpg",
+    "raw_response": "The expiration date on the package reads 2026-06-25.\n{\"year\": 2026, \"month\": 6, \"day\": 25}",
+    "latency_s": 8.397,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 6,
+    "day": 25
+  },
+  "1520.jpg": {
+    "filename": "1520.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.305,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "1524.jpg": {
+    "filename": "1524.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-??.\n{\"year\": 2027, \"month\": 4, \"day\": null}",
+    "latency_s": 8.352,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 4,
+    "day": null
+  },
+  "1536.jpg": {
+    "filename": "1536.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-17.\n{\"year\": 2027, \"month\": 3, \"day\": 17}",
+    "latency_s": 8.462,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 17
+  },
+  "1538.jpg": {
+    "filename": "1538.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-08.\n{\"year\": 2027, \"month\": 4, \"day\": 8}",
+    "latency_s": 8.226,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 4,
+    "day": 8
+  },
+  "1539.jpg": {
+    "filename": "1539.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-22.\n{\"year\": 2027, \"month\": 10, \"day\": 22}",
+    "latency_s": 8.499,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 10,
+    "day": 22
+  },
+  "1541.jpg": {
+    "filename": "1541.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-09.\n{\"year\": 2027, \"month\": 4, \"day\": 9}",
+    "latency_s": 8.437,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 4,
+    "day": 9
+  },
+  "1547.jpg": {
+    "filename": "1547.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-10.\n{\"year\": 2027, \"month\": 4, \"day\": 10}",
+    "latency_s": 8.451,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 10
+  },
+  "1548.jpg": {
+    "filename": "1548.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-03.\n{\"year\": 2027, \"month\": 3, \"day\": 3}",
+    "latency_s": 8.298,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 3,
+    "day": 3
+  },
+  "1551.jpg": {
+    "filename": "1551.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-??.\n{\"year\": 2027, \"month\": 2, \"day\": null}",
+    "latency_s": 8.417,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 2,
+    "day": null
+  },
+  "1557.jpg": {
+    "filename": "1557.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-28.\n{\"year\": 2026, \"month\": 10, \"day\": 28}",
+    "latency_s": 8.251,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 28
+  },
+  "1563.jpg": {
+    "filename": "1563.jpg",
+    "raw_response": "The expiration date on the package reads 2027-12-02.\n{\"year\": 2027, \"month\": 12, \"day\": 2}",
+    "latency_s": 8.326,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 12,
+    "day": 2
+  },
+  "1564.jpg": {
+    "filename": "1564.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-21.\n{\"year\": 2027, \"month\": 8, \"day\": 21}",
+    "latency_s": 8.466,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 8,
+    "day": 21
+  },
+  "1576.jpg": {
+    "filename": "1576.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-25.\n{\"year\": 2027, \"month\": 8, \"day\": 25}",
+    "latency_s": 8.33,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 8,
+    "day": 25
+  },
+  "1578.jpg": {
+    "filename": "1578.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-09.\n{\"year\": 2027, \"month\": 2, \"day\": 9}",
+    "latency_s": 8.487,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 2,
+    "day": 9
+  },
+  "1580.jpg": {
+    "filename": "1580.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-14.\n{\"year\": 2027, \"month\": 2, \"day\": 14}",
+    "latency_s": 8.52,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 14
+  },
+  "1584.jpg": {
+    "filename": "1584.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-??.\n{\"year\": 2026, \"month\": 9, \"day\": null}",
+    "latency_s": 8.479,
+    "gen_tokens": 40,
+    "year": 2026,
+    "month": 9,
+    "day": null
+  },
+  "1587.jpg": {
+    "filename": "1587.jpg",
+    "raw_response": "The expiration date on the package reads 2028-02-09.\n{\"year\": 2028, \"month\": 2, \"day\": 9}",
+    "latency_s": 8.438,
+    "gen_tokens": 42,
+    "year": 2028,
+    "month": 2,
+    "day": 9
+  },
+  "1589.jpg": {
+    "filename": "1589.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-26.\n{\"year\": 2026, \"month\": 10, \"day\": 26}",
+    "latency_s": 8.473,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 26
+  },
+  "1591.jpg": {
+    "filename": "1591.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-26.\n{\"year\": 2026, \"month\": 9, \"day\": 26}",
+    "latency_s": 8.345,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 26
+  },
+  "1593.jpg": {
+    "filename": "1593.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-19.\n{\"year\": 2026, \"month\": 7, \"day\": 19}",
+    "latency_s": 8.487,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 19
+  },
+  "1596.jpg": {
+    "filename": "1596.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-??.\n{\"year\": 2026, \"month\": 12, \"day\": null}",
+    "latency_s": 8.286,
+    "gen_tokens": 41,
+    "year": 2026,
+    "month": 12,
+    "day": null
+  },
+  "1602.jpg": {
+    "filename": "1602.jpg",
+    "raw_response": "The expiration date on the package reads 2028-07-24.\n{\"year\": 2028, \"month\": 7, \"day\": 24}",
+    "latency_s": 8.425,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 7,
+    "day": 24
+  },
+  "1605.jpg": {
+    "filename": "1605.jpg",
+    "raw_response": "The expiration date on the package reads 2026-07-16.\n{\"year\": 2026, \"month\": 7, \"day\": 16}",
+    "latency_s": 8.483,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 7,
+    "day": 16
+  },
+  "1608.jpg": {
+    "filename": "1608.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-24.\n{\"year\": 2026, \"month\": 9, \"day\": 24}",
+    "latency_s": 8.577,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 24
+  },
+  "1611.jpg": {
+    "filename": "1611.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-03.\n{\"year\": 2027, \"month\": 4, \"day\": 3}",
+    "latency_s": 8.367,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 4,
+    "day": 3
+  },
+  "1612.jpg": {
+    "filename": "1612.jpg",
+    "raw_response": "The expiration date on the package reads 2026-11-11.\n{\"year\": 2026, \"month\": 11, \"day\": 11}",
+    "latency_s": 8.318,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 11,
+    "day": 11
+  },
+  "1614.jpg": {
+    "filename": "1614.jpg",
+    "raw_response": "The expiration date on the package reads 2027-06-25.\n{\"year\": 2027, \"month\": 6, \"day\": 25}",
+    "latency_s": 8.416,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 6,
+    "day": 25
+  },
+  "1622.jpg": {
+    "filename": "1622.jpg",
+    "raw_response": "The expiration date on the package reads 2027-08-??.\n{\"year\": 2027, \"month\": 8, \"day\": null}",
+    "latency_s": 8.181,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 8,
+    "day": null
+  },
+  "1630.jpg": {
+    "filename": "1630.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-18.\n{\"year\": 2027, \"month\": 3, \"day\": 18}",
+    "latency_s": 8.396,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 18
+  },
+  "1631.jpg": {
+    "filename": "1631.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-12.\n{\"year\": 2026, \"month\": 10, \"day\": 12}",
+    "latency_s": 8.576,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 12
+  },
+  "1633.jpg": {
+    "filename": "1633.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-22.\n{\"year\": 2027, \"month\": 7, \"day\": 22}",
+    "latency_s": 8.376,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 7,
+    "day": 22
+  },
+  "1636.jpg": {
+    "filename": "1636.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-19.\n{\"year\": 2027, \"month\": 4, \"day\": 19}",
+    "latency_s": 8.589,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 19
+  },
+  "1638.jpg": {
+    "filename": "1638.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-15.\n{\"year\": 2027, \"month\": 4, \"day\": 15}",
+    "latency_s": 8.417,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 15
+  },
+  "1642.jpg": {
+    "filename": "1642.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.627,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1643.jpg": {
+    "filename": "1643.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-??.\n{\"year\": 2027, \"month\": 10, \"day\": null}",
+    "latency_s": 8.239,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 10,
+    "day": null
+  },
+  "1646.jpg": {
+    "filename": "1646.jpg",
+    "raw_response": "The expiration date on the package reads 2026-08-02.\n{\"year\": 2026, \"month\": 8, \"day\": 2}",
+    "latency_s": 8.26,
+    "gen_tokens": 42,
+    "year": 2026,
+    "month": 8,
+    "day": 2
+  },
+  "1649.jpg": {
+    "filename": "1649.jpg",
+    "raw_response": "The expiration date on the package reads 2026-02-27.\n{\"year\": 2026, \"month\": 2, \"day\": 27}",
+    "latency_s": 8.674,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 2,
+    "day": 27
+  },
+  "1651.jpg": {
+    "filename": "1651.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-02.\n{\"year\": 2027, \"month\": 3, \"day\": 2}",
+    "latency_s": 8.336,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 3,
+    "day": 2
+  },
+  "1656.jpg": {
+    "filename": "1656.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-13.\n{\"year\": 2027, \"month\": 2, \"day\": 13}",
+    "latency_s": 8.414,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 13
+  },
+  "1657.jpg": {
+    "filename": "1657.jpg",
+    "raw_response": "The expiration date on the package reads 2027-01-11.\n{\"year\": 2027, \"month\": 1, \"day\": 11}",
+    "latency_s": 8.615,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 1,
+    "day": 11
+  },
+  "1658.jpg": {
+    "filename": "1658.jpg",
+    "raw_response": "The expiration date on the package reads 2027-02-14.\n{\"year\": 2027, \"month\": 2, \"day\": 14}",
+    "latency_s": 8.353,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 2,
+    "day": 14
+  },
+  "1662.jpg": {
+    "filename": "1662.jpg",
+    "raw_response": "The expiration date on the package reads 2026-10-12.\n{\"year\": 2026, \"month\": 10, \"day\": 12}",
+    "latency_s": 8.351,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 10,
+    "day": 12
+  },
+  "1667.jpg": {
+    "filename": "1667.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.387,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1669.jpg": {
+    "filename": "1669.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-31.\n{\"year\": 2026, \"month\": 12, \"day\": 31}",
+    "latency_s": 8.44,
+    "gen_tokens": 44,
+    "year": 2026,
+    "month": 12,
+    "day": 31
+  },
+  "1673.jpg": {
+    "filename": "1673.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.286,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "1675.jpg": {
+    "filename": "1675.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.515,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1676.jpg": {
+    "filename": "1676.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-??.\n{\"year\": 2027, \"month\": 9, \"day\": null}",
+    "latency_s": 8.316,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 9,
+    "day": null
+  },
+  "1680.jpg": {
+    "filename": "1680.jpg",
+    "raw_response": "The expiration date on the package reads 2027-11-30.\n{\"year\": 2027, \"month\": 11, \"day\": 30}",
+    "latency_s": 8.65,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 11,
+    "day": 30
+  },
+  "1681.jpg": {
+    "filename": "1681.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-24.\n{\"year\": 2026, \"month\": 9, \"day\": 24}",
+    "latency_s": 8.492,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 24
+  },
+  "1687.jpg": {
+    "filename": "1687.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-24.\n{\"year\": 2027, \"month\": 3, \"day\": 24}",
+    "latency_s": 8.448,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 24
+  },
+  "1695.jpg": {
+    "filename": "1695.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-10.\n{\"year\": 2027, \"month\": 4, \"day\": 10}",
+    "latency_s": 8.386,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 10
+  },
+  "1702.jpg": {
+    "filename": "1702.jpg",
+    "raw_response": "The expiration date on the package reads 2027-03-16.\n{\"year\": 2027, \"month\": 3, \"day\": 16}",
+    "latency_s": 8.354,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 3,
+    "day": 16
+  },
+  "1703.jpg": {
+    "filename": "1703.jpg",
+    "raw_response": "The expiration date on the package reads 2026-05-23.\n{\"year\": 2026, \"month\": 5, \"day\": 23}",
+    "latency_s": 8.359,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 5,
+    "day": 23
+  },
+  "1704.jpg": {
+    "filename": "1704.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-05.\n{\"year\": 2027, \"month\": 4, \"day\": 5}",
+    "latency_s": 8.456,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 4,
+    "day": 5
+  },
+  "1709.jpg": {
+    "filename": "1709.jpg",
+    "raw_response": "The expiration date on the package reads 2028-03-??.\n{\"year\": 2028, \"month\": 3, \"day\": null}",
+    "latency_s": 8.305,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 3,
+    "day": null
+  },
+  "1711.jpg": {
+    "filename": "1711.jpg",
+    "raw_response": "The expiration date on the package reads 2027-04-13.\n{\"year\": 2027, \"month\": 4, \"day\": 13}",
+    "latency_s": 8.314,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 4,
+    "day": 13
+  },
+  "1716.jpg": {
+    "filename": "1716.jpg",
+    "raw_response": "The expiration date on the package reads 2028-04-??.\n{\"year\": 2028, \"month\": 4, \"day\": null}",
+    "latency_s": 8.293,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 4,
+    "day": null
+  },
+  "1717.jpg": {
+    "filename": "1717.jpg",
+    "raw_response": "The expiration date on the package reads 2028-04-??.\n{\"year\": 2028, \"month\": 4, \"day\": null}",
+    "latency_s": 8.235,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 4,
+    "day": null
+  },
+  "1720.jpg": {
+    "filename": "1720.jpg",
+    "raw_response": "The expiration date on the package reads 2028-03-??.\n{\"year\": 2028, \"month\": 3, \"day\": null}",
+    "latency_s": 8.335,
+    "gen_tokens": 40,
+    "year": 2028,
+    "month": 3,
+    "day": null
+  },
+  "1725.jpg": {
+    "filename": "1725.jpg",
+    "raw_response": "The expiration date on the package reads 2027-05-08.\n{\"year\": 2027, \"month\": 5, \"day\": 8}",
+    "latency_s": 8.357,
+    "gen_tokens": 42,
+    "year": 2027,
+    "month": 5,
+    "day": 8
+  },
+  "1728.jpg": {
+    "filename": "1728.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.297,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "1731.jpg": {
+    "filename": "1731.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-??.\n{\"year\": 2027, \"month\": 7, \"day\": null}",
+    "latency_s": 8.218,
+    "gen_tokens": 40,
+    "year": 2027,
+    "month": 7,
+    "day": null
+  },
+  "1738.jpg": {
+    "filename": "1738.jpg",
+    "raw_response": "The expiration date on the package reads 2026-04-21.\n{\"year\": 2026, \"month\": 4, \"day\": 21}",
+    "latency_s": 8.269,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 4,
+    "day": 21
+  },
+  "1741.jpg": {
+    "filename": "1741.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-09.\n{\"year\": 2027, \"month\": 10, \"day\": 9}",
+    "latency_s": 8.33,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 10,
+    "day": 9
+  },
+  "1742.jpg": {
+    "filename": "1742.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-10.\n{\"year\": 2027, \"month\": 10, \"day\": 10}",
+    "latency_s": 8.572,
+    "gen_tokens": 44,
+    "year": 2027,
+    "month": 10,
+    "day": 10
+  },
+  "1745.jpg": {
+    "filename": "1745.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-??.\n{\"year\": 2027, \"month\": 10, \"day\": null}",
+    "latency_s": 8.276,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 10,
+    "day": null
+  },
+  "1747.jpg": {
+    "filename": "1747.jpg",
+    "raw_response": "The expiration date on the package reads 2027-09-23.\n{\"year\": 2027, \"month\": 9, \"day\": 23}",
+    "latency_s": 8.426,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 9,
+    "day": 23
+  },
+  "1748.jpg": {
+    "filename": "1748.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-30.\n{\"year\": 2026, \"month\": 9, \"day\": 30}",
+    "latency_s": 8.411,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 30
+  },
+  "1749.jpg": {
+    "filename": "1749.jpg",
+    "raw_response": "The expiration date on the package reads 2027-07-29.\n{\"year\": 2027, \"month\": 7, \"day\": 29}",
+    "latency_s": 8.399,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 7,
+    "day": 29
+  },
+  "1760.jpg": {
+    "filename": "1760.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-07.\n{\"year\": 2027, \"month\": 10, \"day\": 7}",
+    "latency_s": 8.631,
+    "gen_tokens": 43,
+    "year": 2027,
+    "month": 10,
+    "day": 7
+  },
+  "1763.jpg": {
+    "filename": "1763.jpg",
+    "raw_response": "The expiration date on the package reads 2026-09-30.\n{\"year\": 2026, \"month\": 9, \"day\": 30}",
+    "latency_s": 8.463,
+    "gen_tokens": 43,
+    "year": 2026,
+    "month": 9,
+    "day": 30
+  },
+  "1770.jpg": {
+    "filename": "1770.jpg",
+    "raw_response": "The expiration date on the package reads 2029-03-27.\n{\"year\": 2029, \"month\": 3, \"day\": 27}",
+    "latency_s": 8.433,
+    "gen_tokens": 43,
+    "year": 2029,
+    "month": 3,
+    "day": 27
+  },
+  "1776.jpg": {
+    "filename": "1776.jpg",
+    "raw_response": "The expiration date on the package reads 2028-11-01.\n{\"year\": 2028, \"month\": 11, \"day\": 1}",
+    "latency_s": 8.311,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 11,
+    "day": 1
+  },
+  "1777.jpg": {
+    "filename": "1777.jpg",
+    "raw_response": "The expiration date on the package reads 2028-09-01.\n{\"year\": 2028, \"month\": 9, \"day\": 1}",
+    "latency_s": 8.578,
+    "gen_tokens": 42,
+    "year": 2028,
+    "month": 9,
+    "day": 1
+  },
+  "1780.jpg": {
+    "filename": "1780.jpg",
+    "raw_response": "The expiration date on the package reads 2028-10-01.\n{\"year\": 2028, \"month\": 10, \"day\": 1}",
+    "latency_s": 8.639,
+    "gen_tokens": 43,
+    "year": 2028,
+    "month": 10,
+    "day": 1
+  },
+  "1784.jpg": {
+    "filename": "1784.jpg",
+    "raw_response": "The expiration date on the package reads 2029-03-??.\n{\"year\": 2029, \"month\": 3, \"day\": null}",
+    "latency_s": 8.325,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 3,
+    "day": null
+  },
+  "1793.jpg": {
+    "filename": "1793.jpg",
+    "raw_response": "The expiration date on the package reads 2026-12-??.\n{\"year\": 2026, \"month\": 12, \"day\": null}",
+    "latency_s": 8.316,
+    "gen_tokens": 41,
+    "year": 2026,
+    "month": 12,
+    "day": null
+  },
+  "1797.jpg": {
+    "filename": "1797.jpg",
+    "raw_response": "The expiration date on the package reads 2029-04-??.\n{\"year\": 2029, \"month\": 4, \"day\": null}",
+    "latency_s": 8.271,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 4,
+    "day": null
+  },
+  "1798.jpg": {
+    "filename": "1798.jpg",
+    "raw_response": "The expiration date on the package reads 2029-03-??.\n{\"year\": 2029, \"month\": 3, \"day\": null}",
+    "latency_s": 8.264,
+    "gen_tokens": 40,
+    "year": 2029,
+    "month": 3,
+    "day": null
+  },
+  "1805.jpg": {
+    "filename": "1805.jpg",
+    "raw_response": "The expiration date on the package reads 2027-10-??.\n{\"year\": 2027, \"month\": 10, \"day\": null}",
+    "latency_s": 8.378,
+    "gen_tokens": 41,
+    "year": 2027,
+    "month": 10,
+    "day": null
+  },
+  "1808.jpg": {
+    "filename": "1808.jpg",
+    "raw_response": "The expiration date on the package reads 2028-01-08.\n{\"year\": 2028, \"month\": 1, \"day\": 8}",
+    "latency_s": 8.411,
+    "gen_tokens": 42,
+    "year": 2028,
+    "month": 1,
+    "day": 8
+  }
+}
