@@ -68,13 +68,13 @@ for b, cond, t0, t1, valid in blocks:
 rng = lambda k, r, f="{:.1f}": "-".join(dict.fromkeys(f.format(x[k]) for x in sorted(r, key=lambda x: x[k])[::max(1, len(r) - 1)]))
 print("\nper condition (range over blocks)")
 print(f"{'cond':4} {'read median (s)':>15} {'read max':>9} {'stale %':>11} {'tears/min':>10} {'worst':>6} {'dip (s)':>7} {'app GPU p95':>11}")
-for c in ("A", "GD", "CD", "GL", "CL"):
+for c in ["A", "GD", "CD", "GL", "CL"] + sorted(k for k in rows if k not in ("A", "GD", "CD", "GL", "CL")):
     r = rows.get(c)
     if not r:
         continue
     print(f"{c:4} {rng('wmed', r, '{:.2f}'):>15} {rng('wmax', r):>9} {rng('stale', r, '{:.2f}'):>11} {rng('tears', r):>10} "
           f"{rng('worst', r, '{:d}'):>6} {rng('dip', r, '{:d}'):>7} {rng('app95', r):>11}")
-ref = rows.get("GD", [{}])[0].get("dates")
+ref = (rows.get("GD") or rows.get("GL") or [{}])[0].get("dates")
 if ref:
     same = {c: [sum(a == b for a, b in zip(ref, x["dates"])) for x in r] for c, r in rows.items() if c != "A"}
     print("\nanswers identical to the first GD block:", {c: v for c, v in same.items()})

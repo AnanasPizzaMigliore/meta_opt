@@ -845,3 +845,11 @@ prompt-second table; Figure 2(b) = alone / original / split; fix map pools both 
   Late jobs: queue part a median 95 % of the wait (GPU encoder, both apps), 90 % (split), 88-90 % (CPU encoder);
   no late job while decoding. Marker reconciliation (`compositor_slices.csv.gz`): Discover 5,160 late & marked,
   3 on-time & marked, 696 late & unmarked; Quill 1,548 late & marked, 72 late & unmarked.
+- 2026-12-14 split at low priority beside Quill (`run_split_session.sh t1low`, session matched_split_trace_low_quill,
+  A GL SL SL GL GL SL A, every block traced; all 8 blocks valid, answers identical on all 24 crops in every block):
+  GL tears 46.5-48.3/min, stale 0.08-0.10 %, read median 18.3-19.4 s; SL 21.8-23.2/min, 0.03 %, 18.6-19.5 s
+  (app alone 0.2/min, 0.02 %). Reads outlast their 25 s slot (median queue 87-97 s). Paired SL-GL: tears/read large
+  62.2 -> 28.6 (-33.7 [-51.7, -15.8]), all -15.5 [-27.1, -5.7]; stale/read -1.7 [-3.1, -0.5]; mean read +5 %.
+  Traces, prompt phase: late/1k GL 7.29, SL 2.97; wait p99 5.12 / 2.89 ms, max 10.46 / 8.77; late median 5.41 / 3.25 ms;
+  0 late while decoding. VrApi vs trace tears 2,366 vs 2,356 (80 % of seconds equal). Wait split: CPU p99 <= 0.72 ms;
+  queue share of a late job's wait 95 % (GL), 86 % (SL). In paper Table 3 (middle block) and Table 4 (Quill low rows).
